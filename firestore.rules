@@ -1,0 +1,110 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structure
+// for the Tense Defender public educational browser game:
+//
+// Collection: leaderboard
+// Document ID: auto-generated (e.g., via addDoc)
+// Access Model:
+//   - Public read (no sign-in required so students can view rankings)
+//   - Public create with strict schema, type, range, and timestamp validation
+//   - Immutable entries (update and delete denied for all clients)
+//   - No PII stored (only display nickname and game stats)
+//
+// Fields (all required; no extraneous fields allowed):
+//   - name: string (required, 1..20 chars) - Player display name / nickname
+//   - score: int (required, 0..10000000) - Final run score
+//   - wave: int (required, 1..999) - Highest wave reached
+//   - accuracy: int (required, 0..100) - Answer accuracy percentage
+//   - mode: string (required, enum: 'normal' | 'reload') - Game mode
+//   - tense: string (required, 1..30 chars) - Selected tense category
+//   - difficulty: string (required, 1..20 chars) - Selected difficulty level
+//   - date: string (required, 1..25 chars) - Formatted display date string
+//   - createdAt: timestamp (required, must equal request.time) - Server timestamp
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Validate that all required fields are present on the incoming document
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate that the incoming document contains no extraneous fields
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate that a value is a string within [minLen, maxLen] characters
+    function isValidString(value, minLen, maxLen) {
+      return value is string &&
+             value.size() >= minLen &&
+             value.size() <= maxLen;
+    }
+
+    // Validate that a value is an integer within [minVal, maxVal]
+    function isValidIntRange(value, minVal, maxVal) {
+      return value is int &&
+             value >= minVal &&
+             value <= maxVal;
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    // Strictly validate a leaderboard submission document
+    function isValidLeaderboardEntry(data) {
+      let allowedFields = [
+        'name',
+        'score',
+        'wave',
+        'accuracy',
+        'mode',
+        'tense',
+        'difficulty',
+        'date',
+        'createdAt'
+      ];
+
+      return hasRequiredFields(data, allowedFields) &&
+             hasOnlyAllowedFields(data, allowedFields) &&
+             isValidString(data.name, 1, 20) &&
+             isValidIntRange(data.score, 0, 10000000) &&
+             isValidIntRange(data.wave, 1, 999) &&
+             isValidIntRange(data.accuracy, 0, 100) &&
+             data.mode is string && data.mode in ['normal', 'reload'] &&
+             isValidString(data.tense, 1, 30) &&
+             isValidString(data.difficulty, 1, 20) &&
+             isValidString(data.date, 1, 25) &&
+             data.createdAt is timestamp && data.createdAt == request.time;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Public educational game leaderboard: anyone can read and submit
+    // strictly validated entries; entries are immutable once created.
+    match /leaderboard/{entryId} {
+      allow read: if true;
+      allow create: if isValidLeaderboardEntry(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // Default deny all other collections and documents
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

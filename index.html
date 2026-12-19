@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Tense Defender — ป้อมปราการต้านอดีต</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -180,6 +182,7 @@
           🏆 คะแนนสูงสุด: <span id="homeHighScore" class="font-extrabold text-amber-300 text-base">0</span>
           <span class="ml-3">🪙 <span id="homeCoins" class="font-extrabold text-amber-300 text-base">0</span></span>
           <button id="homeShopBtn" type="button" class="ml-2 px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-200 text-xs font-black cursor-pointer">🛒 ร้านค้าอัปเกรด</button>
+          <button id="homeLbBtn" type="button" class="ml-1 px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/60 text-cyan-200 text-xs font-black cursor-pointer">🏆 อันดับ</button>
         </div>
         <button id="startGameBtn" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-lg tracking-wide shadow-lg pulse-glow cursor-pointer transition-transform active:scale-95">
           🚀 เริ่มภารกิจ (START)
@@ -392,13 +395,25 @@
         </div>
       </div>
 
+      <!-- Save Score to Leaderboard -->
+      <div class="bg-slate-950/75 border border-cyan-500/30 rounded-2xl p-3 mb-4">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <input id="lbPlayerNameInput" type="text" maxlength="16" placeholder="ใส่ชื่อเพื่อบันทึกอันดับ..." class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 outline-none text-sm text-white placeholder-slate-500" />
+          <button id="lbSaveBtn" type="button" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-sm cursor-pointer transition-transform active:scale-95">
+            💾 บันทึกอันดับ
+          </button>
+        </div>
+        <p id="lbSaveMsg" class="hidden text-xs text-emerald-300 font-semibold mt-1.5">✅ บันทึกคะแนนลงตารางอันดับแล้ว!</p>
+      </div>
+
       <!-- Action Buttons -->
-      <div class="flex flex-col sm:flex-row gap-3">
+      <div class="flex flex-col sm:flex-row gap-2.5">
         <button id="playAgainBtn" type="button" class="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-base cursor-pointer transition-transform active:scale-95">
           🔄 เล่นอีกครั้ง
         </button>
-        <button id="summaryShopBtn" type="button" class="sm:w-40 py-3.5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-200 font-black text-base cursor-pointer">🛒 ร้านค้า</button>
-        <button id="summaryMenuBtn" type="button" class="sm:w-44 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-base cursor-pointer">
+        <button id="summaryLbBtn" type="button" class="sm:w-32 py-3.5 rounded-2xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/60 text-cyan-200 font-black text-base cursor-pointer">🏆 อันดับ</button>
+        <button id="summaryShopBtn" type="button" class="sm:w-32 py-3.5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-200 font-black text-base cursor-pointer">🛒 ร้านค้า</button>
+        <button id="summaryMenuBtn" type="button" class="sm:w-32 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-base cursor-pointer">
           🏠 เมนูหลัก
         </button>
       </div>
@@ -415,6 +430,23 @@
       <p class="text-xs text-slate-400 mb-4">เก็บเหรียญจากการตอบถูก (+1), เคลียร์เวฟ (+2) และปราบบอส (+10) • อัปเกรดเป็นของถาวร มีผลตั้งแต่เริ่มรอบถัดไป</p>
       <div id="shopGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[60vh] overflow-y-auto custom-scroll pr-1"></div>
       <button id="shopCloseBtn" type="button" class="mt-4 w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold cursor-pointer">ปิดร้านค้า</button>
+    </div>
+  </div>
+
+  <!-- ==================== ตารางอันดับคะแนน (LEADERBOARD MODAL) ==================== -->
+  <div id="leaderboardModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl bg-slate-900 border-2 border-cyan-400/60 rounded-3xl p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-3 gap-2">
+        <h3 class="text-xl sm:text-2xl font-black text-white">🏆 ตารางอันดับคะแนน (Top 10)</h3>
+        <button id="lbClearBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/40 text-rose-300 text-xs font-bold cursor-pointer">ล้างอันดับ</button>
+      </div>
+      <div class="flex gap-2 mb-3">
+        <button type="button" data-lbfilter="all" class="lb-tab px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer bg-cyan-500/25 border-cyan-400 text-cyan-200">🌌 ทั้งหมด</button>
+        <button type="button" data-lbfilter="normal" class="lb-tab px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer bg-slate-800 border-slate-700 text-slate-300">🎯 โหมดปกติ</button>
+        <button type="button" data-lbfilter="reload" class="lb-tab px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer bg-slate-800 border-slate-700 text-slate-300">🔫 โหมด Reload</button>
+      </div>
+      <div id="lbList" class="space-y-1.5 max-h-[55vh] overflow-y-auto custom-scroll pr-1"></div>
+      <button id="lbCloseBtn" type="button" class="mt-4 w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold cursor-pointer">ปิดตารางอันดับ</button>
     </div>
   </div>
 
@@ -2287,6 +2319,23 @@
         });
       }
 
+      // เตรียมข้อมูลสำหรับบันทึก Leaderboard
+      lastRunEntry = {
+        score: state.score,
+        wave: state.wave,
+        accuracy: acc,
+        mode: state.mode,
+        tense: selectedTense === "mixed" ? "Mixed" : (TENSE_BANK[selectedTense]?.label || selectedTense),
+        difficulty: DIFFICULTY_CONFIG[selectedDifficulty].label,
+        date: new Date().toLocaleDateString("th-TH")
+      };
+      lbSavedThisRun = false;
+      lbPlayerNameInput.value = getSavedPlayerName();
+      lbSaveBtn.disabled = false;
+      lbSaveBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      lbSaveBtn.textContent = "💾 บันทึกอันดับ";
+      lbSaveMsg.classList.add("hidden");
+
       showScreen("summary");
     }
 
@@ -2705,6 +2754,191 @@
     }
 
     // =========================================================================
+    // ระบบตารางอันดับคะแนนออนไลน์ (FIREBASE FIRESTORE + localStorage fallback)
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      projectId: "tense-defender-game",
+      appId: "1:264953287442:web:85b645a4df6b57f35ad9cb",
+      storageBucket: "tense-defender-game.firebasestorage.app",
+      apiKey: "AIzaSyCLaF8GH1FA4E6Ez8A33tE2ldvV9K5ItAg",
+      authDomain: "tense-defender-game.firebaseapp.com",
+      messagingSenderId: "264953287442",
+      measurementId: "G-9N7E7DWH8S"
+    };
+
+    let fbDb = null;
+    try {
+      if (window.firebase && firebase.initializeApp) {
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        fbDb = firebase.firestore();
+      }
+    } catch (err) {
+      console.warn("Firebase init skipped, using localStorage fallback:", err);
+    }
+
+    const LB_KEY = "tense_defender_leaderboard_v1";
+    const PLAYER_NAME_KEY = "tense_defender_player_name_v1";
+    const leaderboardModal = document.getElementById("leaderboardModal");
+    const lbList = document.getElementById("lbList");
+    const lbPlayerNameInput = document.getElementById("lbPlayerNameInput");
+    const lbSaveBtn = document.getElementById("lbSaveBtn");
+    const lbSaveMsg = document.getElementById("lbSaveMsg");
+
+    let currentLbFilter = "all";
+    let lastRunEntry = null;
+    let lbSavedThisRun = false;
+    let onlineLbCache = null;
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function getSavedPlayerName() {
+      try { return localStorage.getItem(PLAYER_NAME_KEY) || ""; } catch { return ""; }
+    }
+
+    function savePlayerName(name) {
+      try { localStorage.setItem(PLAYER_NAME_KEY, name); } catch {}
+    }
+
+    function loadLeaderboard() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(LB_KEY) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLeaderboard(arr) {
+      try { localStorage.setItem(LB_KEY, JSON.stringify(arr)); } catch {}
+    }
+
+    async function saveScoreToLeaderboard() {
+      if (!lastRunEntry || lbSavedThisRun) return;
+      const name = (lbPlayerNameInput.value || "").trim().slice(0, 20) || "Player";
+      savePlayerName(name);
+
+      const entry = {
+        name,
+        score: Math.min(10000000, Math.max(0, Math.round(Number(lastRunEntry.score) || 0))),
+        wave: Math.min(999, Math.max(1, Math.round(Number(lastRunEntry.wave) || 1))),
+        accuracy: Math.min(100, Math.max(0, Math.round(Number(lastRunEntry.accuracy) || 0))),
+        mode: lastRunEntry.mode === "reload" ? "reload" : "normal",
+        tense: String(lastRunEntry.tense || "Mixed").slice(0, 30),
+        difficulty: String(lastRunEntry.difficulty || "ปานกลาง").slice(0, 20),
+        date: String(lastRunEntry.date || new Date().toLocaleDateString("th-TH")).slice(0, 25)
+      };
+
+      lbSavedThisRun = true;
+      lbSaveBtn.disabled = true;
+      lbSaveBtn.classList.add("opacity-50", "cursor-not-allowed");
+      lbSaveBtn.textContent = "⏳ กำลังบันทึก...";
+
+      // บันทึกสำรองลง localStorage เสมอ
+      const list = loadLeaderboard();
+      list.push(entry);
+      list.sort((a, b) => b.score - a.score || b.wave - a.wave);
+      saveLeaderboard(list.slice(0, 30));
+
+      // บันทึกขึ้น Firebase Firestore (ออนไลน์ข้ามเครื่อง)
+      let savedOnline = false;
+      if (fbDb) {
+        try {
+          await fbDb.collection("leaderboard").add({
+            ...entry,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          savedOnline = true;
+          onlineLbCache = null; // refresh on next open
+        } catch (err) {
+          console.warn("Firestore save failed, kept in localStorage:", err);
+        }
+      }
+
+      lbSaveBtn.textContent = savedOnline ? "☁️ บันทึกออนไลน์แล้ว" : "✅ บันทึกในเครื่องแล้ว";
+      lbSaveMsg.textContent = savedOnline
+        ? "☁️ บันทึกคะแนนขึ้นตารางอันดับออนไลน์ (Firebase) เรียบร้อย!"
+        : "💾 บันทึกในเครื่องแล้ว (ออฟไลน์/ยังไม่เปิด Firestore)";
+      lbSaveMsg.classList.remove("hidden");
+      sfx.upgrade();
+    }
+
+    function renderLeaderboard(sourceList) {
+      const all = sourceList || onlineLbCache || loadLeaderboard();
+      const filtered = currentLbFilter === "all"
+        ? all
+        : all.filter(item => item.mode === currentLbFilter);
+      const top = filtered.slice(0, 10);
+
+      document.querySelectorAll(".lb-tab").forEach(btn => {
+        const active = btn.dataset.lbfilter === currentLbFilter;
+        btn.className = active
+          ? "lb-tab px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer bg-cyan-500/25 border-cyan-400 text-cyan-200"
+          : "lb-tab px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-500";
+      });
+
+      const lbClearBtn = document.getElementById("lbClearBtn");
+      if (lbClearBtn) lbClearBtn.classList.toggle("hidden", !!onlineLbCache);
+
+      if (top.length === 0) {
+        lbList.innerHTML = `<div class="p-6 text-center text-sm text-slate-400 bg-slate-950/60 rounded-2xl border border-slate-800">ยังไม่มีสถิติในหมวดนี้ — เล่นจบแล้วบันทึกอันดับแรกของคุณได้เลย!</div>`;
+        return;
+      }
+
+      const medals = ["🥇", "🥈", "🥉"];
+      lbList.innerHTML = top.map((row, i) => {
+        const rank = medals[i] || `#${i + 1}`;
+        const modeBadge = row.mode === "reload"
+          ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">Reload</span>`
+          : `<span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-bold">ปกติ</span>`;
+        const rowBg = i === 0 ? "bg-amber-500/10 border-amber-400/50" : "bg-slate-800/75 border-slate-700/80";
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${rowBg}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 text-center font-black text-base shrink-0">${rank}</span>
+              <div class="min-w-0">
+                <div class="font-bold text-white text-sm truncate">${escapeHtml(row.name)} ${modeBadge}</div>
+                <div class="text-[11px] text-slate-400 truncate">Wave ${row.wave} • แม่น ${row.accuracy}% • ${escapeHtml(row.tense)} • ${escapeHtml(row.difficulty)}</div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-black text-amber-300 text-base">${Number(row.score).toLocaleString()}</div>
+              <div class="text-[10px] text-slate-500">${escapeHtml(row.date || "")}</div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    async function openLeaderboard(filter) {
+      if (filter) currentLbFilter = filter;
+      leaderboardModal.classList.remove("hidden");
+      if (fbDb) {
+        lbList.innerHTML = `<div class="p-6 text-center text-sm text-cyan-300 bg-slate-950/60 rounded-2xl border border-slate-800">☁️ กำลังโหลดอันดับออนไลน์...</div>`;
+        try {
+          const snap = await fbDb.collection("leaderboard")
+            .orderBy("score", "desc")
+            .limit(50)
+            .get();
+          const rows = snap.docs.map(d => d.data());
+          onlineLbCache = rows;
+          renderLeaderboard(rows);
+          return;
+        } catch (err) {
+          console.warn("Firestore read failed, falling back to localStorage:", err);
+          onlineLbCache = null;
+        }
+      }
+      renderLeaderboard(loadLeaderboard());
+    }
+
+    function closeLeaderboard() {
+      leaderboardModal.classList.add("hidden");
+    }
+
+    // =========================================================================
     // สกิลพิเศษ (TIME FREEZE & EMP BLAST)
     // =========================================================================
     function useFreezeSkill() {
@@ -2805,6 +3039,27 @@
     document.getElementById("summaryShopBtn").addEventListener("click", openShop);
     document.getElementById("perkShopBtn").addEventListener("click", openShop);
     document.getElementById("shopCloseBtn").addEventListener("click", closeShop);
+
+    // ตารางอันดับคะแนน (Leaderboard)
+    document.getElementById("homeLbBtn").addEventListener("click", () => openLeaderboard("all"));
+    document.getElementById("summaryLbBtn").addEventListener("click", () => openLeaderboard(lastRunEntry?.mode || "all"));
+    document.getElementById("lbCloseBtn").addEventListener("click", closeLeaderboard);
+    lbSaveBtn.addEventListener("click", saveScoreToLeaderboard);
+    lbPlayerNameInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); saveScoreToLeaderboard(); }
+    });
+    document.querySelectorAll(".lb-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentLbFilter = btn.dataset.lbfilter;
+        renderLeaderboard();
+      });
+    });
+    document.getElementById("lbClearBtn").addEventListener("click", () => {
+      if (confirm("ต้องการล้างตารางอันดับคะแนนทั้งหมดใช่ไหม?")) {
+        saveLeaderboard([]);
+        renderLeaderboard();
+      }
+    });
     perkRerollBtn.addEventListener("click", () => {
       if (!(state.rerolls > 0)) return;
       state.rerolls--;

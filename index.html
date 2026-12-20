@@ -309,10 +309,13 @@
         <div id="mpLobbyWaiting" class="hidden">
           <div class="text-center p-4 rounded-2xl bg-slate-950/80 border border-cyan-500/40 mb-3">
             <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">รหัสห้อง (ส่งให้เพื่อน)</div>
-            <div class="flex items-center justify-center gap-2 mt-1">
+            <div class="flex items-center justify-center gap-2 mt-1 flex-wrap">
               <span id="mpRoomCodeText" class="text-3xl sm:text-4xl font-black tracking-widest text-amber-300">-----</span>
-              <button id="mpCopyCodeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-cyan-200 cursor-pointer">
-                📋 คัดลอก
+              <button id="mpCopyCodeBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-cyan-200 cursor-pointer">
+                📋 รหัส
+              </button>
+              <button id="mpShareLinkBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-500/25 hover:bg-indigo-500/40 border border-indigo-400/60 text-xs font-bold text-indigo-200 cursor-pointer">
+                🔗 ลิงก์เชิญ
               </button>
             </div>
             <div id="mpRoomMetaText" class="text-xs text-slate-300 mt-2">---</div>
@@ -486,15 +489,21 @@
           <p id="targetSentence" class="order-3 sm:order-2 w-full sm:w-auto sm:flex-1 sm:min-w-0 text-sm sm:text-base font-semibold text-slate-100 leading-snug text-center sm:text-left break-words sm:truncate">
             กำลังสแกนหาเอเลี่ยน...
           </p>
-          <div class="order-2 sm:order-3 flex items-center gap-1.5 shrink-0">
+          <div class="order-2 sm:order-3 flex items-center gap-1 sm:gap-1.5 shrink-0">
             <button id="reloadBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/60 text-amber-200 text-xs font-black cursor-pointer transition-transform active:scale-95" title="ตอบคำถามเพื่อเติมกระสุน (คีย์ R)">
               🔄 <span class="hidden sm:inline">RELOAD</span>
             </button>
-            <button id="skillFreezeBtn" type="button" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/50 text-sky-200 text-xs font-bold cursor-pointer transition-transform active:scale-95 disabled:cursor-not-allowed" title="หยุดเวลาเอเลี่ยน 4 วินาที (คีย์ F)">
-              ❄️ <span id="freezeCount">1</span>
+            <button id="skillHintBtn" type="button" class="px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 text-[11px] sm:text-xs font-bold cursor-pointer transition-transform active:scale-95 disabled:cursor-not-allowed" title="50/50 ตัดตัวเลือกผิด 2 ข้อ (คีย์ Q)">
+              💡<span id="hintCount" class="ml-0.5">2</span>
             </button>
-            <button id="skillEmpBtn" type="button" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/50 text-rose-200 text-xs font-bold cursor-pointer transition-transform active:scale-95 disabled:cursor-not-allowed" title="ยิงคลื่น EMP ทำลายเป้าทันที (คีย์ E)">
-              💥 <span id="empCount">1</span>
+            <button id="skillLaserBtn" type="button" class="px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-lg bg-fuchsia-500/20 hover:bg-fuchsia-500/35 border border-fuchsia-400/50 text-fuchsia-200 text-[11px] sm:text-xs font-bold cursor-pointer transition-transform active:scale-95 disabled:cursor-not-allowed" title="เลเซอร์กวาดจอ -1 HP ทุกตัว (คีย์ W)">
+              ⚡<span id="laserCount" class="ml-0.5">1</span>
+            </button>
+            <button id="skillFreezeBtn" type="button" class="px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/50 text-sky-200 text-[11px] sm:text-xs font-bold cursor-pointer transition-transform active:scale-95 disabled:cursor-not-allowed" title="หยุดเวลาเอเลี่ยน 4 วินาที (คีย์ F)">
+              ❄️<span id="freezeCount" class="ml-0.5">1</span>
+            </button>
+            <button id="skillEmpBtn" type="button" class="px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/50 text-rose-200 text-[11px] sm:text-xs font-bold cursor-pointer transition-transform active:scale-95 disabled:cursor-not-allowed" title="ยิงคลื่น EMP ทำลายเป้าทันที (คีย์ E)">
+              💥<span id="empCount" class="ml-0.5">1</span>
             </button>
           </div>
         </div>
@@ -637,16 +646,21 @@
     </div>
   </section>
 
-  <!-- ==================== ร้านค้าอัปเกรดถาวร (META PROGRESSION SHOP) ==================== -->
+  <!-- ==================== ร้านค้าอัปเกรดถาวร / สกิน / รางวัล ==================== -->
   <div id="shopModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-2xl bg-slate-900 border-2 border-amber-400/60 rounded-3xl p-5 sm:p-6">
-      <div class="flex items-center justify-between mb-1 gap-2">
-        <h3 class="text-xl sm:text-2xl font-black text-white">🛒 ร้านค้าอัปเกรดถาวร</h3>
+      <div class="flex items-center justify-between mb-2 gap-2">
+        <h3 class="text-xl sm:text-2xl font-black text-white">🛒 ร้านค้า &amp; คลังรางวัล</h3>
         <span class="px-3 py-1 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-300 font-black">🪙 <span id="shopCoins">0</span></span>
       </div>
-      <p class="text-xs text-slate-400 mb-4">เก็บเหรียญจากการตอบถูก (+1), เคลียร์เวฟ (+2) และปราบบอส (+10) • อัปเกรดเป็นของถาวร มีผลตั้งแต่เริ่มรอบถัดไป</p>
-      <div id="shopGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[60vh] overflow-y-auto custom-scroll pr-1"></div>
-      <button id="shopCloseBtn" type="button" class="mt-4 w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold cursor-pointer">ปิดร้านค้า</button>
+      <div class="flex gap-1.5 mb-3">
+        <button type="button" data-shoptab="upgrades" class="shop-tab flex-1 py-2 rounded-xl text-xs font-black border cursor-pointer bg-amber-500/25 border-amber-400 text-amber-200">⚡ อัปเกรด</button>
+        <button type="button" data-shoptab="skins" class="shop-tab flex-1 py-2 rounded-xl text-xs font-black border cursor-pointer bg-slate-800 border-slate-700 text-slate-300">🎨 สกินป้อม</button>
+        <button type="button" data-shoptab="achievements" class="shop-tab flex-1 py-2 rounded-xl text-xs font-black border cursor-pointer bg-slate-800 border-slate-700 text-slate-300">🏅 รางวัล <span id="achCountBadge" class="ml-0.5 text-[10px]">0/8</span></button>
+      </div>
+      <p id="shopSubtitle" class="text-xs text-slate-400 mb-3">เก็บเหรียญจากการตอบถูก (+1), เคลียร์เวฟ (+2) และปราบบอส (+10) • อัปเกรดเป็นของถาวร</p>
+      <div id="shopGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[55vh] overflow-y-auto custom-scroll pr-1"></div>
+      <button id="shopCloseBtn" type="button" class="mt-4 w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold cursor-pointer">ปิดหน้าต่าง</button>
     </div>
   </div>
 
@@ -657,13 +671,39 @@
         <h3 class="text-xl sm:text-2xl font-black text-white">🏆 ตารางอันดับคะแนน (Top 10)</h3>
         <button id="lbClearBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/40 text-rose-300 text-xs font-bold cursor-pointer">ล้างอันดับ</button>
       </div>
-      <div class="flex gap-2 mb-3">
+      <div class="flex flex-wrap gap-2 mb-2.5">
         <button type="button" data-lbfilter="all" class="lb-tab px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer bg-cyan-500/25 border-cyan-400 text-cyan-200">🌌 ทั้งหมด</button>
         <button type="button" data-lbfilter="normal" class="lb-tab px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer bg-slate-800 border-slate-700 text-slate-300">🎯 โหมดปกติ</button>
         <button type="button" data-lbfilter="reload" class="lb-tab px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer bg-slate-800 border-slate-700 text-slate-300">🔫 โหมด Reload</button>
       </div>
-      <div id="lbList" class="space-y-1.5 max-h-[55vh] overflow-y-auto custom-scroll pr-1"></div>
+      <div class="grid grid-cols-2 gap-2 mb-3">
+        <select id="lbDiffFilter" class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-slate-200 outline-none focus:border-cyan-400">
+          <option value="all">ระดับ: ทั้งหมด</option>
+          <option value="ง่าย">ระดับ: ง่าย</option>
+          <option value="ปานกลาง">ระดับ: ปานกลาง</option>
+          <option value="ท้าทาย">ระดับ: ท้าทาย</option>
+        </select>
+        <select id="lbTenseFilter" class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-slate-200 outline-none focus:border-cyan-400">
+          <option value="all">Tense: ทั้งหมด</option>
+          <option value="Mixed">Mixed (รวมทุก Tense)</option>
+          <option value="Past Simple">Past Simple</option>
+          <option value="Present Simple">Present Simple</option>
+          <option value="Present Continuous">Present Continuous</option>
+          <option value="Future Simple">Future Simple</option>
+          <option value="Present Perfect">Present Perfect</option>
+        </select>
+      </div>
+      <div id="lbList" class="space-y-1.5 max-h-[50vh] overflow-y-auto custom-scroll pr-1"></div>
       <button id="lbCloseBtn" type="button" class="mt-4 w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold cursor-pointer">ปิดตารางอันดับ</button>
+    </div>
+  </div>
+
+  <!-- Achievement Unlock Toast -->
+  <div id="achToast" class="hidden pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl bg-slate-900/95 border-2 border-amber-400 shadow-2xl shadow-amber-500/20 flex items-center gap-2.5 max-w-[92vw]">
+    <span id="achToastIcon" class="text-2xl">🏅</span>
+    <div>
+      <div class="text-[10px] font-black uppercase tracking-wider text-amber-300">Achievement Unlocked!</div>
+      <div id="achToastText" class="text-xs sm:text-sm font-bold text-white">---</div>
     </div>
   </div>
 
@@ -935,6 +975,10 @@
     const targetBadge = document.getElementById("targetBadge");
     const targetTenseTag = document.getElementById("targetTenseTag");
     const targetSentence = document.getElementById("targetSentence");
+    const skillHintBtn = document.getElementById("skillHintBtn");
+    const skillLaserBtn = document.getElementById("skillLaserBtn");
+    const hintCountEl = document.getElementById("hintCount");
+    const laserCountEl = document.getElementById("laserCount");
     const skillFreezeBtn = document.getElementById("skillFreezeBtn");
     const skillEmpBtn = document.getElementById("skillEmpBtn");
     const freezeCountEl = document.getElementById("freezeCount");
@@ -1128,6 +1172,12 @@
       bonusBossDmg: 0,
       scoreMult: 1,
       perks: [],
+      hintCharges: 2,
+      laserCharges: 1,
+      hintKey: "",
+      hintEliminated: [],
+      laserBeamTimer: 0,
+      runPowerUps: 0,
       freezeCharges: 1,
       empCharges: 1,
       freezeTimer: 0,
@@ -1432,11 +1482,18 @@
       hudShieldMobile.textContent = shieldLabel;
       hudShieldMobile.className = shieldClass;
 
+      hintCountEl.textContent = state.hintCharges || 0;
+      laserCountEl.textContent = state.laserCharges || 0;
       freezeCountEl.textContent = state.freezeCharges;
       empCountEl.textContent = state.empCharges;
       const blocked = state.modalOpen || state.paused;
+      const hasQuestion = state.mode === "reload" ? !!state.reloadQ : !!getLockedEnemy();
+      skillHintBtn.disabled = (state.hintCharges || 0) <= 0 || !hasQuestion || (state.hintEliminated && state.hintEliminated.length >= 2) || blocked;
+      skillLaserBtn.disabled = (state.laserCharges || 0) <= 0 || state.enemies.length === 0 || blocked;
       skillFreezeBtn.disabled = state.freezeCharges <= 0 || state.freezeTimer > 0 || blocked;
       skillEmpBtn.disabled = state.empCharges <= 0 || state.enemies.length === 0 || blocked;
+      skillHintBtn.classList.toggle("opacity-40", skillHintBtn.disabled);
+      skillLaserBtn.classList.toggle("opacity-40", skillLaserBtn.disabled);
       skillFreezeBtn.classList.toggle("opacity-40", skillFreezeBtn.disabled);
       skillEmpBtn.classList.toggle("opacity-40", skillEmpBtn.disabled);
 
@@ -1554,9 +1611,17 @@
       }
       targetSentence.innerHTML = html;
 
+      const qKey = `${target.id}:${q.sentence}`;
+      if (state.hintKey !== qKey) {
+        state.hintKey = qKey;
+        state.hintEliminated = [];
+      }
       answerButtons.forEach((btn, idx) => {
-        btn.disabled = false;
+        const elim = state.hintEliminated.includes(idx);
+        btn.disabled = elim;
         btn.classList.remove("opacity-50");
+        btn.classList.toggle("opacity-25", elim);
+        btn.classList.toggle("line-through", elim);
         btn.querySelector(".ans-text").textContent = q.choices[idx] || "---";
       });
       updateHUD();
@@ -1611,6 +1676,7 @@
     // =========================================================================
     function startWave(waveNum) {
       state.wave = waveNum;
+      if (waveNum >= 5) unlockAchievement("wave_5");
       state.isBossWave = waveNum % 5 === 0;
       state.enemies = [];
       state.enemyShots = [];
@@ -1820,6 +1886,7 @@
         state.correctShots++;
         state.combo++;
         if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+        if (state.combo >= 10) unlockAchievement("combo_10");
 
         // ตรวจสอบอัปเกรดป้อมปืน & โล่
         const prevLevel = state.turretLevel;
@@ -1982,6 +2049,9 @@
         state.bannerTimer = Math.max(0, state.bannerTimer - dt);
       }
       let buffChanged = false;
+      if (state.laserBeamTimer > 0) {
+        state.laserBeamTimer = Math.max(0, state.laserBeamTimer - dt);
+      }
       if (state.freezeTimer > 0) {
         state.freezeTimer = Math.max(0, state.freezeTimer - dt);
         buffChanged = true;
@@ -2526,9 +2596,10 @@
       ctx.save();
       ctx.translate(turretX, turretY);
 
-      // ฐานป้อม
-      ctx.fillStyle = "#1e293b";
-      ctx.strokeStyle = state.turretLevel === 3 ? "#fbbf24" : state.turretLevel === 2 ? "#34d399" : "#22d3ee";
+      // ฐานป้อม (ใช้สีตามสกินป้อมปืนที่สวมใส่)
+      const skin = getTurretSkin();
+      ctx.fillStyle = skin.base;
+      ctx.strokeStyle = state.turretLevel === 3 ? skin.lv3 : (state.turretLevel === 2 ? "#34d399" : skin.trim);
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.arc(0, 8, 26, Math.PI, 0);
@@ -2538,7 +2609,7 @@
 
       // ลำกล้องปืน
       ctx.rotate(state.turretAngle);
-      ctx.fillStyle = "#0ea5e9";
+      ctx.fillStyle = skin.barrel;
       if (state.turretLevel >= 2) {
         ctx.fillRect(6, -9, 26, 5);
         ctx.fillRect(6, 4, 26, 5);
@@ -2546,18 +2617,31 @@
         ctx.fillRect(6, -4, 28, 8);
       }
       if (state.turretLevel === 3) {
-        ctx.fillStyle = "#fbbf24";
+        ctx.fillStyle = skin.lv3;
         ctx.fillRect(8, -2.5, 30, 5);
       }
 
       // แสงปากกระบอกปืน
       if (state.muzzleFlash > 0) {
-        ctx.fillStyle = "rgba(254, 240, 138, 0.9)";
+        ctx.fillStyle = skin.muzzle;
         ctx.beginPath();
         ctx.arc(36, 0, 10, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.restore();
+
+      // เอฟเฟกต์เลเซอร์กวาดจอ (Laser Sweep)
+      if (state.laserBeamTimer > 0) {
+        const prog = 1 - state.laserBeamTimer / 0.45;
+        const beamY = canvasH - 80 - prog * (canvasH - 90);
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, state.laserBeamTimer / 0.45);
+        ctx.fillStyle = "rgba(232, 121, 249, 0.35)";
+        ctx.fillRect(0, beamY - 22, canvasW, 44);
+        ctx.fillStyle = "#f5d0fe";
+        ctx.fillRect(0, beamY - 5, canvasW, 10);
+        ctx.restore();
+      }
 
       // กระสุนของบอส
       for (const s of state.enemyShots) {
@@ -2817,6 +2901,12 @@
         legendLuck: 0,
         enemyShots: [],
         zaps: [],
+        hintCharges: 2,
+        laserCharges: 1,
+        hintKey: "",
+        hintEliminated: [],
+        laserBeamTimer: 0,
+        runPowerUps: 0,
         freezeCharges: 1,
         empCharges: 1,
         freezeTimer: 0,
@@ -2951,6 +3041,13 @@
 
       if (mpActive) {
         mpFinishedMatch = true;
+        meta.stats.mpPlayed = (meta.stats.mpPlayed || 0) + 1;
+        unlockAchievement("mp_player");
+        if (isMpVictory && mpRoomData?.mpType === "versus") {
+          meta.stats.vsWins = (meta.stats.vsWins || 0) + 1;
+          unlockAchievement("vs_winner");
+        }
+        saveMeta();
         mpSyncMyPlayer(true, isMpVictory);
       }
 
@@ -3006,13 +3103,23 @@
       lbSaveBtn.textContent = "💾 บันทึกอันดับ";
       lbSaveMsg.classList.add("hidden");
 
+      if (acc >= 90 && state.totalShots >= 10) {
+        unlockAchievement("sharp_shooter");
+      }
+      const playAgainEl = document.getElementById("playAgainBtn");
       const mpPanel = document.getElementById("mpSummaryPanel");
       if (mpPanel) {
         if (mpActive && mpRoomCode) {
           mpPanel.classList.remove("hidden");
           mpRenderSummaryPanel();
+          if (playAgainEl) {
+            playAgainEl.textContent = (mpRoomData && mpRoomData.hostId === myPlayerId)
+              ? "🔁 Rematch (ห้องเดิม)"
+              : "⏳ กลับห้องรอ Rematch";
+          }
         } else {
           mpPanel.classList.add("hidden");
+          if (playAgainEl) playAgainEl.textContent = "🔄 เล่นอีกครั้ง";
         }
       }
 
@@ -3138,9 +3245,17 @@
         html = html.replace(q.clue, `<span class="text-cyan-300 font-bold">${q.clue}</span>`);
       }
       targetSentence.innerHTML = html;
+      const rKey = `reload:${q.sentence}`;
+      if (state.hintKey !== rKey) {
+        state.hintKey = rKey;
+        state.hintEliminated = [];
+      }
       answerButtons.forEach((btn, idx) => {
-        btn.disabled = false;
+        const elim = state.hintEliminated.includes(idx);
+        btn.disabled = elim;
         btn.classList.remove("opacity-50");
+        btn.classList.toggle("opacity-25", elim);
+        btn.classList.toggle("line-through", elim);
         btn.querySelector(".ans-text").textContent = q.choices[idx] || "---";
       });
     }
@@ -3154,6 +3269,7 @@
         state.combo++;
         addCoins(1);
         if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+        if (state.combo >= 10) unlockAchievement("combo_10");
         const before = state.ammo;
         state.ammo = Math.min(state.maxAmmo, state.ammo + state.reloadGain);
         sfx.upgrade();
@@ -3286,7 +3402,13 @@
       addParticles(enemy.x, enemy.y, enemy.color, enemy.isBoss ? 60 : 22, enemy.isBoss ? 1.8 : 1.1);
       addFloatingText(enemy.x, enemy.y - 10, enemy.isBoss ? `BOSS DEFEATED! +${pts}` : `+${pts}`, "#34d399", enemy.isBoss ? 20 : 16);
 
+      meta.stats.totalKills = (meta.stats.totalKills || 0) + 1;
+      if (meta.stats.totalKills >= 10) unlockAchievement("first_win");
+      else saveMeta();
+
       if (enemy.isBoss) {
+        meta.stats.bossKills = (meta.stats.bossKills || 0) + 1;
+        unlockAchievement("boss_slayer");
         sfx.bossDefeat();
         triggerShake(12, 0.35);
         state.freezeCharges = Math.min(4, state.freezeCharges + 1);
@@ -3394,6 +3516,8 @@
     function activatePowerUp(type, x, y) {
       const def = POWERUP_DEFS[type];
       if (!def) return;
+      state.runPowerUps = (state.runPowerUps || 0) + 1;
+      if (state.runPowerUps >= 5) unlockAchievement("power_collector");
       sfx.powerUp();
       addParticles(x, y, def.color, 20, 1.15);
 
@@ -3472,15 +3596,81 @@
     function loadMeta() {
       try {
         const m = JSON.parse(localStorage.getItem(META_KEY));
-        if (m && m.upgrades) return m;
+        if (m && typeof m === "object") {
+          return {
+            coins: m.coins || 0,
+            upgrades: m.upgrades || {},
+            skins: Object.assign({ classic: true }, m.skins || {}),
+            activeSkin: m.activeSkin || "classic",
+            achievements: m.achievements || {},
+            stats: Object.assign({ totalKills: 0, bossKills: 0, mpPlayed: 0, vsWins: 0 }, m.stats || {})
+          };
+        }
       } catch {}
-      return { coins: 0, upgrades: {} };
+      return {
+        coins: 0,
+        upgrades: {},
+        skins: { classic: true },
+        activeSkin: "classic",
+        achievements: {},
+        stats: { totalKills: 0, bossKills: 0, mpPlayed: 0, vsWins: 0 }
+      };
     }
     let meta = loadMeta();
     function saveMeta() {
       try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch {}
     }
     function upLv(id) { return meta.upgrades[id] || 0; }
+
+    // สกินป้อมปืน (Turret Skins)
+    const TURRET_SKINS = [
+      { id: "classic", name: "Classic Cyan",    desc: "ป้อมปราการสีฟ้านีออนมาตรฐาน",   cost: 0,   base: "#1e293b", trim: "#22d3ee", barrel: "#0ea5e9", lv3: "#fbbf24", muzzle: "rgba(254, 240, 138, 0.9)" },
+      { id: "solar",   name: "Solar Flare",     desc: "พลังงานดวงอาทิตย์สีส้มร้อนแรง",  cost: 60,  base: "#2d1610", trim: "#fb923c", barrel: "#f97316", lv3: "#fde047", muzzle: "rgba(253, 186, 116, 0.95)" },
+      { id: "emerald", name: "Emerald Matrix",  desc: "เกราะมรกตสายไซเบอร์",            cost: 90,  base: "#0c241b", trim: "#34d399", barrel: "#10b981", lv3: "#a7f3d0", muzzle: "rgba(110, 231, 183, 0.95)" },
+      { id: "cosmic",  name: "Cosmic Void",     desc: "ป้อมม่วงอวกาศเรืองแสง",          cost: 120, base: "#1e1233", trim: "#c084fc", barrel: "#a855f7", lv3: "#f472b6", muzzle: "rgba(232, 121, 249, 0.95)" },
+      { id: "gold",    name: "Golden Ace",      desc: "รุ่นพิเศษทองคำสำหรับมือโปร",     cost: 200, base: "#2b2108", trim: "#fbbf24", barrel: "#eab308", lv3: "#fef08a", muzzle: "rgba(254, 249, 195, 0.98)" }
+    ];
+    function getTurretSkin() {
+      return TURRET_SKINS.find(s => s.id === meta.activeSkin) || TURRET_SKINS[0];
+    }
+
+    // รางวัลความสำเร็จ (Achievements)
+    const ACHIEVEMENTS = [
+      { id: "first_win",       icon: "🎯", name: "ก้าวแรกนักรบ",      desc: "กำจัดเอเลี่ยนสะสมครบ 10 ตัว",            reward: 15 },
+      { id: "combo_10",        icon: "🔥", name: "แม่นราวกับจับวาง",   desc: "ทำ Combo ต่อเนื่องถึง x10",               reward: 25 },
+      { id: "wave_5",          icon: "👾", name: "ผู้พิชิตเวฟ 5",      desc: "เอาชีวิตรอดไปถึง Wave 5",                 reward: 30 },
+      { id: "boss_slayer",     icon: "🏆", name: "นักล่าบอส",          desc: "ปราบยานแม่บอสได้ 1 ตัว",                  reward: 40 },
+      { id: "power_collector", icon: "⚡", name: "นักสะสมบัฟ",         desc: "เก็บ Power-Up 5 ชิ้นในรอบเดียว",          reward: 25 },
+      { id: "sharp_shooter",   icon: "🎓", name: "เทพไวยากรณ์",        desc: "จบเกมแม่นยำ ≥ 90% (ตอบ ≥ 10 ข้อ)",       reward: 35 },
+      { id: "mp_player",       icon: "🤝", name: "สายลุยเป็นทีม",      desc: "เล่นโหมดออนไลน์ (Versus/Co-op) 1 รอบ",    reward: 25 },
+      { id: "vs_winner",       icon: "👑", name: "ราชาผู้รอดชีวิต",    desc: "ชนะโหมด Versus 1 ครั้ง",                  reward: 50 }
+    ];
+
+    let achToastTimer = null;
+    function unlockAchievement(id) {
+      if (meta.achievements[id]) return;
+      const ach = ACHIEVEMENTS.find(a => a.id === id);
+      if (!ach) return;
+      meta.achievements[id] = true;
+      meta.coins += ach.reward;
+      saveMeta();
+      refreshCoinLabels();
+      updateAchBadge();
+      const toast = document.getElementById("achToast");
+      if (toast) {
+        document.getElementById("achToastIcon").textContent = ach.icon;
+        document.getElementById("achToastText").textContent = `${ach.name} (+${ach.reward} 🪙)`;
+        toast.classList.remove("hidden");
+        if (achToastTimer) clearTimeout(achToastTimer);
+        achToastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
+      }
+      sfx.powerUp();
+    }
+
+    function updateAchBadge() {
+      const el = document.getElementById("achCountBadge");
+      if (el) el.textContent = `${Object.keys(meta.achievements || {}).length}/${ACHIEVEMENTS.length}`;
+    }
 
     // รายการอัปเกรดถาวร (ราคา = cost x (เลเวลถัดไป))
     const SHOP_ITEMS = [
@@ -3499,6 +3689,7 @@
     const shopCoinsEl = document.getElementById("shopCoins");
     const perkRerollBtn = document.getElementById("perkRerollBtn");
     const perkCoinsEl = document.getElementById("perkCoins");
+    let currentShopTab = "upgrades";
 
     function addCoins(n) {
       const moneyBuff = state.doubleMoneyTimer > 0 ? 2 : 1;
@@ -3518,11 +3709,89 @@
       document.getElementById("homeCoins").textContent = meta.coins;
       hudCoins.textContent = meta.coins;
       perkCoinsEl.textContent = meta.coins;
+      updateAchBadge();
     }
 
     function renderShop() {
       shopCoinsEl.textContent = meta.coins;
+      updateAchBadge();
+      document.querySelectorAll(".shop-tab").forEach(btn => {
+        const active = btn.dataset.shoptab === currentShopTab;
+        btn.className = active
+          ? "shop-tab flex-1 py-2 rounded-xl text-xs font-black border cursor-pointer bg-amber-500/25 border-amber-400 text-amber-200"
+          : "shop-tab flex-1 py-2 rounded-xl text-xs font-black border cursor-pointer bg-slate-800 border-slate-700 text-slate-300";
+      });
+      const sub = document.getElementById("shopSubtitle");
       shopGrid.innerHTML = "";
+
+      if (currentShopTab === "skins") {
+        if (sub) sub.textContent = "แต่งสีป้อมปืนด้วยเหรียญที่สะสม — สกินที่เลือกจะแสดงผลทันทีในเกม!";
+        TURRET_SKINS.forEach(skin => {
+          const owned = !!meta.skins[skin.id];
+          const equipped = meta.activeSkin === skin.id;
+          const can = !owned && meta.coins >= skin.cost;
+          const btnText = equipped ? "กำลังใช้งาน ✓" : (owned ? "สวมใส่" : `🪙 ${skin.cost}`);
+          const btnClass = equipped
+            ? "bg-emerald-500/25 text-emerald-300 border border-emerald-400/50"
+            : owned
+              ? "bg-cyan-500 text-slate-950 hover:bg-cyan-400 cursor-pointer"
+              : can
+                ? "bg-amber-400 text-slate-900 hover:bg-amber-300 cursor-pointer"
+                : "bg-slate-700 text-slate-400 cursor-not-allowed";
+          const card = document.createElement("div");
+          card.className = `rounded-2xl p-3 border bg-slate-800/80 ${equipped ? "border-emerald-400/70" : "border-slate-700"} flex items-center justify-between gap-2`;
+          card.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-full shrink-0 border-2 flex items-center justify-center" style="background:${skin.base};border-color:${skin.trim}">
+                <div class="w-5 h-2 rounded-sm" style="background:${skin.barrel}"></div>
+              </div>
+              <div class="min-w-0">
+                <div class="font-black text-white text-sm truncate">${skin.name}</div>
+                <div class="text-[11px] text-slate-400 truncate">${skin.desc}</div>
+              </div>
+            </div>
+            <button type="button" class="skin-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-black ${btnClass}" ${(!owned && !can) || equipped ? "disabled" : ""}>${btnText}</button>`;
+          card.querySelector(".skin-btn").addEventListener("click", () => {
+            if (owned) {
+              meta.activeSkin = skin.id;
+            } else if (meta.coins >= skin.cost) {
+              meta.coins -= skin.cost;
+              meta.skins[skin.id] = true;
+              meta.activeSkin = skin.id;
+            } else {
+              return;
+            }
+            saveMeta();
+            sfx.upgrade();
+            renderShop();
+            refreshCoinLabels();
+          });
+          shopGrid.appendChild(card);
+        });
+        return;
+      }
+
+      if (currentShopTab === "achievements") {
+        if (sub) sub.textContent = "ปลดล็อกรางวัลเพื่อรับเหรียญโบนัสอัตโนมัติ!";
+        ACHIEVEMENTS.forEach(ach => {
+          const done = !!meta.achievements[ach.id];
+          const card = document.createElement("div");
+          card.className = `rounded-2xl p-3 border flex items-center justify-between gap-2 ${done ? "bg-amber-500/10 border-amber-400/60" : "bg-slate-800/60 border-slate-700/80 opacity-80"}`;
+          card.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-2xl ${done ? "" : "grayscale"}">${ach.icon}</span>
+              <div class="min-w-0">
+                <div class="font-black text-sm ${done ? "text-amber-200" : "text-slate-200"}">${ach.name}</div>
+                <div class="text-[11px] text-slate-400">${ach.desc}</div>
+              </div>
+            </div>
+            <span class="shrink-0 px-2 py-1 rounded-lg text-[11px] font-black ${done ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40" : "bg-slate-900 text-amber-300 border border-slate-700"}">${done ? "✓ แล้ว" : `+${ach.reward} 🪙`}</span>`;
+          shopGrid.appendChild(card);
+        });
+        return;
+      }
+
+      if (sub) sub.textContent = "เก็บเหรียญจากการตอบถูก (+1), เคลียร์เวฟ (+2) และปราบบอส (+10) • อัปเกรดเป็นของถาวร";
       SHOP_ITEMS.forEach(item => {
         const lv = upLv(item.id);
         const maxed = lv >= item.max;
@@ -3690,9 +3959,14 @@
 
     function renderLeaderboard(sourceList) {
       const all = sourceList || onlineLbCache || loadLeaderboard();
-      const filtered = currentLbFilter === "all"
-        ? all
-        : all.filter(item => item.mode === currentLbFilter);
+      const diffFilter = document.getElementById("lbDiffFilter")?.value || "all";
+      const tenseFilter = document.getElementById("lbTenseFilter")?.value || "all";
+      const filtered = all.filter(item => {
+        if (currentLbFilter !== "all" && item.mode !== currentLbFilter) return false;
+        if (diffFilter !== "all" && item.difficulty !== diffFilter) return false;
+        if (tenseFilter !== "all" && item.tense !== tenseFilter) return false;
+        return true;
+      });
       const top = filtered.slice(0, 10);
 
       document.querySelectorAll(".lb-tab").forEach(btn => {
@@ -3763,6 +4037,43 @@
     // =========================================================================
     // สกิลพิเศษ (TIME FREEZE & EMP BLAST)
     // =========================================================================
+    function useHintSkill() {
+      if (!state.running || state.modalOpen || state.paused || (state.hintCharges || 0) <= 0) return;
+      const q = state.mode === "reload" ? state.reloadQ : getLockedEnemy()?.question;
+      if (!q || !q.choices || state.hintEliminated.length >= 2) return;
+      const wrongIdxs = [];
+      q.choices.forEach((c, idx) => {
+        if (c !== q.answer && !state.hintEliminated.includes(idx)) wrongIdxs.push(idx);
+      });
+      const picked = shuffleArray(wrongIdxs).slice(0, 2);
+      if (picked.length === 0) return;
+      state.hintCharges--;
+      state.hintEliminated = state.hintEliminated.concat(picked);
+      sfx.upgrade();
+      addFloatingText(canvasW / 2, canvasH * 0.65, "💡 50/50! ตัดตัวเลือกผิด 2 ข้อ", "#6ee7b7", 17);
+      if (state.mode === "reload") renderReloadUI();
+      else updateTargetUI();
+    }
+
+    function useLaserSkill() {
+      if (!state.running || state.modalOpen || state.paused || (state.laserCharges || 0) <= 0) return;
+      if (state.enemies.length === 0) return;
+      state.laserCharges--;
+      state.laserBeamTimer = 0.45;
+      state.enemyShots = [];
+      sfx.bossDefeat();
+      triggerShake(10, 0.28);
+      const dmg = state.overdriveTimer > 0 ? 2 : 1;
+      const targets = [...state.enemies];
+      targets.forEach(e => {
+        addParticles(e.x, e.y, "#e879f9", 14, 1.0);
+        damageEnemy(e, dmg, 0);
+      });
+      addFloatingText(canvasW / 2, canvasH * 0.42, `⚡ LASER SWEEP! -${dmg} HP`, "#f0abfc", 20);
+      updateHUD();
+      updateTargetUI();
+    }
+
     function useFreezeSkill() {
       if (!state.running || state.modalOpen || state.paused || state.freezeCharges <= 0 || state.freezeTimer > 0) return;
       state.freezeCharges--;
@@ -4037,7 +4348,15 @@
             seed: data.seed
           });
         } else if (data.status === "waiting") {
-          mpRenderWaitingRoom();
+          if (prevStatus === "playing" && !state.running) {
+            mpActive = false;
+            mpFinishedMatch = false;
+            showScreen("home", "lobby");
+            mpShowWaitingRoom();
+            mpSyncMyPlayer(true);
+          } else {
+            mpRenderWaitingRoom();
+          }
         }
       }, handleMpFirestoreError);
 
@@ -4122,6 +4441,36 @@
           coopShield: false,
           updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         });
+      } catch (err) {
+        handleMpFirestoreError(err);
+      }
+    }
+
+    async function mpRematch() {
+      if (!fbDb || !mpRoomCode || !mpRoomData || mpRoomData.hostId !== myPlayerId) return;
+      const baseHp = DIFFICULTY_CONFIG[mpRoomData.difficulty || "medium"].lives;
+      const newSeed = Math.floor(1 + Math.random() * 2000000000);
+      try {
+        mpActive = false;
+        mpFinishedMatch = false;
+        await fbDb.collection("rooms").doc(mpRoomCode).update({
+          status: "waiting",
+          seed: newSeed,
+          startedAtMs: 0,
+          coopHp: baseHp + Math.max(1, mpPlayers.length),
+          coopMaxHp: baseHp + Math.max(1, mpPlayers.length),
+          coopWave: 1,
+          coopScore: 0,
+          coopKills: 0,
+          coopShield: false,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        mpSentAttack = 0;
+        await fbDb.collection("rooms").doc(mpRoomCode).collection("players").doc(myPlayerId).set(
+          mpBuildMyPlayerDoc(true, { alive: true, hp: baseHp, score: 0 })
+        );
+        showScreen("home", "lobby");
+        mpShowWaitingRoom();
       } catch (err) {
         handleMpFirestoreError(err);
       }
@@ -4388,9 +4737,27 @@
         await navigator.clipboard.writeText(mpRoomCode);
         const btn = document.getElementById("mpCopyCodeBtn");
         btn.textContent = "✅ คัดลอกแล้ว";
-        setTimeout(() => { btn.textContent = "📋 คัดลอก"; }, 1400);
+        setTimeout(() => { btn.textContent = "📋 รหัส"; }, 1400);
       } catch {
         prompt("คัดลอกรหัสห้อง:", mpRoomCode);
+      }
+    });
+    document.getElementById("mpShareLinkBtn").addEventListener("click", async () => {
+      if (!mpRoomCode) return;
+      const url = `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(mpRoomCode)}`;
+      const btn = document.getElementById("mpShareLinkBtn");
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "Tense Defender", text: `มาเล่น Tense Defender กัน! รหัสห้อง: ${mpRoomCode}`, url });
+          return;
+        }
+      } catch {}
+      try {
+        await navigator.clipboard.writeText(url);
+        btn.textContent = "✅ คัดลอกลิงก์แล้ว";
+        setTimeout(() => { btn.textContent = "🔗 ลิงก์เชิญ"; }, 1600);
+      } catch {
+        prompt("คัดลอกลิงก์เชิญเพื่อน:", url);
       }
     });
     mpStartMatchBtn.addEventListener("click", mpStartMatch);
@@ -4408,12 +4775,15 @@
     });
     document.getElementById("backToMenuBtn").addEventListener("click", stopGameToMenu);
     document.getElementById("playAgainBtn").addEventListener("click", async () => {
-      if (mpActive || mpRoomCode) {
-        await mpLeaveRoom(true);
-        isMultiFlow = true;
-        showMpError("");
-        mpShowLobbyForm();
-        showScreen("home", "lobby");
+      if (mpActive && mpRoomCode) {
+        if (mpRoomData && mpRoomData.hostId === myPlayerId) {
+          await mpRematch();
+        } else {
+          mpActive = false;
+          mpFinishedMatch = false;
+          showScreen("home", "lobby");
+          mpShowWaitingRoom();
+        }
       } else {
         startGame();
       }
@@ -4423,11 +4793,17 @@
       showScreen("home", "main");
     });
 
-    // ร้านค้า & สุ่ม Perk ใหม่
+    // ร้านค้า & แท็บสกิน/รางวัล & สุ่ม Perk ใหม่
     document.getElementById("homeShopBtn").addEventListener("click", openShop);
     document.getElementById("summaryShopBtn").addEventListener("click", openShop);
     document.getElementById("perkShopBtn").addEventListener("click", openShop);
     document.getElementById("shopCloseBtn").addEventListener("click", closeShop);
+    document.querySelectorAll(".shop-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentShopTab = btn.dataset.shoptab;
+        renderShop();
+      });
+    });
 
     // ตารางอันดับคะแนน (Leaderboard)
     document.getElementById("homeLbBtn").addEventListener("click", () => openLeaderboard("all"));
@@ -4443,6 +4819,8 @@
         renderLeaderboard();
       });
     });
+    document.getElementById("lbDiffFilter").addEventListener("change", () => renderLeaderboard());
+    document.getElementById("lbTenseFilter").addEventListener("change", () => renderLeaderboard());
     document.getElementById("lbClearBtn").addEventListener("click", () => {
       if (confirm("ต้องการล้างตารางอันดับคะแนนทั้งหมดใช่ไหม?")) {
         saveLeaderboard([]);
@@ -4471,10 +4849,12 @@
     reloadAnsButtons.forEach((btn, idx) => {
       btn.addEventListener("click", () => handleReloadAnswer(idx));
     });
+    skillHintBtn.addEventListener("click", useHintSkill);
+    skillLaserBtn.addEventListener("click", useLaserSkill);
     skillFreezeBtn.addEventListener("click", useFreezeSkill);
     skillEmpBtn.addEventListener("click", useEmpSkill);
 
-    // คีย์ลัด 1-4 สำหรับยิงบนคีย์บอร์ด + R/F/E สำหรับ Reload และสกิล + P/Esc สำหรับพักเกม
+    // คีย์ลัด 1-4 สำหรับยิงบนคีย์บอร์ด + Q/W/F/E สำหรับสกิล + P/Esc สำหรับพักเกม
     window.addEventListener("keydown", e => {
       if (!state.running) return;
       if (e.key === "Escape" || e.key.toLowerCase() === "p") {
@@ -4499,6 +4879,12 @@
         const k = parseInt(e.key, 10) - 1;
         if (state.mode === "reload") answerReload(k);
         else fireAnswer(k);
+      } else if (e.key.toLowerCase() === "q") {
+        e.preventDefault();
+        useHintSkill();
+      } else if (e.key.toLowerCase() === "w") {
+        e.preventDefault();
+        useLaserSkill();
       } else if (e.key.toLowerCase() === "f") {
         e.preventDefault();
         useFreezeSkill();
@@ -4670,9 +5056,19 @@
       }
     });
 
-    // เริ่มต้นแสดงหน้าแรก
+    // เริ่มต้นแสดงหน้าแรก (หรือเปิดห้องทันทีถ้ามาจากลิงก์เชิญ ?room=CODE)
     syncSoundButtons();
-    showScreen("home");
+    updateAchBadge();
+    const urlRoomCode = (new URLSearchParams(window.location.search).get("room") || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (urlRoomCode.length >= 4) {
+      isMultiFlow = true;
+      showScreen("home", "lobby");
+      mpShowLobbyForm();
+      mpJoinCodeInput.value = urlRoomCode;
+      showMpError(`📨 ได้รับคำเชิญเข้าห้อง <strong>${escapeHtml(urlRoomCode)}</strong> — กรอกชื่อเล่นแล้วกด <strong>เข้าห้อง</strong> ได้เลย!`);
+    } else {
+      showScreen("home");
+    }
   </script>
 </body>
 </html>

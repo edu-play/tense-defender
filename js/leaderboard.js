@@ -1,6 +1,32 @@
 // =========================================================================
 // ระบบตารางอันดับคะแนนออนไลน์ (FIREBASE FIRESTORE + localStorage fallback)
 // =========================================================================
+if (typeof registerI18n === "function") {
+  registerI18n(
+    {
+      "lb.saving": "⏳ กำลังบันทึก...",
+      "lb.savedOnlineBtn": "☁️ บันทึกออนไลน์แล้ว",
+      "lb.savedLocalBtn": "✅ บันทึกในเครื่องแล้ว",
+      "lb.savedOnlineMsg": "☁️ บันทึกคะแนนขึ้นตารางอันดับออนไลน์ (Firebase) เรียบร้อย!",
+      "lb.savedLocalMsg": "💾 บันทึกในเครื่องแล้ว (ออฟไลน์/ยังไม่เปิด Firestore)",
+      "lb.empty": "ยังไม่มีสถิติในหมวดนี้ — เล่นจบแล้วบันทึกอันดับแรกของคุณได้เลย!",
+      "lb.modeNormal": "ปกติ",
+      "lb.accuracy": "แม่น {val}%",
+      "lb.loading": "☁️ กำลังโหลดอันดับออนไลน์..."
+    },
+    {
+      "lb.saving": "⏳ Saving...",
+      "lb.savedOnlineBtn": "☁️ Saved Online",
+      "lb.savedLocalBtn": "✅ Saved Locally",
+      "lb.savedOnlineMsg": "☁️ Score saved to the online leaderboard (Firebase)!",
+      "lb.savedLocalMsg": "💾 Saved locally (offline / Firestore unavailable)",
+      "lb.empty": "No scores in this category yet — finish a run to claim the #1 spot!",
+      "lb.modeNormal": "Classic",
+      "lb.accuracy": "Acc {val}%",
+      "lb.loading": "☁️ Loading online leaderboard..."
+    }
+  );
+}
 const FIREBASE_CONFIG = {
   projectId: "tense-defender-game",
   appId: "1:264953287442:web:85b645a4df6b57f35ad9cb",
@@ -80,7 +106,7 @@ async function saveScoreToLeaderboard() {
   lbSavedThisRun = true;
   lbSaveBtn.disabled = true;
   lbSaveBtn.classList.add("opacity-50", "cursor-not-allowed");
-  lbSaveBtn.textContent = "⏳ กำลังบันทึก...";
+  lbSaveBtn.textContent = t("lb.saving");
 
   // บันทึกสำรองลง localStorage เสมอ
   const list = loadLeaderboard();
@@ -103,10 +129,8 @@ async function saveScoreToLeaderboard() {
     }
   }
 
-  lbSaveBtn.textContent = savedOnline ? "☁️ บันทึกออนไลน์แล้ว" : "✅ บันทึกในเครื่องแล้ว";
-  lbSaveMsg.textContent = savedOnline
-    ? "☁️ บันทึกคะแนนขึ้นตารางอันดับออนไลน์ (Firebase) เรียบร้อย!"
-    : "💾 บันทึกในเครื่องแล้ว (ออฟไลน์/ยังไม่เปิด Firestore)";
+  lbSaveBtn.textContent = savedOnline ? t("lb.savedOnlineBtn") : t("lb.savedLocalBtn");
+  lbSaveMsg.textContent = savedOnline ? t("lb.savedOnlineMsg") : t("lb.savedLocalMsg");
   lbSaveMsg.classList.remove("hidden");
   sfx.upgrade();
 }
@@ -134,7 +158,7 @@ function renderLeaderboard(sourceList) {
   if (lbClearBtn) lbClearBtn.classList.toggle("hidden", !!onlineLbCache);
 
   if (top.length === 0) {
-    lbList.innerHTML = `<div class="p-6 text-center text-sm text-slate-400 bg-slate-950/60 rounded-2xl border border-slate-800">ยังไม่มีสถิติในหมวดนี้ — เล่นจบแล้วบันทึกอันดับแรกของคุณได้เลย!</div>`;
+    lbList.innerHTML = `<div class="p-6 text-center text-sm text-slate-400 bg-slate-950/60 rounded-2xl border border-slate-800">${t("lb.empty")}</div>`;
     return;
   }
 
@@ -143,15 +167,16 @@ function renderLeaderboard(sourceList) {
     const rank = medals[i] || `#${i + 1}`;
     const modeBadge = row.mode === "reload"
       ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">Reload</span>`
-      : `<span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-bold">ปกติ</span>`;
+      : `<span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-bold">${t("lb.modeNormal")}</span>`;
     const rowBg = i === 0 ? "bg-amber-500/10 border-amber-400/50" : "bg-slate-800/75 border-slate-700/80";
+    const diffLabel = typeof getDifficultyLabel === "function" ? getDifficultyLabel(row.difficulty) : row.difficulty;
     return `
       <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${rowBg}">
         <div class="flex items-center gap-2.5 min-w-0">
           <span class="w-7 text-center font-black text-base shrink-0">${rank}</span>
           <div class="min-w-0">
             <div class="font-bold text-white text-sm truncate">${escapeHtml(row.name)} ${modeBadge}</div>
-            <div class="text-[11px] text-slate-400 truncate">Wave ${row.wave} • แม่น ${row.accuracy}% • ${escapeHtml(row.tense)} • ${escapeHtml(row.difficulty)}</div>
+            <div class="text-[11px] text-slate-400 truncate">Wave ${row.wave} • ${t("lb.accuracy", { val: row.accuracy })} • ${escapeHtml(row.tense)} • ${escapeHtml(diffLabel)}</div>
           </div>
         </div>
         <div class="text-right shrink-0">
@@ -166,7 +191,7 @@ async function openLeaderboard(filter) {
   if (filter) currentLbFilter = filter;
   leaderboardModal.classList.remove("hidden");
   if (fbDb) {
-    lbList.innerHTML = `<div class="p-6 text-center text-sm text-cyan-300 bg-slate-950/60 rounded-2xl border border-slate-800">☁️ กำลังโหลดอันดับออนไลน์...</div>`;
+    lbList.innerHTML = `<div class="p-6 text-center text-sm text-cyan-300 bg-slate-950/60 rounded-2xl border border-slate-800">${t("lb.loading")}</div>`;
     try {
       const snap = await fbDb.collection("leaderboard")
         .orderBy("score", "desc")

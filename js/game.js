@@ -52,6 +52,147 @@ const answerButtons = Array.from(document.querySelectorAll("#answerGrid .answer-
 
 const HIGH_SCORE_KEY = "tense_defender_high_score_v1";
 
+registerI18n(
+  {
+    "game.perk.extended_mag.desc": "ความจุกระสุน +3 นัด และเติมกระสุนเต็มทันที",
+    "game.perk.cryo_core.desc": "เอเลี่ยนเคลื่อนที่ช้าลง 18% ถาวร + รับสกิล ❄️ +1",
+    "game.perk.emp_battery.desc": "รับสกิล 💥 EMP ทันที +2 นัด",
+    "game.perk.piercing_shot.desc": "ทำดาเมจบอส +1 เพิ่มเติม และคะแนนทุกนัด +25%",
+    "game.perk.base_repair.desc": "ฟื้นฟู +1 หัวใจ (หากหัวใจเต็มจะเพิ่ม Max ❤️ +1)",
+    "game.perk.auto_shield.desc": "เปิดโล่ป้องกันทันที และได้โล่เร็วขึ้นทุก 4 Combo",
+    "game.perk.twin_barrel.desc": "ป้อมปืนขั้นต่ำ Lv.2 ถาวร (ไม่ตกเหลือ Lv.1 เมื่อพลาด)",
+    "game.perk.quick_hands.desc": "ตอบถูก 1 ข้อ ได้กระสุนเพิ่มอีก +2 นัด",
+    "game.perk.crit_mastery.desc": "ตัวคูณคะแนนจาก Combo แรงขึ้น +40%",
+    "game.perk.ricochet.desc": "กระสุนเด้งขอบจอซ้าย/ขวา และเด้งใส่ศัตรูตัวถัดไป +1 ครั้ง (โหมดปกติ: สายฟ้าเด้งเมื่อศัตรูตาย) • ซ้อนได้",
+    "game.perk.nova.desc": "ศัตรูตายแล้วระเบิดเป็นวง ทำดาเมจ 1 รอบตัว (ซ้อนแล้ววงใหญ่ขึ้น)",
+    "game.perk.phoenix.desc": "เมื่อหัวใจหมด ฐานฟื้นคืนชีพ 1 ครั้งพร้อม 2 หัวใจ",
+    "game.perk.midas.desc": "ได้เหรียญ x2 ตลอดรอบนี้ (เอาไปซื้ออัปเกรดถาวร)",
+    "game.soundOff": "เสียง: ปิด",
+    "game.soundOn": "เสียง: เปิด",
+    "game.badgeOnline": "👥 เล่นหลายคน (Online)",
+    "game.btnLobby": "➡️ ไปที่ห้องเล่นหลายคน (LOBBY)",
+    "game.badgeSolo": "👤 เล่นคนเดียว (Solo)",
+    "game.btnStart": "🚀 เริ่มภารกิจ (START)",
+    "game.turretLv": "ป้อม Lv.{lv}",
+    "game.turretLvMax": "ป้อม Lv.3 ⚡",
+    "game.shieldReady": "🛡️ พร้อม",
+    "game.shieldOff": "🛡️ ปิด",
+    "game.waveNext": "เตรียมพร้อมเข้าสู่ Wave {wave}...",
+    "game.scanning": "กำลังสแกนหาเอเลี่ยน...",
+    "game.bossBannerSubReload": "เล็งยิงยานแม่! ตอบคำถามด้านล่างเพื่อเติมกระสุน",
+    "game.bossBannerSubNormal": "เติมประโยคคำถาม Did + S + V1? เพื่อทำดาเมจหนัก!",
+    "game.waveBannerSub": "ป้องกันฐานจากฝูงเอเลี่ยน!",
+    "game.bossSpawnMinion": "👾 บอสปล่อยลูกน้อง!",
+    "game.bossShotReload": "☄️ ยิงสกัดกระสุนบอส!",
+    "game.bossShotNormal": "☄️ ตอบถูกเพื่อทำลายกระสุนบอส!",
+    "game.bossShield": "🛡️ บอสเปิดโล่! รอจังหวะยิง",
+    "game.bossBlocked": "🛡️ BLOCKED! รอโล่หายก่อนยิง",
+    "game.armorBreak": "🛡️ เกราะแตก! +{pts}",
+    "game.missWrong": "MISS! คำตอบผิด",
+    "game.shieldBlocked": "🛡️ โล่รับความเสียหาย!",
+    "game.baseHit": "💔 ฐานถูกโจมตี -1 ❤️",
+    "game.phoenixSub": "ฐานฟื้นคืนชีพพร้อม 2 หัวใจ!",
+    "game.bossLaserHit": "⚡ บอสยิงเลเซอร์ใส่ฐาน!",
+    "game.alienHitBase": "👾 เอเลี่ยนบุกถึงฐาน!",
+    "game.bossShotHitBase": "☄️ กระสุนบอสโดนฐาน!",
+    "game.slowHint": "⏳ ชะลอเวลาให้อ่านโจทย์ • ตอบเพื่อเติมกระสุน!",
+    "game.ammoEmpty": "🔫 กระสุนหมด! ตอบด้านล่าง",
+    "game.allTenses": "รวมทุก Tense",
+    "game.modeReloadShort": "🔫 Reload",
+    "game.modeNormalShort": "🎯 ปกติ",
+    "game.summarySubtitle": "{mode} • {tense} • ระดับ: {diff} • สถิติสูงสุด: {best}",
+    "game.sumDefeated": "กำจัดเอเลี่ยน: {count} ตัว • Perks: {perks} • 🪙 +{coins}",
+    "game.noMistakes": "✨ ยอดเยี่ยมมาก! รอบนี้ไม่มีข้อผิดพลาดเลย — แม่นยำเรื่อง Tense สุดๆ!",
+    "game.lbSaveBtn": "💾 บันทึกอันดับ",
+    "game.rematchHost": "🔁 Rematch (ห้องเดิม)",
+    "game.rematchGuest": "⏳ กลับห้องรอ Rematch",
+    "game.playAgain": "🔄 เล่นอีกครั้ง",
+    "game.reloadFull": "🔄 RELOAD เต็ม ({ammo} นัด)!",
+    "game.reloadWrong": "⚠️ ตอบผิด! เติมฉุกเฉิน +2 นัด",
+    "game.perkReroll": "🎲 สุ่มใหม่ ({count})",
+    "game.perkPickCta": "คลิกเพื่อเลือกใช้งาน →",
+    "game.reloadGain": "🔄 +{gain} กระสุน!",
+    "game.turretUpgrade": "⚡ TURRET LV.{lv} (ยิงกระจาย)!",
+    "game.wrongAnswerIs": "❌ ผิด! คำตอบคือ \"{answer}\"",
+    "game.outOfAmmoHint": "กระสุนหมด! ตอบคำถามด้านล่าง",
+    "game.armoredBreakShort": "🛡️ เกราะแตก!",
+    "game.splitterPop": "💢 แตกตัว!",
+    "game.overdriveReload": "♾️ OVERDRIVE! กระสุนไม่จำกัด",
+    "game.overdriveNormal": "♾️ OVERDRIVE! Lv.3 + DMG x2",
+    "game.hintUsed": "💡 50/50! ตัดตัวเลือกผิด 2 ข้อ",
+    "game.empPierce": "💥 EMP! ทะลุโล่ -2 HP"
+  },
+  {
+    "game.perk.extended_mag.desc": "+3 max ammo and instantly refill magazine.",
+    "game.perk.cryo_core.desc": "Aliens move 18% slower permanently + gain ❄️ +1.",
+    "game.perk.emp_battery.desc": "Instantly gain +2 💥 EMP charges.",
+    "game.perk.piercing_shot.desc": "+1 bonus damage to bosses and +25% score per shot.",
+    "game.perk.base_repair.desc": "Restore +1 heart (or +1 Max ❤️ if already full).",
+    "game.perk.auto_shield.desc": "Activate shield now and recharge it every 4 Combo.",
+    "game.perk.twin_barrel.desc": "Minimum turret Lv.2 permanently (never drops to Lv.1).",
+    "game.perk.quick_hands.desc": "Each correct answer grants +2 extra ammo.",
+    "game.perk.crit_mastery.desc": "Combo score multiplier boosted by +40%.",
+    "game.perk.ricochet.desc": "Shots bounce off left/right walls & to +1 extra enemy (Normal: lightning on kill) • Stackable.",
+    "game.perk.nova.desc": "Defeated enemies explode for 1 AoE damage (stacks wider).",
+    "game.perk.phoenix.desc": "When hearts hit 0, revive once with 2 hearts.",
+    "game.perk.midas.desc": "Double coins (x2) for the rest of this run.",
+    "game.soundOff": "Sound: Off",
+    "game.soundOn": "Sound: On",
+    "game.badgeOnline": "👥 Multiplayer (Online)",
+    "game.btnLobby": "➡️ GO TO ONLINE LOBBY",
+    "game.badgeSolo": "👤 Solo",
+    "game.btnStart": "🚀 START MISSION",
+    "game.turretLv": "Turret Lv.{lv}",
+    "game.turretLvMax": "Turret Lv.3 ⚡",
+    "game.shieldReady": "🛡️ Ready",
+    "game.shieldOff": "🛡️ Off",
+    "game.waveNext": "Preparing Wave {wave}...",
+    "game.scanning": "Scanning for aliens...",
+    "game.bossBannerSubReload": "Aim at the mothership! Answer below to reload.",
+    "game.bossBannerSubNormal": "Complete Did + S + V1? to deal heavy damage!",
+    "game.waveBannerSub": "Defend the base from the alien swarm!",
+    "game.bossSpawnMinion": "👾 Boss spawned minions!",
+    "game.bossShotReload": "☄️ Shoot down the boss shot!",
+    "game.bossShotNormal": "☄️ Answer right to destroy the boss shot!",
+    "game.bossShield": "🛡️ Boss shield up! Wait for an opening",
+    "game.bossBlocked": "🛡️ BLOCKED! Wait for shield to drop",
+    "game.armorBreak": "🛡️ Armor broken! +{pts}",
+    "game.missWrong": "MISS! Wrong answer",
+    "game.shieldBlocked": "🛡️ Shield absorbed damage!",
+    "game.baseHit": "💔 Base hit -1 ❤️",
+    "game.phoenixSub": "Base revived with 2 hearts!",
+    "game.bossLaserHit": "⚡ Boss laser hit the base!",
+    "game.alienHitBase": "👾 Alien breached the base!",
+    "game.bossShotHitBase": "☄️ Boss shot hit the base!",
+    "game.slowHint": "⏳ Time slowed to read • Answer to reload!",
+    "game.ammoEmpty": "🔫 Empty! Answer below",
+    "game.allTenses": "All Tenses",
+    "game.modeReloadShort": "🔫 Reload",
+    "game.modeNormalShort": "🎯 Normal",
+    "game.summarySubtitle": "{mode} • {tense} • Level: {diff} • Best: {best}",
+    "game.sumDefeated": "Defeated: {count} • Perks: {perks} • 🪙 +{coins}",
+    "game.noMistakes": "✨ Flawless run! Zero mistakes — great Tense mastery!",
+    "game.lbSaveBtn": "💾 Save Score",
+    "game.rematchHost": "🔁 Rematch (Same Room)",
+    "game.rematchGuest": "⏳ Back to Lobby for Rematch",
+    "game.playAgain": "🔄 Play Again",
+    "game.reloadFull": "🔄 FULL RELOAD ({ammo} ammo)!",
+    "game.reloadWrong": "⚠️ Wrong! Emergency +2 ammo",
+    "game.perkReroll": "🎲 Reroll ({count})",
+    "game.perkPickCta": "Click to equip →",
+    "game.reloadGain": "🔄 +{gain} ammo!",
+    "game.turretUpgrade": "⚡ TURRET LV.{lv} (SPREAD)!",
+    "game.wrongAnswerIs": "❌ Wrong! Answer: \"{answer}\"",
+    "game.outOfAmmoHint": "Out of ammo! Answer below",
+    "game.armoredBreakShort": "🛡️ Armor broken!",
+    "game.splitterPop": "💢 Split!",
+    "game.overdriveReload": "♾️ OVERDRIVE! Unlimited ammo",
+    "game.overdriveNormal": "♾️ OVERDRIVE! Lv.3 + DMG x2",
+    "game.hintUsed": "💡 50/50! Removed 2 wrong choices",
+    "game.empPierce": "💥 EMP! Shield pierced -2 HP"
+  }
+);
+
 // =========================================================================
 // ระบบ ROGUELIKE PERKS (เลือกอัปเกรด 1 ใน 3 หลังจบแต่ละเวฟ)
 // =========================================================================
@@ -400,7 +541,7 @@ function syncSoundButtons() {
     el.textContent = muted ? "🔇" : "🔊";
   });
   document.querySelectorAll(".sound-label").forEach(el => {
-    el.textContent = muted ? "เสียง: ปิด" : "เสียง: เปิด";
+    el.textContent = muted ? t("game.soundOff") : t("game.soundOn");
   });
 }
 
@@ -422,13 +563,13 @@ function showHomeStep(stepName) {
     const badge = document.getElementById("setupPlayerBadge");
     const startBtn = document.getElementById("startGameBtn");
     if (isMultiFlow) {
-      badge.textContent = "👥 เล่นหลายคน (Online)";
+      badge.textContent = t("game.badgeOnline");
       badge.className = "px-2.5 py-1 rounded-full text-xs font-black bg-indigo-500/20 border border-indigo-400/50 text-indigo-200";
-      startBtn.textContent = "➡️ ไปที่ห้องเล่นหลายคน (LOBBY)";
+      startBtn.textContent = t("game.btnLobby");
     } else {
-      badge.textContent = "👤 เล่นคนเดียว (Solo)";
+      badge.textContent = t("game.badgeSolo");
       badge.className = "px-2.5 py-1 rounded-full text-xs font-black bg-cyan-500/20 border border-cyan-400/40 text-cyan-200";
-      startBtn.textContent = "🚀 เริ่มภารกิจ (START)";
+      startBtn.textContent = t("game.btnStart");
     }
   } else if (stepName === "lobby") {
     updateMpSetupSummary();
@@ -516,9 +657,9 @@ function updateHUD() {
   hudHearts.textContent = heartsArr.join("");
 
   const turretLabel = (state.overdriveTimer > 0 || state.overchargeTimer > 0)
-    ? `ป้อม Lv.3 ⚡`
-    : `ป้อม Lv.${state.turretLevel}`;
-  const shieldLabel = state.shieldActive ? "🛡️ พร้อม" : "🛡️ ปิด";
+    ? t("game.turretLvMax")
+    : t("game.turretLv", { lv: state.turretLevel });
+  const shieldLabel = state.shieldActive ? t("game.shieldReady") : t("game.shieldOff");
   const shieldClass = state.shieldActive ? "text-cyan-300" : "text-slate-400";
 
   hudTurret.textContent = turretLabel;
@@ -627,8 +768,8 @@ function updateTargetUI() {
     targetBadge.className = "shrink-0 px-2 py-0.5 rounded-md text-[11px] font-black uppercase bg-slate-700 text-slate-300";
     targetTenseTag.classList.add("hidden");
     const scanMsg = state.waveTransitionTimer > 0
-      ? `เตรียมพร้อมเข้าสู่ Wave ${state.wave + 1}...`
-      : "กำลังสแกนหาเอเลี่ยน...";
+      ? t("game.waveNext", { wave: state.wave + 1 })
+      : t("game.scanning");
     targetSentence.textContent = scanMsg;
     answerButtons.forEach(btn => {
       btn.disabled = true;
@@ -692,6 +833,9 @@ function addParticles(x, y, color, count = 18, speedScale = 1) {
       color
     });
   }
+  if (state.particles.length > 220) {
+    state.particles.splice(0, state.particles.length - 220);
+  }
 }
 
 function addFloatingText(x, y, text, color = "#fbbf24", size = 16) {
@@ -704,6 +848,9 @@ function addFloatingText(x, y, text, color = "#fbbf24", size = 16) {
     size,
     life: 1
   });
+  if (state.floatingTexts.length > 30) {
+    state.floatingTexts.splice(0, state.floatingTexts.length - 30);
+  }
 }
 
 function triggerShake(magnitude = 8, duration = 0.25) {
@@ -733,11 +880,11 @@ function startWave(waveNum) {
     state.aliensToSpawn = 0;
     spawnBoss(waveNum);
     sfx.bossWarning();
-    showBanner(`⚠️ BOSS WAVE ${waveNum} ⚠️`, state.mode === "reload" ? "เล็งยิงยานแม่! ตอบคำถามด้านล่างเพื่อเติมกระสุน" : "เติมประโยคคำถาม Did + S + V1? เพื่อทำดาเมจหนัก!", "#f43f5e", 2.8);
+    showBanner(`⚠️ BOSS WAVE ${waveNum} ⚠️`, state.mode === "reload" ? t("game.bossBannerSubReload") : t("game.bossBannerSubNormal"), "#f43f5e", 2.8);
   } else {
     state.aliensToSpawn = 4 + Math.min(8, Math.floor(waveNum * 1.2));
     state.spawnTimer = 0.4;
-    showBanner(`WAVE ${waveNum}`, "ป้องกันฐานจากฝูงเอเลี่ยน!", "#22d3ee", 1.7);
+    showBanner(`WAVE ${waveNum}`, t("game.waveBannerSub"), "#22d3ee", 1.7);
   }
   updateHUD();
   updateTargetUI();
@@ -814,7 +961,7 @@ function bossAttack(boss) {
     spawnEnemy("mini", boss.x - 45, boss.y + 30);
     spawnEnemy("mini", boss.x + 45, boss.y + 30);
     sfx.playTone(300, 520, 0.2, "square", 0.12);
-    addFloatingText(boss.x, boss.y - 62, "👾 บอสปล่อยลูกน้อง!", "#fdba74", 16);
+    addFloatingText(boss.x, boss.y - 62, t("game.bossSpawnMinion"), "#fdba74", 16);
   } else if (pick === "shoot") {
     const n = state.wave >= 10 ? 3 : 2;
     const speed = state.mode === "reload" ? 140 : 90;
@@ -824,11 +971,11 @@ function bossAttack(boss) {
       state.enemyShots.push({ x: boss.x, y: boss.y + 20, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed, r: 8 });
     }
     sfx.playTone(520, 140, 0.3, "sawtooth", 0.13);
-    addFloatingText(boss.x, boss.y - 62, state.mode === "reload" ? "☄️ ยิงสกัดกระสุนบอส!" : "☄️ ตอบถูกเพื่อทำลายกระสุนบอส!", "#fb923c", 15);
+    addFloatingText(boss.x, boss.y - 62, state.mode === "reload" ? t("game.bossShotReload") : t("game.bossShotNormal"), "#fb923c", 15);
   } else {
     boss.shieldTimer = 2.6;
     sfx.shieldBlock();
-    addFloatingText(boss.x, boss.y - 62, "🛡️ บอสเปิดโล่! รอจังหวะยิง", "#67e8f9", 15);
+    addFloatingText(boss.x, boss.y - 62, t("game.bossShield"), "#67e8f9", 15);
   }
 }
 
@@ -922,7 +1069,7 @@ function handleBulletImpact(bullet, enemy) {
   if (enemy.isBoss && enemy.shieldTimer > 0) {
     sfx.shieldBlock();
     addParticles(bullet.x, bullet.y, "#67e8f9", 10, 0.7);
-    addFloatingText(enemy.x, enemy.y - 50, "🛡️ BLOCKED! รอโล่หายก่อนยิง", "#67e8f9", 15);
+    addFloatingText(enemy.x, enemy.y - 50, t("game.bossBlocked"), "#67e8f9", 15);
     return;
   }
 
@@ -981,7 +1128,7 @@ function handleBulletImpact(bullet, enemy) {
       // ยังไม่ตาย (บอส หรือ เอเลี่ยนเกราะ) -> เปลี่ยนคำถามใหม่
       sfx.hitCorrect();
       addParticles(enemy.x, enemy.y, enemy.isBoss ? "#fbbf24" : "#e2e8f0", 18, 1.1);
-      addFloatingText(enemy.x, enemy.y - 20, enemy.isBoss ? `CRITICAL -${dmg} HP! +${pts}` : `🛡️ เกราะแตก! +${pts}`, "#fbbf24", 16);
+      addFloatingText(enemy.x, enemy.y - 20, enemy.isBoss ? `CRITICAL -${dmg} HP! +${pts}` : t("game.armorBreak", { pts }), "#fbbf24", 16);
       enemy.question = pickQuestion(enemy.isBoss);
       if (enemy.isBoss) enemy.chargeTimer = enemy.chargeMax;
     } else {
@@ -1000,7 +1147,7 @@ function handleBulletImpact(bullet, enemy) {
     enemy.hitFlash = 0.22;
     triggerShake(7, 0.2);
     addParticles(bullet.x, bullet.y, "#f43f5e", 12, 0.8);
-    addFloatingText(enemy.x, enemy.y - 16, "MISS! คำตอบผิด", "#fb7185", 15);
+    addFloatingText(enemy.x, enemy.y - 16, t("game.missWrong"), "#fb7185", 15);
     recordMistake(enemy.question);
   }
 
@@ -1022,7 +1169,7 @@ function damageBase(enemy, reasonText) {
     sfx.shieldBlock();
     triggerShake(7, 0.22);
     addParticles(canvasW / 2, canvasH - 58, "#22d3ee", 30, 1.4);
-    addFloatingText(canvasW / 2, canvasH - 85, "🛡️ โล่รับความเสียหาย!", "#22d3ee", 18);
+    addFloatingText(canvasW / 2, canvasH - 85, t("game.shieldBlocked"), "#22d3ee", 18);
     if (mpActive && mpRoomData && mpRoomData.mpType === "coop") {
       mpSetCoopShield(false);
     }
@@ -1031,7 +1178,7 @@ function damageBase(enemy, reasonText) {
     sfx.damage();
     triggerShake(13, 0.35);
     addParticles(canvasW / 2, canvasH - 40, "#f43f5e", 28, 1.3);
-    addFloatingText(canvasW / 2, canvasH - 85, reasonText || "💔 ฐานถูกโจมตี -1 ❤️", "#f43f5e", 18);
+    addFloatingText(canvasW / 2, canvasH - 85, reasonText || t("game.baseHit"), "#f43f5e", 18);
     if (mpActive && mpRoomData && mpRoomData.mpType === "coop") {
       mpAdjustCoopHp(-1);
     }
@@ -1048,7 +1195,7 @@ function damageBase(enemy, reasonText) {
       sfx.bossDefeat();
       triggerShake(14, 0.4);
       addParticles(canvasW / 2, canvasH - 60, "#f97316", 60, 2);
-      showBanner("🔥 PHOENIX PROTOCOL", "ฐานฟื้นคืนชีพพร้อม 2 หัวใจ!", "#f97316", 2.2);
+      showBanner("🔥 PHOENIX PROTOCOL", t("game.phoenixSub"), "#f97316", 2.2);
       state.enemyShots = [];
       if (mpActive && mpRoomData && mpRoomData.mpType === "coop") {
         mpAdjustCoopHp(reviveHp);
@@ -1175,7 +1322,7 @@ function updateGame(dt) {
         if (e.chargeTimer <= 0) {
           e.chargeTimer = e.chargeMax;
           e.question = pickQuestion(true);
-          damageBase(e, "⚡ บอสยิงเลเซอร์ใส่ฐาน!");
+          damageBase(e, t("game.bossLaserHit"));
           updateTargetUI();
           if (!state.running) return;
         }
@@ -1205,7 +1352,7 @@ function updateGame(dt) {
       if (e.y >= baseLineY) {
         addParticles(e.x, baseLineY, e.color, 20, 1.1);
         state.enemies.splice(i, 1);
-        damageBase(e, "👾 เอเลี่ยนบุกถึงฐาน!");
+        damageBase(e, t("game.alienHitBase"));
         if (!state.running) return;
         if (state.enemies.length === 0 && state.aliensToSpawn <= 0) {
           openPerkModal();
@@ -1239,7 +1386,7 @@ function updateGame(dt) {
     if (s.y >= baseLineY) {
       state.enemyShots.splice(i, 1);
       addParticles(s.x, baseLineY, "#f97316", 18, 1.1);
-      damageBase(null, "☄️ กระสุนบอสโดนฐาน!");
+      damageBase(null, t("game.bossShotHitBase"));
       if (!state.running) return;
     }
   }
@@ -1272,6 +1419,23 @@ function updateGame(dt) {
     if (b.free) {
       b.x += b.vx * dt;
       b.y += b.vy * dt;
+      // Legendary: Ricochet Arc เด้งขอบจอซ้าย/ขวา
+      const wallMargin = b.radius || 5;
+      if (state.ricochet > (b.bounces || 0)) {
+        if (b.x <= wallMargin && b.vx < 0) {
+          b.x = wallMargin;
+          b.vx = -b.vx;
+          b.bounces = (b.bounces || 0) + 1;
+          b.color = "#e879f9";
+          addParticles(b.x, b.y, "#e879f9", 6, 0.55);
+        } else if (b.x >= canvasW - wallMargin && b.vx > 0) {
+          b.x = canvasW - wallMargin;
+          b.vx = -b.vx;
+          b.bounces = (b.bounces || 0) + 1;
+          b.color = "#e879f9";
+          addParticles(b.x, b.y, "#e879f9", 6, 0.55);
+        }
+      }
       if (b.x < -20 || b.x > canvasW + 20 || b.y < -20 || b.y > canvasH + 20) {
         state.bullets.splice(i, 1);
         continue;
@@ -1304,6 +1468,7 @@ function updateGame(dt) {
     if (dist < target.radius + 10) {
       state.bullets.splice(i, 1);
       handleBulletImpact(b, target);
+      if (state.modalOpen) return;
       continue;
     }
     b.x += (dx / dist) * b.speed * dt;
@@ -1339,6 +1504,11 @@ function updateGame(dt) {
     ft.y += ft.vy * dt;
     ft.life -= 0.95 * dt;
     if (ft.life <= 0) state.floatingTexts.splice(i, 1);
+  }
+
+  // ป้องกัน Soft-Lock หากจบเวฟขณะมี modal อื่นเปิดอยู่แล้วไม่ได้เรียก openPerkModal()
+  if (state.running && !state.paused && !state.modalOpen && !state.isBossWave && state.enemies.length === 0 && state.aliensToSpawn <= 0 && state.waveTransitionTimer <= 0) {
+    openPerkModal();
   }
 }
 
@@ -1397,7 +1567,7 @@ function renderGame() {
     ctx.lineWidth = 3;
     ctx.strokeRect(2, 2, canvasW - 4, canvasH - 4);
 
-    const slowText = "⏳ ชะลอเวลาให้อ่านโจทย์ • ตอบเพื่อเติมกระสุน!";
+    const slowText = t("game.slowHint");
     ctx.font = "800 12px 'Segoe UI', sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -1621,11 +1791,14 @@ function renderGame() {
   }
 
   // วาดกระสุนคำตอบ
+  const useGlow = (state.bullets.length + state.zaps.length + state.enemyShots.length) <= 20;
   for (const b of state.bullets) {
     ctx.save();
     ctx.fillStyle = b.color;
-    ctx.shadowColor = b.color;
-    ctx.shadowBlur = 12;
+    if (useGlow) {
+      ctx.shadowColor = b.color;
+      ctx.shadowBlur = 12;
+    }
     ctx.beginPath();
     ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
     ctx.fill();
@@ -1694,8 +1867,10 @@ function renderGame() {
   for (const s of state.enemyShots) {
     ctx.save();
     ctx.fillStyle = "#f97316";
-    ctx.shadowColor = "#f97316";
-    ctx.shadowBlur = 14;
+    if (useGlow) {
+      ctx.shadowColor = "#f97316";
+      ctx.shadowBlur = 14;
+    }
     ctx.beginPath();
     ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
     ctx.fill();
@@ -1710,8 +1885,10 @@ function renderGame() {
   for (const z of state.zaps) {
     ctx.save();
     ctx.strokeStyle = "#e879f9";
-    ctx.shadowColor = "#e879f9";
-    ctx.shadowBlur = 12;
+    if (useGlow) {
+      ctx.shadowColor = "#e879f9";
+      ctx.shadowBlur = 12;
+    }
     if (z.kind === "ring") {
       ctx.globalAlpha = Math.max(0, z.life / 0.35);
       ctx.lineWidth = 4;
@@ -1773,37 +1950,196 @@ function renderGame() {
       const lineColor = assist
         ? (assist.kind === "powerup" ? "rgba(103, 232, 249, 0.5)" : "rgba(52, 211, 153, 0.5)")
         : (state.overdriveTimer > 0 ? "rgba(251, 146, 60, 0.5)" : "rgba(251, 191, 36, 0.35)");
-      ctx.save();
-      ctx.setLineDash([5, 6]);
-      ctx.strokeStyle = lineColor;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(aimX, aimY);
-      ctx.lineTo(cx, cy);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      // ถ้า Aim Assist ล็อกอยู่ แสดงวงล็อกเป้าหมายรอบเอเลี่ยน/Power-Up
-      if (assist) {
+      if (lastInputWasTouch) {
+        ctx.save();
+        ctx.setLineDash([5, 6]);
+        ctx.strokeStyle = lineColor;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(aimX, aimY);
+        ctx.lineTo(cx, cy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // ถ้า Aim Assist ล็อกอยู่ แสดงวงล็อกเป้าหมายรอบเอเลี่ยน/Power-Up
+        if (assist) {
+          ctx.strokeStyle = lockColor;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, assist.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
         ctx.strokeStyle = lockColor;
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(cx, cy, assist.r, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+        ctx.moveTo(cx - 21, cy); ctx.lineTo(cx - 6, cy);
+        ctx.moveTo(cx + 6, cy); ctx.lineTo(cx + 21, cy);
+        ctx.moveTo(cx, cy - 21); ctx.lineTo(cx, cy - 6);
+        ctx.moveTo(cx, cy + 6); ctx.lineTo(cx, cy + 21);
         ctx.stroke();
+        ctx.restore();
+      } else {
+        // Deadlock-inspired PC crosshair (cyan + center dot + bottom-right ammo tick arc & 3-seg arc)
+        const isOd = state.overdriveTimer > 0;
+        const maxAmmo = Math.max(1, state.maxAmmo || 1);
+        const curAmmo = Math.max(0, state.ammo || 0);
+        const isEmpty = !isOd && curAmmo <= 0;
+        const ammoRatio = isOd ? 1 : Math.min(1, curAmmo / maxAmmo);
+        const crossColor = assist
+          ? lockColor
+          : (isOd ? "#fb923c" : (isEmpty ? "#fb7185" : "#22e5ff"));
+        const outlineColor = "rgba(5, 8, 20, 0.88)";
+
+        ctx.save();
+        // Subtle aiming guideline from turret
+        ctx.setLineDash([4, 6]);
+        ctx.strokeStyle = assist ? lineColor : (isOd ? "rgba(251, 146, 60, 0.28)" : "rgba(34, 229, 255, 0.2)");
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(aimX, aimY);
+        ctx.lineTo(cx, cy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (assist) {
+          ctx.strokeStyle = lockColor;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, assist.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Center 4-line + crosshair with dark outline
+        const gap = 4.5;
+        const armEnd = 10.5;
+        ctx.lineCap = "butt";
+        ctx.beginPath();
+        ctx.moveTo(cx - armEnd, cy); ctx.lineTo(cx - gap, cy);
+        ctx.moveTo(cx + gap, cy); ctx.lineTo(cx + armEnd, cy);
+        ctx.moveTo(cx, cy - armEnd); ctx.lineTo(cx, cy - gap);
+        ctx.moveTo(cx, cy + gap); ctx.lineTo(cx, cy + armEnd);
+        ctx.strokeStyle = outlineColor;
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        ctx.strokeStyle = crossColor;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // Tiny crisp center dot with dark halo
+        ctx.fillStyle = outlineColor;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = crossColor;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Bottom-right curved ammo arcs
+        const startAng = 0.02 * Math.PI;
+        const endAng = 0.48 * Math.PI;
+        const totalSpan = endAng - startAng;
+
+        // Inner arc: magazine ammo ticks
+        const tickCount = Math.min(maxAmmo, 20);
+        const filledTicks = isOd
+          ? tickCount
+          : (curAmmo > 0 ? Math.max(1, Math.round((curAmmo / maxAmmo) * tickCount)) : 0);
+        const tickRIn = 23;
+        const tickROut = 28;
+        ctx.lineCap = "butt";
+        for (let i = 0; i < tickCount; i++) {
+          const frac = tickCount === 1 ? 0.5 : i / (tickCount - 1);
+          const ang = endAng - frac * totalSpan;
+          const x1 = cx + Math.cos(ang) * tickRIn;
+          const y1 = cy + Math.sin(ang) * tickRIn;
+          const x2 = cx + Math.cos(ang) * tickROut;
+          const y2 = cy + Math.sin(ang) * tickROut;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.strokeStyle = "rgba(5, 8, 20, 0.72)";
+          ctx.lineWidth = 3.0;
+          ctx.stroke();
+          ctx.strokeStyle = i < filledTicks
+            ? (isOd ? "rgba(251, 146, 60, 0.95)" : "rgba(241, 245, 249, 0.92)")
+            : (isEmpty ? "rgba(244, 63, 94, 0.36)" : "rgba(148, 163, 184, 0.28)");
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+
+        // Outer arc: 3 sleek curved segments proportional to ammo ratio
+        const segR = 34;
+        const segCount = 3;
+        const segGap = 0.032;
+        const segSpan = (totalSpan - segGap * (segCount - 1)) / segCount;
+        const fillSpan = totalSpan * ammoRatio;
+        ctx.lineCap = "butt";
+        for (let s = 0; s < segCount; s++) {
+          const segStart = endAng - s * (segSpan + segGap) - segSpan;
+          const segEnd = segStart + segSpan;
+          // Track background
+          ctx.beginPath();
+          ctx.arc(cx, cy, segR, segStart, segEnd);
+          ctx.strokeStyle = "rgba(5, 8, 20, 0.6)";
+          ctx.lineWidth = 5.0;
+          ctx.stroke();
+          ctx.strokeStyle = isEmpty ? "rgba(244, 63, 94, 0.26)" : "rgba(148, 163, 184, 0.22)";
+          ctx.lineWidth = 3.0;
+          ctx.stroke();
+          // Smooth active fill (bottom -> right matching tick fill direction)
+          const progressStart = endAng - fillSpan;
+          const activeStart = Math.max(segStart, progressStart);
+          if (activeStart < segEnd) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, segR, activeStart, segEnd);
+            ctx.strokeStyle = isOd
+              ? "rgba(251, 146, 60, 0.95)"
+              : (isEmpty ? "rgba(244, 63, 94, 0.9)" : "rgba(226, 232, 240, 0.88)");
+            ctx.lineWidth = 3.0;
+            ctx.stroke();
+          }
+        }
+
+        // Numeric ammo readout right under the bottom-right arc
+        const readoutX = cx + 22;
+        const readoutY = cy + 47;
+        ctx.textBaseline = "middle";
+        ctx.lineJoin = "round";
+        if (isOd) {
+          ctx.font = "800 12px 'Chakra Petch', 'Segoe UI', sans-serif";
+          ctx.textAlign = "center";
+          ctx.strokeStyle = outlineColor;
+          ctx.lineWidth = 3;
+          ctx.strokeText("∞", readoutX, readoutY);
+          ctx.fillStyle = "#fdba74";
+          ctx.fillText("∞", readoutX, readoutY);
+        } else {
+          const numStr = `${curAmmo}`;
+          const maxStr = ` / ${maxAmmo}`;
+          ctx.font = "700 12px 'Chakra Petch', 'Segoe UI', sans-serif";
+          const nw = ctx.measureText(numStr).width;
+          ctx.font = "600 10px 'Chakra Petch', 'Segoe UI', sans-serif";
+          const mw = ctx.measureText(maxStr).width;
+          const startX = readoutX - (nw + mw) / 2;
+          ctx.textAlign = "left";
+          ctx.strokeStyle = outlineColor;
+          ctx.lineWidth = 3;
+          ctx.font = "700 12px 'Chakra Petch', 'Segoe UI', sans-serif";
+          ctx.strokeText(numStr, startX, readoutY);
+          ctx.fillStyle = isEmpty ? "#fb7185" : "#f8fafc";
+          ctx.fillText(numStr, startX, readoutY);
+          ctx.font = "600 10px 'Chakra Petch', 'Segoe UI', sans-serif";
+          ctx.strokeText(maxStr, startX + nw, readoutY + 0.5);
+          ctx.fillStyle = isEmpty ? "rgba(251, 113, 133, 0.72)" : "#94a3b8";
+          ctx.fillText(maxStr, startX + nw, readoutY + 0.5);
+        }
+        ctx.restore();
       }
-      ctx.strokeStyle = lockColor;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(cx, cy, 13, 0, Math.PI * 2);
-      ctx.moveTo(cx - 21, cy); ctx.lineTo(cx - 6, cy);
-      ctx.moveTo(cx + 6, cy); ctx.lineTo(cx + 21, cy);
-      ctx.moveTo(cx, cy - 21); ctx.lineTo(cx, cy - 6);
-      ctx.moveTo(cx, cy + 6); ctx.lineTo(cx, cy + 21);
-      ctx.stroke();
-      ctx.restore();
     }
     if (canvasW >= 640) {
       const isOd = state.overdriveTimer > 0;
-      const ammoText = isOd ? "♾️ OVERDRIVE!" : (state.ammo > 0 ? `🔫 ${state.ammo} / ${state.maxAmmo}` : "🔫 กระสุนหมด! ตอบด้านล่าง");
+      const ammoText = isOd ? "♾️ OVERDRIVE!" : (state.ammo > 0 ? `🔫 ${state.ammo} / ${state.maxAmmo}` : t("game.ammoEmpty"));
       ctx.font = "900 14px 'Segoe UI', sans-serif";
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
@@ -1877,15 +2213,28 @@ function renderGame() {
 }
 
 function gameLoop(timestamp) {
-  if (!state.running) return;
+  if (!state.running) {
+    animFrameId = null;
+    return;
+  }
   if (!lastTimestamp) lastTimestamp = timestamp;
   const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
   lastTimestamp = timestamp;
 
-  updateGame(dt);
+  try {
+    updateGame(dt);
+  } catch (err) {
+    console.error("updateGame error:", err);
+  }
   if (state.running) {
-    renderGame();
+    try {
+      renderGame();
+    } catch (err) {
+      console.error("renderGame error:", err);
+    }
     animFrameId = requestAnimationFrame(gameLoop);
+  } else {
+    animFrameId = null;
   }
 }
 
@@ -1916,6 +2265,7 @@ function startGame(mpConfig = null) {
   state = {
     running: true,
     modalOpen: false,
+    pendingPerkModal: false,
     paused: false,
     survivalSec: 0,
     wave: 1,
@@ -2053,6 +2403,9 @@ function resumeGame() {
   state.paused = false;
   pauseModal.classList.add("hidden");
   lastTimestamp = 0;
+  if (state.running && !animFrameId) {
+    animFrameId = requestAnimationFrame(gameLoop);
+  }
   updateHUD();
 }
 
@@ -2104,22 +2457,30 @@ function endGame(isMpVictory = false) {
 
   const acc = state.totalShots > 0 ? Math.round((state.correctShots / state.totalShots) * 100) : 0;
 
-  const tenseLabel = selectedTense === "mixed" ? "รวมทุก Tense" : (TENSE_BANK[selectedTense]?.label || selectedTense);
+  const tenseLabel = selectedTense === "mixed" ? t("game.allTenses") : (TENSE_BANK[selectedTense]?.label || selectedTense);
   document.getElementById("newRecordBadge").classList.toggle("hidden", !isNewRecord);
-  document.getElementById("summarySubtitle").textContent =
-    `${state.mode === "reload" ? "🔫 Reload" : "🎯 ปกติ"} • ${tenseLabel} • ระดับ: ${DIFFICULTY_CONFIG[selectedDifficulty].label} • สถิติสูงสุด: ${Math.max(prevBest, state.score).toLocaleString()}`;
+  document.getElementById("summarySubtitle").textContent = t("game.summarySubtitle", {
+    mode: state.mode === "reload" ? t("game.modeReloadShort") : t("game.modeNormalShort"),
+    tense: tenseLabel,
+    diff: getDifficultyLabel(DIFFICULTY_CONFIG[selectedDifficulty].label),
+    best: Math.max(prevBest, state.score).toLocaleString()
+  });
   document.getElementById("sumScore").textContent = state.score.toLocaleString();
   document.getElementById("sumWave").textContent = state.wave;
   document.getElementById("sumMaxCombo").textContent = state.maxCombo;
   document.getElementById("sumAccuracy").textContent = `${acc}%`;
-  document.getElementById("sumDefeated").textContent = `กำจัดเอเลี่ยน: ${state.defeatedCount} ตัว • Perks: ${state.perks.length} • 🪙 +${state.runCoins}`;
+  document.getElementById("sumDefeated").textContent = t("game.sumDefeated", {
+    count: state.defeatedCount,
+    perks: state.perks.length,
+    coins: state.runCoins
+  });
 
   const mistakeList = document.getElementById("mistakeList");
   mistakeList.innerHTML = "";
   if (state.mistakes.length === 0) {
     mistakeList.innerHTML = `
       <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 font-medium">
-        ✨ ยอดเยี่ยมมาก! รอบนี้ไม่มีข้อผิดพลาดเลย — แม่นยำเรื่อง Tense สุดๆ!
+        ${t("game.noMistakes")}
       </div>`;
   } else {
     state.mistakes.forEach(m => {
@@ -2127,7 +2488,7 @@ function endGame(isMpVictory = false) {
       item.className = "p-2 rounded-xl bg-slate-900/90 border border-slate-800";
       item.innerHTML = `
         <div class="text-slate-100 font-semibold">${m.sentence.replace("_____", `<span class="text-emerald-300 font-bold underline">${m.answer}</span>`)}</div>
-        <div class="text-slate-400 text-xs mt-0.5">💡 ${m.explain}</div>
+        <div class="text-slate-400 text-xs mt-0.5">💡 ${pickExplain(m)}</div>
       `;
       mistakeList.appendChild(item);
     });
@@ -2141,13 +2502,13 @@ function endGame(isMpVictory = false) {
     mode: state.mode,
     tense: selectedTense === "mixed" ? "Mixed" : (TENSE_BANK[selectedTense]?.label || selectedTense),
     difficulty: DIFFICULTY_CONFIG[selectedDifficulty].label,
-    date: new Date().toLocaleDateString("th-TH")
+    date: new Date().toLocaleDateString(getLang() === "en" ? "en-US" : "th-TH")
   };
   lbSavedThisRun = false;
   lbPlayerNameInput.value = getSavedPlayerName();
   lbSaveBtn.disabled = false;
   lbSaveBtn.classList.remove("opacity-50", "cursor-not-allowed");
-  lbSaveBtn.textContent = "💾 บันทึกอันดับ";
+  lbSaveBtn.textContent = t("game.lbSaveBtn");
   lbSaveMsg.classList.add("hidden");
 
   if (acc >= 90 && state.totalShots >= 10) {
@@ -2161,12 +2522,12 @@ function endGame(isMpVictory = false) {
       mpRenderSummaryPanel();
       if (playAgainEl) {
         playAgainEl.textContent = (mpRoomData && mpRoomData.hostId === myPlayerId)
-          ? "🔁 Rematch (ห้องเดิม)"
-          : "⏳ กลับห้องรอ Rematch";
+          ? t("game.rematchHost")
+          : t("game.rematchGuest");
       }
     } else {
       mpPanel.classList.add("hidden");
-      if (playAgainEl) playAgainEl.textContent = "🔄 เล่นอีกครั้ง";
+      if (playAgainEl) playAgainEl.textContent = t("game.playAgain");
     }
   }
 
@@ -2204,24 +2565,34 @@ function handleReloadAnswer(idx) {
   if (isCorrect) {
     state.ammo = state.maxAmmo + state.reloadOvercharge;
     sfx.upgrade();
-    addFloatingText(canvasW / 2, canvasH - 78, `🔄 RELOAD เต็ม (${state.ammo} นัด)!`, "#34d399", 18);
+    addFloatingText(canvasW / 2, canvasH - 78, t("game.reloadFull", { ammo: state.ammo }), "#34d399", 18);
   } else {
     state.ammo = Math.min(state.maxAmmo, state.ammo + 2);
     sfx.hitWrong();
     triggerShake(6, 0.18);
     recordMistake(currentReloadQuestion);
-    addFloatingText(canvasW / 2, canvasH - 78, "⚠️ ตอบผิด! เติมฉุกเฉิน +2 นัด", "#fb7185", 16);
+    addFloatingText(canvasW / 2, canvasH - 78, t("game.reloadWrong"), "#fb7185", 16);
   }
 
   currentReloadQuestion = null;
   reloadModal.classList.add("hidden");
   state.modalOpen = false;
+  if (state.pendingPerkModal) {
+    state.pendingPerkModal = false;
+    openPerkModal();
+    return;
+  }
   updateHUD();
   updateTargetUI();
 }
 
 function openPerkModal() {
-  if (!state.running || state.modalOpen) return;
+  if (!state.running) return;
+  if (state.modalOpen) {
+    state.pendingPerkModal = true;
+    return;
+  }
+  state.pendingPerkModal = false;
   state.modalOpen = true;
   addCoins(2);
   renderPerkChoices();
@@ -2240,7 +2611,7 @@ function renderPerkChoices() {
     else if (normalPool.length) choices.push(normalPool.shift());
   }
   perkCardsGrid.innerHTML = "";
-  perkRerollBtn.textContent = `🎲 สุ่มใหม่ (${state.rerolls || 0})`;
+  perkRerollBtn.textContent = t("game.perkReroll", { count: state.rerolls || 0 });
   perkRerollBtn.disabled = !(state.rerolls > 0);
   perkRerollBtn.classList.toggle("opacity-40", perkRerollBtn.disabled);
   perkCoinsEl.textContent = meta.coins;
@@ -2256,9 +2627,9 @@ function renderPerkChoices() {
           <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase border ${perk.legendary ? "bg-fuchsia-500/30 text-fuchsia-200 border-fuchsia-400" : "bg-slate-900/80 text-slate-300 border-slate-700"}">${perk.legendary ? "★ " : ""}${perk.rarity}</span>
         </div>
         <div class="text-base font-black text-white">${perk.name}</div>
-        <p class="text-xs text-slate-300 mt-1 leading-relaxed">${perk.desc}</p>
+        <p class="text-xs text-slate-300 mt-1 leading-relaxed">${t(`game.perk.${perk.id}.desc`)}</p>
       </div>
-      <div class="text-[11px] font-bold text-cyan-300 pt-1">คลิกเพื่อเลือกใช้งาน →</div>
+      <div class="text-[11px] font-bold text-cyan-300 pt-1">${t("game.perkPickCta")}</div>
     `;
     card.addEventListener("click", () => selectPerk(perk));
     perkCardsGrid.appendChild(card);
@@ -2320,13 +2691,13 @@ function answerReload(idx) {
     const before = state.ammo;
     state.ammo = Math.min(state.maxAmmo, state.ammo + state.reloadGain);
     sfx.upgrade();
-    addFloatingText(canvasW / 2, canvasH - 80, `🔄 +${state.ammo - before} กระสุน!`, "#34d399", 18);
+    addFloatingText(canvasW / 2, canvasH - 80, t("game.reloadGain", { gain: state.ammo - before }), "#34d399", 18);
 
     const prevLevel = state.turretLevel;
     if (state.combo >= 6) state.turretLevel = 3;
     else if (state.combo >= 3) state.turretLevel = Math.max(2, state.minTurretLevel);
     if (state.turretLevel > prevLevel) {
-      addFloatingText(canvasW / 2, canvasH - 105, `⚡ TURRET LV.${state.turretLevel} (ยิงกระจาย)!`, "#38bdf8", 16);
+      addFloatingText(canvasW / 2, canvasH - 105, t("game.turretUpgrade", { lv: state.turretLevel }), "#38bdf8", 16);
     }
     if (state.combo % state.shieldComboStep === 0 && !state.shieldActive) {
       state.shieldActive = true;
@@ -2340,7 +2711,7 @@ function answerReload(idx) {
     sfx.hitWrong();
     triggerShake(6, 0.18);
     recordMistake(q);
-    addFloatingText(canvasW / 2, canvasH - 80, `❌ ผิด! คำตอบคือ "${q.answer}"`, "#fb7185", 16);
+    addFloatingText(canvasW / 2, canvasH - 80, t("game.wrongAnswerIs", { answer: q.answer }), "#fb7185", 16);
   }
   state.reloadQ = pickQuestion(state.isBossWave && Math.random() < 0.5);
   updateTargetUI();
@@ -2359,7 +2730,7 @@ function fireFree(px, py) {
   if (!isOd && state.ammo <= 0) {
     sfx.hitWrong();
     triggerShake(3, 0.1);
-    addFloatingText(tx, ty - 60, "กระสุนหมด! ตอบคำถามด้านล่าง", "#fbbf24", 15);
+    addFloatingText(tx, ty - 60, t("game.outOfAmmoHint"), "#fbbf24", 15);
     return;
   }
   if (!isOd) state.ammo--;
@@ -2396,7 +2767,7 @@ function handleFreeHit(enemy, b) {
   if (!killed) {
     sfx.hitCorrect();
     if (enemy.isBoss) addFloatingText(enemy.x, enemy.y - 30, `-${dmg}`, "#fbbf24", 15);
-    else if (enemy.type === "armored") addFloatingText(enemy.x, enemy.y - 24, "🛡️ เกราะแตก!", "#e2e8f0", 13);
+    else if (enemy.type === "armored") addFloatingText(enemy.x, enemy.y - 24, t("game.armoredBreakShort"), "#e2e8f0", 13);
   }
 
   // Legendary: Ricochet Arc กระสุนเด้งไปหาตัวถัดไป
@@ -2474,7 +2845,7 @@ function killEnemy(enemy, depth = 0, mult = state.scoreMult) {
         m.vx = d * 40;
         m.baseX = m.x;
       });
-      addFloatingText(enemy.x, enemy.y + 22, "💢 แตกตัว!", "#fdba74", 13);
+      addFloatingText(enemy.x, enemy.y + 22, t("game.splitterPop"), "#fdba74", 13);
     }
   }
 
@@ -2581,7 +2952,7 @@ function activatePowerUp(type, x, y) {
       state.overdriveTimer = Math.min(18, state.overdriveTimer + def.dur);
       state.ammo = state.maxAmmo;
       triggerShake(5, 0.16);
-      addFloatingText(x, y - 14, state.mode === "reload" ? "♾️ OVERDRIVE! กระสุนไม่จำกัด" : "♾️ OVERDRIVE! Lv.3 + DMG x2", def.color, 16);
+      addFloatingText(x, y - 14, state.mode === "reload" ? t("game.overdriveReload") : t("game.overdriveNormal"), def.color, 16);
       break;
     case "double_score":
       state.doubleScoreTimer = Math.min(20, state.doubleScoreTimer + def.dur);
@@ -2653,7 +3024,7 @@ function useHintSkill() {
   state.hintCharges--;
   state.hintEliminated = state.hintEliminated.concat(picked);
   sfx.upgrade();
-  addFloatingText(canvasW / 2, canvasH * 0.65, "💡 50/50! ตัดตัวเลือกผิด 2 ข้อ", "#6ee7b7", 17);
+  addFloatingText(canvasW / 2, canvasH * 0.65, t("game.hintUsed"), "#6ee7b7", 17);
   if (state.mode === "reload") renderReloadUI();
   else updateTargetUI();
 }
@@ -2697,7 +3068,7 @@ function useEmpSkill() {
 
   if (target.isBoss) {
     target.shieldTimer = 0; // EMP ทะลุโล่บอส
-    addFloatingText(target.x, target.y - 20, "💥 EMP! ทะลุโล่ -2 HP", "#fbbf24", 18);
+    addFloatingText(target.x, target.y - 20, t("game.empPierce"), "#fbbf24", 18);
     const killed = damageEnemy(target, 2);
     if (!killed) {
       target.question = pickQuestion(true);

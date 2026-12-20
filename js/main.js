@@ -1,6 +1,32 @@
 // =========================================================================
 // EVENT LISTENERS (เมาส์, ทัชสกรีน, คีย์บอร์ด, ปุ่ม UI)
 // =========================================================================
+registerI18n(
+  {
+    "main.copiedCode": "✅ คัดลอกแล้ว",
+    "main.copyCodePrompt": "คัดลอกรหัสห้อง:",
+    "main.shareText": "มาเล่น Tense Defender กัน! รหัสห้อง: {code}",
+    "main.copiedLink": "✅ คัดลอกลิงก์แล้ว",
+    "main.copyLinkPrompt": "คัดลอกลิงก์เชิญเพื่อน:",
+    "main.confirmClearLb": "ต้องการล้างตารางอันดับคะแนนทั้งหมดใช่ไหม?",
+    "main.inviteNotice": "📨 ได้รับคำเชิญเข้าห้อง <strong>{code}</strong> — กรอกชื่อเล่นแล้วกด <strong>เข้าห้อง</strong> ได้เลย!"
+  },
+  {
+    "main.copiedCode": "✅ Copied",
+    "main.copyCodePrompt": "Copy room code:",
+    "main.shareText": "Join me in Tense Defender! Room code: {code}",
+    "main.copiedLink": "✅ Link copied",
+    "main.copyLinkPrompt": "Copy invite link:",
+    "main.confirmClearLb": "Clear all leaderboard entries?",
+    "main.inviteNotice": "📨 Invited to room <strong>{code}</strong> — enter your nickname and tap <strong>Join</strong>!"
+  }
+);
+
+// ปุ่มสลับภาษา (TH / EN)
+document.querySelectorAll(".lang-toggle-btn").forEach(btn => {
+  btn.addEventListener("click", toggleLang);
+});
+
 // เลือกโหมด Tense ในหน้าแรก
 document.querySelectorAll(".tense-btn").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -122,10 +148,10 @@ document.getElementById("mpCopyCodeBtn").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(mpRoomCode);
     const btn = document.getElementById("mpCopyCodeBtn");
-    btn.textContent = "✅ คัดลอกแล้ว";
-    setTimeout(() => { btn.textContent = "📋 รหัส"; }, 1400);
+    btn.textContent = t("main.copiedCode");
+    setTimeout(() => { btn.textContent = t("lobby.copyCodeBtn"); }, 1400);
   } catch {
-    prompt("คัดลอกรหัสห้อง:", mpRoomCode);
+    prompt(t("main.copyCodePrompt"), mpRoomCode);
   }
 });
 document.getElementById("mpShareLinkBtn").addEventListener("click", async () => {
@@ -134,16 +160,16 @@ document.getElementById("mpShareLinkBtn").addEventListener("click", async () => 
   const btn = document.getElementById("mpShareLinkBtn");
   try {
     if (navigator.share) {
-      await navigator.share({ title: "Tense Defender", text: `มาเล่น Tense Defender กัน! รหัสห้อง: ${mpRoomCode}`, url });
+      await navigator.share({ title: "Tense Defender", text: t("main.shareText", { code: mpRoomCode }), url });
       return;
     }
   } catch {}
   try {
     await navigator.clipboard.writeText(url);
-    btn.textContent = "✅ คัดลอกลิงก์แล้ว";
-    setTimeout(() => { btn.textContent = "🔗 ลิงก์เชิญ"; }, 1600);
+    btn.textContent = t("main.copiedLink");
+    setTimeout(() => { btn.textContent = t("lobby.shareLinkBtn"); }, 1600);
   } catch {
-    prompt("คัดลอกลิงก์เชิญเพื่อน:", url);
+    prompt(t("main.copyLinkPrompt"), url);
   }
 });
 mpStartMatchBtn.addEventListener("click", mpStartMatch);
@@ -208,7 +234,7 @@ document.querySelectorAll(".lb-tab").forEach(btn => {
 document.getElementById("lbDiffFilter").addEventListener("change", () => renderLeaderboard());
 document.getElementById("lbTenseFilter").addEventListener("change", () => renderLeaderboard());
 document.getElementById("lbClearBtn").addEventListener("click", () => {
-  if (confirm("ต้องการล้างตารางอันดับคะแนนทั้งหมดใช่ไหม?")) {
+  if (confirm(t("main.confirmClearLb"))) {
     saveLeaderboard([]);
     renderLeaderboard();
   }
@@ -443,6 +469,7 @@ canvas.addEventListener("pointerleave", e => {
 });
 
 // เริ่มต้นแสดงหน้าแรก (หรือเปิดห้องทันทีถ้ามาจากลิงก์เชิญ ?room=CODE)
+applyI18n();
 syncSoundButtons();
 updateAchBadge();
 const urlRoomCode = (new URLSearchParams(window.location.search).get("room") || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -451,7 +478,7 @@ if (urlRoomCode.length >= 4) {
   showScreen("home", "lobby");
   mpShowLobbyForm();
   mpJoinCodeInput.value = urlRoomCode;
-  showMpError(`📨 ได้รับคำเชิญเข้าห้อง <strong>${escapeHtml(urlRoomCode)}</strong> — กรอกชื่อเล่นแล้วกด <strong>เข้าห้อง</strong> ได้เลย!`);
+  showMpError(t("main.inviteNotice", { code: escapeHtml(urlRoomCode) }));
 } else {
   showScreen("home");
 }

@@ -4,6 +4,7 @@
 const DIFFICULTY_CONFIG = {
   easy: {
     label: "ง่าย",
+    labelKey: "diff.easy",
     lives: 5,
     baseSpeed: 28,       // พิกเซลต่อวินาที
     speedPerWave: 3.2,
@@ -13,6 +14,7 @@ const DIFFICULTY_CONFIG = {
   },
   medium: {
     label: "ปานกลาง",
+    labelKey: "diff.medium",
     lives: 4,
     baseSpeed: 40,
     speedPerWave: 4.5,
@@ -22,6 +24,7 @@ const DIFFICULTY_CONFIG = {
   },
   hard: {
     label: "ท้าทาย",
+    labelKey: "diff.hard",
     lives: 3,
     baseSpeed: 55,
     speedPerWave: 5.8,
@@ -46,7 +49,8 @@ class SoundEngine {
       if (AudioCtx) this.ctx = new AudioCtx();
     }
     if (this.ctx && this.ctx.state === "suspended") {
-      this.ctx.resume();
+      const p = this.ctx.resume();
+      if (p && typeof p.catch === "function") p.catch(() => {});
     }
   }
 

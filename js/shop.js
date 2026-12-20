@@ -1,6 +1,96 @@
 // =========================================================================
 // เหรียญ & ร้านค้าอัปเกรดถาวร (META PROGRESSION — บันทึกใน localStorage)
 // =========================================================================
+if (typeof registerI18n === "function") {
+  registerI18n(
+    {
+      "shop.skin.classic.desc": "ป้อมปราการสีฟ้านีออนมาตรฐาน",
+      "shop.skin.solar.desc": "พลังงานดวงอาทิตย์สีส้มร้อนแรง",
+      "shop.skin.emerald.desc": "เกราะมรกตสายไซเบอร์",
+      "shop.skin.cosmic.desc": "ป้อมม่วงอวกาศเรืองแสง",
+      "shop.skin.gold.desc": "รุ่นพิเศษทองคำสำหรับมือโปร",
+      "shop.ach.first_win.name": "ก้าวแรกนักรบ",
+      "shop.ach.first_win.desc": "กำจัดเอเลี่ยนสะสมครบ 10 ตัว",
+      "shop.ach.combo_10.name": "แม่นราวกับจับวาง",
+      "shop.ach.combo_10.desc": "ทำ Combo ต่อเนื่องถึง x10",
+      "shop.ach.wave_5.name": "ผู้พิชิตเวฟ 5",
+      "shop.ach.wave_5.desc": "เอาชีวิตรอดไปถึง Wave 5",
+      "shop.ach.boss_slayer.name": "นักล่าบอส",
+      "shop.ach.boss_slayer.desc": "ปราบยานแม่บอสได้ 1 ตัว",
+      "shop.ach.power_collector.name": "นักสะสมบัฟ",
+      "shop.ach.power_collector.desc": "เก็บ Power-Up 5 ชิ้นในรอบเดียว",
+      "shop.ach.sharp_shooter.name": "เทพไวยากรณ์",
+      "shop.ach.sharp_shooter.desc": "จบเกมแม่นยำ ≥ 90% (ตอบ ≥ 10 ข้อ)",
+      "shop.ach.mp_player.name": "สายลุยเป็นทีม",
+      "shop.ach.mp_player.desc": "เล่นโหมดออนไลน์ (Versus/Co-op) 1 รอบ",
+      "shop.ach.vs_winner.name": "ราชาผู้รอดชีวิต",
+      "shop.ach.vs_winner.desc": "ชนะโหมด Versus 1 ครั้ง",
+      "shop.item.hp.name": "เกราะฐานเสริม",
+      "shop.item.hp.desc": "เริ่มเกมด้วยหัวใจ +1",
+      "shop.item.ammo.name": "แม็กกาซีนใหญ่",
+      "shop.item.ammo.desc": "กระสุนสูงสุด +2 (โหมด Reload)",
+      "shop.item.shield.name": "โล่เริ่มเกม",
+      "shop.item.shield.desc": "เริ่มทุกรอบพร้อมโล่ป้องกัน",
+      "shop.item.skills.name": "คลังสกิล",
+      "shop.item.skills.desc": "เริ่มเกมด้วย ❄️ Freeze และ 💥 EMP +1",
+      "shop.item.coin.name": "นักสะสม",
+      "shop.item.coin.desc": "ได้เหรียญเพิ่ม +25%",
+      "shop.item.reroll.name": "สุ่ม Perk ใหม่",
+      "shop.item.reroll.desc": "สุ่มการ์ด Perk ใหม่ได้ +1 ครั้งต่อรอบ",
+      "shop.item.luck.name": "ดวงตำนาน",
+      "shop.item.luck.desc": "โอกาสเจอ Perk Legendary +5%",
+      "shop.sub.skins": "แต่งสีป้อมปืนด้วยเหรียญที่สะสม — สกินที่เลือกจะแสดงผลทันทีในเกม!",
+      "shop.sub.achievements": "ปลดล็อกรางวัลเพื่อรับเหรียญโบนัสอัตโนมัติ!",
+      "shop.sub.upgrades": "เก็บเหรียญจากการตอบถูก (+1), เคลียร์เวฟ (+2) และปราบบอส (+10) • อัปเกรดเป็นของถาวร",
+      "shop.btn.equipped": "กำลังใช้งาน ✓",
+      "shop.btn.equip": "สวมใส่",
+      "shop.ach.done": "✓ แล้ว"
+    },
+    {
+      "shop.skin.classic.desc": "Standard neon cyan turret",
+      "shop.skin.solar.desc": "Fiery orange solar energy",
+      "shop.skin.emerald.desc": "Cybernetic emerald armor",
+      "shop.skin.cosmic.desc": "Glowing cosmic violet turret",
+      "shop.skin.gold.desc": "Special gold edition for pros",
+      "shop.ach.first_win.name": "First Steps",
+      "shop.ach.first_win.desc": "Defeat 10 aliens in total",
+      "shop.ach.combo_10.name": "Sharpshooter",
+      "shop.ach.combo_10.desc": "Reach a x10 answer streak",
+      "shop.ach.wave_5.name": "Wave 5 Survivor",
+      "shop.ach.wave_5.desc": "Survive up to Wave 5",
+      "shop.ach.boss_slayer.name": "Boss Slayer",
+      "shop.ach.boss_slayer.desc": "Defeat 1 mothership boss",
+      "shop.ach.power_collector.name": "Buff Collector",
+      "shop.ach.power_collector.desc": "Pick up 5 Power-Ups in one run",
+      "shop.ach.sharp_shooter.name": "Grammar Master",
+      "shop.ach.sharp_shooter.desc": "Finish with ≥ 90% accuracy (≥ 10 answers)",
+      "shop.ach.mp_player.name": "Team Player",
+      "shop.ach.mp_player.desc": "Play 1 online match (Versus/Co-op)",
+      "shop.ach.vs_winner.name": "Last One Standing",
+      "shop.ach.vs_winner.desc": "Win 1 Versus match",
+      "shop.item.hp.name": "Reinforced Hull",
+      "shop.item.hp.desc": "Start each game with +1 heart",
+      "shop.item.ammo.name": "Extended Mag",
+      "shop.item.ammo.desc": "Max ammo +2 (Reload mode)",
+      "shop.item.shield.name": "Starter Shield",
+      "shop.item.shield.desc": "Begin every run with a shield",
+      "shop.item.skills.name": "Skill Stockpile",
+      "shop.item.skills.desc": "Start with +1 ❄️ Freeze & 💥 EMP",
+      "shop.item.coin.name": "Coin Magnet",
+      "shop.item.coin.desc": "Earn +25% more coins",
+      "shop.item.reroll.name": "Perk Reroll",
+      "shop.item.reroll.desc": "Reroll Perk cards +1 time per run",
+      "shop.item.luck.name": "Legendary Luck",
+      "shop.item.luck.desc": "+5% chance for Legendary Perks",
+      "shop.sub.skins": "Customize your turret with earned coins — equipped skins apply immediately!",
+      "shop.sub.achievements": "Unlock awards to earn bonus coins automatically!",
+      "shop.sub.upgrades": "Earn coins from correct answers (+1), wave clears (+2), and bosses (+10) • Upgrades are permanent",
+      "shop.btn.equipped": "Equipped ✓",
+      "shop.btn.equip": "Equip",
+      "shop.ach.done": "✓ Done"
+    }
+  );
+}
 const META_KEY = "tense_defender_meta_v1";
 function loadMeta() {
   try {
@@ -68,7 +158,7 @@ function unlockAchievement(id) {
   const toast = document.getElementById("achToast");
   if (toast) {
     document.getElementById("achToastIcon").textContent = ach.icon;
-    document.getElementById("achToastText").textContent = `${ach.name} (+${ach.reward} 🪙)`;
+    document.getElementById("achToastText").textContent = `${t(`shop.ach.${ach.id}.name`)} (+${ach.reward} 🪙)`;
     toast.classList.remove("hidden");
     if (achToastTimer) clearTimeout(achToastTimer);
     achToastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
@@ -134,12 +224,12 @@ function renderShop() {
   shopGrid.innerHTML = "";
 
   if (currentShopTab === "skins") {
-    if (sub) sub.textContent = "แต่งสีป้อมปืนด้วยเหรียญที่สะสม — สกินที่เลือกจะแสดงผลทันทีในเกม!";
+    if (sub) sub.textContent = t("shop.sub.skins");
     TURRET_SKINS.forEach(skin => {
       const owned = !!meta.skins[skin.id];
       const equipped = meta.activeSkin === skin.id;
       const can = !owned && meta.coins >= skin.cost;
-      const btnText = equipped ? "กำลังใช้งาน ✓" : (owned ? "สวมใส่" : `🪙 ${skin.cost}`);
+      const btnText = equipped ? t("shop.btn.equipped") : (owned ? t("shop.btn.equip") : `🪙 ${skin.cost}`);
       const btnClass = equipped
         ? "bg-emerald-500/25 text-emerald-300 border border-emerald-400/50"
         : owned
@@ -156,7 +246,7 @@ function renderShop() {
           </div>
           <div class="min-w-0">
             <div class="font-black text-white text-sm truncate">${skin.name}</div>
-            <div class="text-[11px] text-slate-400 truncate">${skin.desc}</div>
+            <div class="text-[11px] text-slate-400 truncate">${t(`shop.skin.${skin.id}.desc`)}</div>
           </div>
         </div>
         <button type="button" class="skin-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-black ${btnClass}" ${(!owned && !can) || equipped ? "disabled" : ""}>${btnText}</button>`;
@@ -181,7 +271,7 @@ function renderShop() {
   }
 
   if (currentShopTab === "achievements") {
-    if (sub) sub.textContent = "ปลดล็อกรางวัลเพื่อรับเหรียญโบนัสอัตโนมัติ!";
+    if (sub) sub.textContent = t("shop.sub.achievements");
     ACHIEVEMENTS.forEach(ach => {
       const done = !!meta.achievements[ach.id];
       const card = document.createElement("div");
@@ -190,17 +280,17 @@ function renderShop() {
         <div class="flex items-center gap-2.5 min-w-0">
           <span class="text-2xl ${done ? "" : "grayscale"}">${ach.icon}</span>
           <div class="min-w-0">
-            <div class="font-black text-sm ${done ? "text-amber-200" : "text-slate-200"}">${ach.name}</div>
-            <div class="text-[11px] text-slate-400">${ach.desc}</div>
+            <div class="font-black text-sm ${done ? "text-amber-200" : "text-slate-200"}">${t(`shop.ach.${ach.id}.name`)}</div>
+            <div class="text-[11px] text-slate-400">${t(`shop.ach.${ach.id}.desc`)}</div>
           </div>
         </div>
-        <span class="shrink-0 px-2 py-1 rounded-lg text-[11px] font-black ${done ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40" : "bg-slate-900 text-amber-300 border border-slate-700"}">${done ? "✓ แล้ว" : `+${ach.reward} 🪙`}</span>`;
+        <span class="shrink-0 px-2 py-1 rounded-lg text-[11px] font-black ${done ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40" : "bg-slate-900 text-amber-300 border border-slate-700"}">${done ? t("shop.ach.done") : `+${ach.reward} 🪙`}</span>`;
       shopGrid.appendChild(card);
     });
     return;
   }
 
-  if (sub) sub.textContent = "เก็บเหรียญจากการตอบถูก (+1), เคลียร์เวฟ (+2) และปราบบอส (+10) • อัปเกรดเป็นของถาวร";
+  if (sub) sub.textContent = t("shop.sub.upgrades");
   SHOP_ITEMS.forEach(item => {
     const lv = upLv(item.id);
     const maxed = lv >= item.max;
@@ -217,8 +307,8 @@ function renderShop() {
       <div class="flex items-center gap-2">
         <span class="text-2xl">${item.icon}</span>
         <div class="min-w-0">
-          <div class="font-black text-white text-sm">${item.name} <span class="text-[11px] text-slate-400">Lv.${lv}/${item.max}</span></div>
-          <div class="text-[11px] text-slate-400">${item.desc}</div>
+          <div class="font-black text-white text-sm">${t(`shop.item.${item.id}.name`)} <span class="text-[11px] text-slate-400">Lv.${lv}/${item.max}</span></div>
+          <div class="text-[11px] text-slate-400">${t(`shop.item.${item.id}.desc`)}</div>
         </div>
       </div>
       <div class="flex items-center justify-between gap-2">

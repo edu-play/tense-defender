@@ -1,6 +1,93 @@
 // =========================================================================
 // ระบบเล่นหลายคนออนไลน์ (MULTIPLAYER: VERSUS & CO-OP — FIREBASE FIRESTORE)
 // =========================================================================
+registerI18n(
+  {
+    "mp.errPermission":
+      "⚠️ <strong>ยังไม่ได้อัปเดตสิทธิ์ Firestore Rules สำหรับห้องเล่นหลายคน</strong><br>" +
+      "กรุณานำไฟล์ <code>firestore.rules</code> ล่าสุดจาก GitHub ไปวางและกด <strong>Publish</strong> ใน Firebase Console → Firestore Database → Rules แล้วลองใหม่อีกครั้งครับ",
+    "mp.errConn": "⚠️ เชื่อมต่อห้องไม่สำเร็จ: {msg}",
+    "mp.errRetry": "กรุณาลองใหม่",
+    "mp.errNoFirebase": "⚠️ ไม่สามารถเชื่อมต่อ Firebase ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้า",
+    "mp.errBadCode": "⚠️ กรุณากรอกรหัสห้องให้ถูกต้อง (เช่น K7M4P)",
+    "mp.errNotFound": "⚠️ ไม่พบห้องรหัส <strong>{code}</strong> — ตรวจสอบรหัสกับเพื่อนอีกครั้ง",
+    "mp.errAlreadyStarted": "⚠️ ห้องนี้เริ่มเกมไปแล้ว กรุณาสร้างห้องใหม่หรือรอจบรอบ",
+    "mp.errFull": "⚠️ ห้องนี้เต็มแล้ว (สูงสุด 4 คน)",
+
+    "mp.modeReloadFull": "🔫 โหมด Reload",
+    "mp.modeNormalFull": "🎯 โหมดปกติ",
+    "mp.modeReloadShort": "🔫 Reload",
+    "mp.modeNormalShort": "🎯 ปกติ",
+    "mp.typeCoop": "🤝 Co-op",
+    "mp.typeVersus": "⚔️ Versus (เอาชีวิตรอด)",
+    "mp.tenseMixed": "รวมทุก Tense",
+    "mp.setupSummary": "{mode} • {tense} • ระดับ{diff}",
+    "mp.roomMeta": "{type} • {mode} • {tense} • ระดับ{diff}",
+
+    "mp.you": "(คุณ)",
+    "mp.ready": "● พร้อม",
+    "mp.startReady": "🚀 เริ่มเกมเลย! ({count} คน)",
+    "mp.startWait": "⏳ รอเพื่อนเข้าห้อง (เริ่มเดี่ยวทดลองได้)",
+
+    "mp.coopBaseDown": "💔 ฐานทีมแตกแล้ว!",
+    "mp.lastSurvivor": "คุณเป็นผู้รอดชีวิตคนสุดท้าย!",
+    "mp.sentAttack": "⚔️ ส่งเอเลี่ยนป่วน!",
+    "mp.rivalAttack": "⚠️ {name} ส่งเอเลี่ยนป่วนมา!",
+    "mp.hudCoopKills": "🤝 ทีมฆ่า {kills}",
+
+    "mp.summaryCoopTitle": "🤝 สรุปผลงานทีม Co-op",
+    "mp.summaryCoopStatus": "กำจัดรวม {kills} ตัว • คะแนนทีม {score}",
+    "mp.summaryVersusTitle": "⚔️ ผลการแข่งขันเอาชีวิตรอด (Versus)",
+    "mp.summaryWaiting": "⏳ กำลังรอ {count} คนที่ยังรอด...",
+    "mp.summaryYouWin": "🏆 คุณชนะ!",
+    "mp.summaryWinner": "🏆 ผู้ชนะ: {name}",
+    "mp.alive": "● ยังรอด",
+    "mp.eliminated": "💀 ตกรอบ"
+  },
+  {
+    "mp.errPermission":
+      "⚠️ <strong>Firestore Rules not yet updated for multiplayer rooms</strong><br>" +
+      "Please paste the latest <code>firestore.rules</code> from GitHub and click <strong>Publish</strong> in Firebase Console → Firestore Database → Rules, then try again.",
+    "mp.errConn": "⚠️ Failed to connect to room: {msg}",
+    "mp.errRetry": "Please try again",
+    "mp.errNoFirebase": "⚠️ Unable to connect to Firebase. Please check your internet connection and refresh the page.",
+    "mp.errBadCode": "⚠️ Please enter a valid room code (e.g. K7M4P)",
+    "mp.errNotFound": "⚠️ Room <strong>{code}</strong> not found — please double-check the code with your friend.",
+    "mp.errAlreadyStarted": "⚠️ This room has already started. Create a new room or wait for the match to end.",
+    "mp.errFull": "⚠️ This room is full (max 4 players).",
+
+    "mp.modeReloadFull": "🔫 Reload Mode",
+    "mp.modeNormalFull": "🎯 Normal Mode",
+    "mp.modeReloadShort": "🔫 Reload",
+    "mp.modeNormalShort": "🎯 Normal",
+    "mp.typeCoop": "🤝 Co-op",
+    "mp.typeVersus": "⚔️ Versus (Survival)",
+    "mp.tenseMixed": "All Tenses",
+    "mp.setupSummary": "{mode} • {tense} • {diff}",
+    "mp.roomMeta": "{type} • {mode} • {tense} • {diff}",
+
+    "mp.you": "(You)",
+    "mp.ready": "● Ready",
+    "mp.startReady": "🚀 Start Match! ({count} players)",
+    "mp.startWait": "⏳ Waiting for friends (can test solo)",
+
+    "mp.coopBaseDown": "💔 Team base destroyed!",
+    "mp.lastSurvivor": "You are the last survivor!",
+    "mp.sentAttack": "⚔️ Hazard sent!",
+    "mp.rivalAttack": "⚠️ {name} sent a hazard!",
+    "mp.hudCoopKills": "🤝 Team kills {kills}",
+
+    "mp.summaryCoopTitle": "🤝 Co-op Team Summary",
+    "mp.summaryCoopStatus": "Total defeated: {kills} • Team score: {score}",
+    "mp.summaryVersusTitle": "⚔️ Versus Survival Results",
+    "mp.summaryWaiting": "⏳ Waiting for {count} surviving player(s)...",
+    "mp.summaryYouWin": "🏆 You Win!",
+    "mp.summaryWinner": "🏆 Winner: {name}",
+    "mp.alive": "● Alive",
+    "mp.eliminated": "💀 Out"
+  }
+);
+
 const mpErrorBox = document.getElementById("mpErrorBox");
 const mpLobbyForm = document.getElementById("mpLobbyForm");
 const mpLobbyWaiting = document.getElementById("mpLobbyWaiting");
@@ -28,12 +115,9 @@ function handleMpFirestoreError(err) {
   console.error("MP Firestore error:", err);
   const code = err?.code || "";
   if (code === "permission-denied") {
-    showMpError(
-      "⚠️ <strong>ยังไม่ได้อัปเดตสิทธิ์ Firestore Rules สำหรับห้องเล่นหลายคน</strong><br>" +
-      "กรุณานำไฟล์ <code>firestore.rules</code> ล่าสุดจาก GitHub ไปวางและกด <strong>Publish</strong> ใน Firebase Console → Firestore Database → Rules แล้วลองใหม่อีกครั้งครับ"
-    );
+    showMpError(t("mp.errPermission"));
   } else {
-    showMpError(`⚠️ เชื่อมต่อห้องไม่สำเร็จ: ${escapeHtml(err?.message || "กรุณาลองใหม่")}`);
+    showMpError(t("mp.errConn", { msg: escapeHtml(err?.message || t("mp.errRetry")) }));
   }
 }
 
@@ -58,10 +142,10 @@ function generateRoomCode() {
 function updateMpSetupSummary() {
   const el = document.getElementById("mpSetupSummary");
   if (!el) return;
-  const modeLbl = selectedMode === "reload" ? "🔫 โหมด Reload" : "🎯 โหมดปกติ";
-  const tenseLbl = selectedTense === "mixed" ? "รวมทุก Tense" : (TENSE_BANK[selectedTense]?.label || selectedTense);
-  const diffLbl = DIFFICULTY_CONFIG[selectedDifficulty]?.label || selectedDifficulty;
-  el.textContent = `${modeLbl} • ${tenseLbl} • ระดับ${diffLbl}`;
+  const modeLbl = selectedMode === "reload" ? t("mp.modeReloadFull") : t("mp.modeNormalFull");
+  const tenseLbl = selectedTense === "mixed" ? t("mp.tenseMixed") : (TENSE_BANK[selectedTense]?.label || selectedTense);
+  const diffLbl = getDifficultyLabel(selectedDifficulty);
+  el.textContent = t("mp.setupSummary", { mode: modeLbl, tense: tenseLbl, diff: diffLbl });
 }
 
 function mpBuildMyPlayerDoc(isHost, overrides = {}) {
@@ -88,7 +172,7 @@ function mpBuildMyPlayerDoc(isHost, overrides = {}) {
 async function mpCreateRoom() {
   showMpError("");
   if (!fbDb) {
-    showMpError("⚠️ ไม่สามารถเชื่อมต่อ Firebase ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้า");
+    showMpError(t("mp.errNoFirebase"));
     return;
   }
   const code = generateRoomCode();
@@ -128,28 +212,28 @@ async function mpCreateRoom() {
 async function mpJoinRoom() {
   showMpError("");
   if (!fbDb) {
-    showMpError("⚠️ ไม่สามารถเชื่อมต่อ Firebase ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้า");
+    showMpError(t("mp.errNoFirebase"));
     return;
   }
   const code = (mpJoinCodeInput?.value || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (code.length < 4) {
-    showMpError("⚠️ กรุณากรอกรหัสห้องให้ถูกต้อง (เช่น K7M4P)");
+    showMpError(t("mp.errBadCode"));
     return;
   }
   try {
     const snap = await fbDb.collection("rooms").doc(code).get();
     if (!snap.exists) {
-      showMpError(`⚠️ ไม่พบห้องรหัส <strong>${escapeHtml(code)}</strong> — ตรวจสอบรหัสกับเพื่อนอีกครั้ง`);
+      showMpError(t("mp.errNotFound", { code: escapeHtml(code) }));
       return;
     }
     const data = snap.data();
     if (data.status !== "waiting") {
-      showMpError("⚠️ ห้องนี้เริ่มเกมไปแล้ว กรุณาสร้างห้องใหม่หรือรอจบรอบ");
+      showMpError(t("mp.errAlreadyStarted"));
       return;
     }
     const playersSnap = await fbDb.collection("rooms").doc(code).collection("players").get();
     if (playersSnap.size >= 4 && !playersSnap.docs.some(d => d.id === myPlayerId)) {
-      showMpError("⚠️ ห้องนี้เต็มแล้ว (สูงสุด 4 คน)");
+      showMpError(t("mp.errFull"));
       return;
     }
     const hpBase = DIFFICULTY_CONFIG[data.difficulty || "medium"].lives;
@@ -221,7 +305,7 @@ function mpAttachRoomListeners(code) {
         state.shieldActive = !!data.coopShield;
         updateHUD();
         if (state.lives <= 0 && !mpFinishedMatch) {
-          addFloatingText(canvasW / 2, canvasH * 0.45, "💔 ฐานทีมแตกแล้ว!", "#fb7185", 20);
+          addFloatingText(canvasW / 2, canvasH * 0.45, t("mp.coopBaseDown"), "#fb7185", 20);
           endGame(false);
         }
       }
@@ -275,7 +359,7 @@ function mpAttachRoomListeners(code) {
         const aliveOthers = mpPlayers.filter(p => p.id !== myPlayerId && p.alive);
         if (aliveOthers.length === 0 && state.lives > 0 && !mpFinishedMatch) {
           sfx.bossDefeat();
-          showBanner("🏆 VICTORY!", "คุณเป็นผู้รอดชีวิตคนสุดท้าย!", "#fde047", 2.0);
+          showBanner("🏆 VICTORY!", t("mp.lastSurvivor"), "#fde047", 2.0);
           endGame(true);
         }
       }
@@ -288,18 +372,18 @@ function mpAttachRoomListeners(code) {
 
 function mpRenderWaitingRoom() {
   if (!mpRoomData) return;
-  const typeLbl = mpRoomData.mpType === "coop" ? "🤝 Co-op" : "⚔️ Versus (เอาชีวิตรอด)";
-  const modeLbl = mpRoomData.mode === "reload" ? "🔫 Reload" : "🎯 ปกติ";
-  const tenseLbl = mpRoomData.tense === "mixed" ? "รวมทุก Tense" : (TENSE_BANK[mpRoomData.tense]?.label || mpRoomData.tense);
-  const diffLbl = DIFFICULTY_CONFIG[mpRoomData.difficulty]?.label || mpRoomData.difficulty;
-  if (mpRoomMetaText) mpRoomMetaText.textContent = `${typeLbl} • ${modeLbl} • ${tenseLbl} • ระดับ${diffLbl}`;
+  const typeLbl = mpRoomData.mpType === "coop" ? t("mp.typeCoop") : t("mp.typeVersus");
+  const modeLbl = mpRoomData.mode === "reload" ? t("mp.modeReloadShort") : t("mp.modeNormalShort");
+  const tenseLbl = mpRoomData.tense === "mixed" ? t("mp.tenseMixed") : (TENSE_BANK[mpRoomData.tense]?.label || mpRoomData.tense);
+  const diffLbl = getDifficultyLabel(mpRoomData.difficulty);
+  if (mpRoomMetaText) mpRoomMetaText.textContent = t("mp.roomMeta", { type: typeLbl, mode: modeLbl, tense: tenseLbl, diff: diffLbl });
   if (mpPlayerCountText) mpPlayerCountText.textContent = `${mpPlayers.length}/4`;
 
   if (mpPlayersList) {
     mpPlayersList.innerHTML = mpPlayers.map(p => `
       <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 border ${p.id === myPlayerId ? "border-cyan-400/60" : "border-slate-800"}">
-        <span class="font-bold text-sm text-white">${p.isHost ? "👑 " : "👤 "}${escapeHtml(p.name)} ${p.id === myPlayerId ? '<span class="text-[10px] text-cyan-300">(คุณ)</span>' : ""}</span>
-        <span class="text-xs font-bold text-emerald-300">● พร้อม</span>
+        <span class="font-bold text-sm text-white">${p.isHost ? "👑 " : "👤 "}${escapeHtml(p.name)} ${p.id === myPlayerId ? `<span class="text-[10px] text-cyan-300">${t("mp.you")}</span>` : ""}</span>
+        <span class="text-xs font-bold text-emerald-300">${t("mp.ready")}</span>
       </div>
     `).join("");
   }
@@ -309,8 +393,8 @@ function mpRenderWaitingRoom() {
     mpStartMatchBtn.classList.toggle("hidden", !amHost);
     const ready = mpPlayers.length >= 2;
     mpStartMatchBtn.textContent = ready
-      ? `🚀 เริ่มเกมเลย! (${mpPlayers.length} คน)`
-      : "⏳ รอเพื่อนเข้าห้อง (เริ่มเดี่ยวทดลองได้)";
+      ? t("mp.startReady", { count: mpPlayers.length })
+      : t("mp.startWait");
   }
   if (mpWaitGuestMsg) mpWaitGuestMsg.classList.toggle("hidden", amHost);
 }
@@ -425,7 +509,7 @@ function mpReportCoopKill(pts) {
 
 function mpSendVersusAttack() {
   mpSentAttack++;
-  addFloatingText(canvasW / 2, canvasH - 118, "⚔️ ส่งเอเลี่ยนป่วน!", "#fb7185", 16);
+  addFloatingText(canvasW / 2, canvasH - 118, t("mp.sentAttack"), "#fb7185", 16);
   mpSyncMyPlayer(true);
 }
 
@@ -435,7 +519,7 @@ function mpSpawnRivalAlien(fromName) {
   const e = spawnEnemy("zigzag", x, -42);
   e.color = "#f43f5e";
   e.speed *= 1.15;
-  addFloatingText(canvasW / 2, 72, `⚠️ ${fromName} ส่งเอเลี่ยนป่วนมา!`, "#fda4af", 15);
+  addFloatingText(canvasW / 2, 72, t("mp.rivalAttack", { name: fromName }), "#fda4af", 15);
   sfx.bossWarning();
 }
 
@@ -445,7 +529,7 @@ function mpRenderLiveHud() {
   const isCoop = mpRoomData?.mpType === "coop";
   const parts = [`<span class="text-amber-300">⏱️ ${tStr}</span>`];
   if (isCoop && mpRoomData) {
-    parts.push(`<span class="text-emerald-300">🤝 ทีมฆ่า ${mpRoomData.coopKills || 0}</span>`);
+    parts.push(`<span class="text-emerald-300">${t("mp.hudCoopKills", { kills: mpRoomData.coopKills || 0 })}</span>`);
   }
   const others = mpPlayers.filter(p => p.id !== myPlayerId);
   others.forEach(p => {
@@ -471,14 +555,19 @@ function mpRenderSummaryPanel() {
 
   const stillAliveCount = ranked.filter(p => p.alive).length;
   if (isCoop) {
-    titleEl.textContent = "🤝 สรุปผลงานทีม Co-op";
-    statusEl.textContent = `กำจัดรวม ${mpRoomData.coopKills || 0} ตัว • คะแนนทีม ${(mpRoomData.coopScore || 0).toLocaleString()}`;
+    titleEl.textContent = t("mp.summaryCoopTitle");
+    statusEl.textContent = t("mp.summaryCoopStatus", {
+      kills: mpRoomData.coopKills || 0,
+      score: (mpRoomData.coopScore || 0).toLocaleString()
+    });
   } else {
-    titleEl.textContent = "⚔️ ผลการแข่งขันเอาชีวิตรอด (Versus)";
+    titleEl.textContent = t("mp.summaryVersusTitle");
     if (stillAliveCount > 0 && ranked.length >= 2) {
-      statusEl.textContent = `⏳ กำลังรอ ${stillAliveCount} คนที่ยังรอด...`;
+      statusEl.textContent = t("mp.summaryWaiting", { count: stillAliveCount });
     } else if (ranked.length > 0) {
-      statusEl.textContent = ranked[0].id === myPlayerId ? "🏆 คุณชนะ!" : `🏆 ผู้ชนะ: ${ranked[0].name}`;
+      statusEl.textContent = ranked[0].id === myPlayerId
+        ? t("mp.summaryYouWin")
+        : t("mp.summaryWinner", { name: ranked[0].name });
     }
   }
 
@@ -488,8 +577,8 @@ function mpRenderSummaryPanel() {
       <div class="min-w-0 truncate">
         <span class="font-black mr-1">${medals[idx] || "•"}</span>
         <span class="font-bold text-white">${escapeHtml(p.name)}</span>
-        ${p.id === myPlayerId ? '<span class="text-[10px] text-cyan-300 ml-1">(คุณ)</span>' : ""}
-        <span class="ml-1.5 text-[10px] ${p.alive ? "text-emerald-300" : "text-rose-300"}">${p.alive ? "● ยังรอด" : "💀 ตกรอบ"}</span>
+        ${p.id === myPlayerId ? `<span class="text-[10px] text-cyan-300 ml-1">${t("mp.you")}</span>` : ""}
+        <span class="ml-1.5 text-[10px] ${p.alive ? "text-emerald-300" : "text-rose-300"}">${p.alive ? t("mp.alive") : t("mp.eliminated")}</span>
       </div>
       <div class="shrink-0 text-right font-bold">
         <span class="text-amber-300">⏱️ ${formatSurvivalTime(p.survivalSec)}</span>

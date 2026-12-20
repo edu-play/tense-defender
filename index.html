@@ -1110,7 +1110,7 @@
       paused: false,
       mode: "normal",
       reloadQ: null,
-      reloadGain: 3,
+      reloadGain: 5,
       wave: 1,
       score: 0,
       lives: 4,
@@ -1121,8 +1121,8 @@
       minTurretLevel: 1,
       shieldActive: false,
       shieldComboStep: 5,
-      ammo: 6,
-      maxAmmo: 6,
+      ammo: 8,
+      maxAmmo: 8,
       reloadOvercharge: 0,
       slowFactor: 1,
       bonusBossDmg: 0,
@@ -2011,6 +2011,12 @@
       }
       if (buffChanged) updateBuffBar();
 
+      // โหมด Reload: ลดความเร็วพื้นฐานลงนิดหน่อย + ชะลอเวลาอัตโนมัติตอนกระสุนหมดให้อ่านโจทย์ทัน
+      const isReloadEmpty = state.mode === "reload" && state.ammo <= 0 && state.overdriveTimer <= 0;
+      const reloadModeScale = state.mode === "reload" ? 0.78 : 1;
+      const emptyMagSlow = isReloadEmpty ? 0.28 : 1;
+      const spawnScale = isReloadEmpty ? 0.25 : 1;
+
       // ระหว่างเปลี่ยนเวฟ
       if (state.waveTransitionTimer > 0) {
         state.waveTransitionTimer -= dt;
@@ -2018,9 +2024,9 @@
           startWave(state.wave + 1);
         }
       } else if (!state.isBossWave && state.aliensToSpawn > 0) {
-        // สปอว์นเอเลี่ยน
+        // สปอว์นเอเลี่ยน (ชะลอการเกิดใหม่ตอนกระสุนหมดในโหมด Reload)
         const cfg = DIFFICULTY_CONFIG[selectedDifficulty];
-        state.spawnTimer -= dt;
+        state.spawnTimer -= dt * spawnScale;
         if (state.spawnTimer <= 0 && state.enemies.length < cfg.maxOnScreen) {
           spawnAlien();
           state.aliensToSpawn--;
@@ -2030,7 +2036,9 @@
 
       // อัปเดตเอเลี่ยนและบอส
       const baseLineY = canvasH - 64;
-      const moveScale = state.freezeTimer > 0 ? 0.08 : (state.bulletTimeTimer > 0 ? 0.4 : 1);
+      const moveScale = state.freezeTimer > 0
+        ? 0.08
+        : (state.bulletTimeTimer > 0 ? Math.min(0.4, emptyMagSlow) : emptyMagSlow) * reloadModeScale;
       for (let i = state.enemies.length - 1; i >= 0; i--) {
         const e = state.enemies[i];
         e.bobPhase += dt * 3.2 * moveScale;
@@ -2265,6 +2273,27 @@
         ctx.strokeStyle = "rgba(251, 146, 60, 0.55)";
         ctx.lineWidth = 4;
         ctx.strokeRect(3, 3, canvasW - 6, canvasH - 6);
+      } else if (state.mode === "reload" && state.ammo <= 0 && state.freezeTimer <= 0) {
+        ctx.fillStyle = "rgba(251, 191, 36, 0.06)";
+        ctx.fillRect(0, 0, canvasW, canvasH);
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.45)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(2, 2, canvasW - 4, canvasH - 4);
+
+        const slowText = "⏳ ชะลอเวลาให้อ่านโจทย์ • ตอบเพื่อเติมกระสุน!";
+        ctx.font = "800 12px 'Segoe UI', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const sw = Math.min(canvasW - 24, ctx.measureText(slowText).width + 20);
+        const sy = Math.max(76, canvasH - 96);
+        ctx.fillStyle = "rgba(15, 23, 42, 0.86)";
+        drawRoundedRect((canvasW - sw) / 2, sy - 13, sw, 26, 999);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.65)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = "#fde68a";
+        ctx.fillText(slowText, canvasW / 2, sy, sw - 12);
       }
 
       // แนวป้องกันฐานทัพ & โล่พลังงาน
@@ -2770,9 +2799,9 @@
         shieldComboStep: 5,
         mode: selectedMode,
         reloadQ: null,
-        reloadGain: 3,
-        ammo: 6,
-        maxAmmo: 6,
+        reloadGain: 5,
+        ammo: 8,
+        maxAmmo: 8,
         reloadOvercharge: 0,
         slowFactor: 1,
         bonusBossDmg: 0,

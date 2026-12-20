@@ -260,7 +260,13 @@
       <!-- Active Power-Up Buffs Bar -->
       <div id="hudBuffsBar" class="pointer-events-none absolute top-9 md:top-2 left-2 flex flex-wrap gap-1 max-w-[70%] z-10"></div>
 
-      <!-- Mobile Reload Mode Fire Button (Aim by dragging crosshair on canvas) -->
+      <!-- Mobile Reload Mode Virtual Joystick (Bottom-Left: move crosshair like twin-stick shooter) -->
+      <div id="mobileJoystick" class="hidden sm:hidden touch-none select-none absolute bottom-3 left-3 z-20 w-[88px] h-[88px] rounded-full bg-slate-900/55 border-2 border-cyan-400/50 backdrop-blur-[2px] flex items-center justify-center shadow-lg shadow-cyan-500/15">
+        <div class="pointer-events-none absolute inset-2 rounded-full border border-dashed border-cyan-400/25"></div>
+        <div id="mobileJoystickKnob" class="pointer-events-none w-10 h-10 rounded-full bg-gradient-to-br from-cyan-300/90 to-sky-500/90 border-2 border-white/80 shadow-md shadow-cyan-400/40 will-change-transform"></div>
+      </div>
+
+      <!-- Mobile Reload Mode Fire Button (Bottom-Right) -->
       <button id="mobileFireBtn" type="button" class="hidden sm:hidden touch-none select-none absolute bottom-3 right-3 z-20 w-16 h-16 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 border-2 border-amber-200/90 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/30 flex flex-col items-center justify-center leading-tight active:scale-90 transition-transform cursor-pointer">
         <span class="text-xl leading-none">🔥</span>
         <span>ยิง</span>
@@ -783,6 +789,8 @@
     const hudAmmoBox = document.getElementById("hudAmmoBox");
     const hudPerksBar = document.getElementById("hudPerksBar");
     const hudBuffsBar = document.getElementById("hudBuffsBar");
+    const mobileJoystick = document.getElementById("mobileJoystick");
+    const mobileJoystickKnob = document.getElementById("mobileJoystickKnob");
     const mobileFireBtn = document.getElementById("mobileFireBtn");
     const reloadBtn = document.getElementById("reloadBtn");
     const reloadModal = document.getElementById("reloadModal");
@@ -1001,6 +1009,20 @@
       mistakes: []      // เก็บข้อที่ตอบผิดหรือหลุดเพื่อทบทวน
     };
 
+    // สถานะจอยสติ๊กมือถือ (Virtual Joystick สำหรับควบคุม Crosshair)
+    let joyX = 0;
+    let joyY = 0;
+    let joyPointerId = null;
+    const JOY_MAX_RADIUS = 26;
+    function resetJoystick() {
+      joyX = 0;
+      joyY = 0;
+      joyPointerId = null;
+      if (mobileJoystickKnob) {
+        mobileJoystickKnob.style.transform = "translate(0px, 0px)";
+      }
+    }
+
     let enemyIdCounter = 1;
 
     // =========================================================================
@@ -1173,6 +1195,7 @@
       }
 
       hudAmmoBox.classList.toggle("hidden", state.mode !== "reload");
+      mobileJoystick.classList.toggle("hidden", state.mode !== "reload");
       mobileFireBtn.classList.toggle("hidden", state.mode !== "reload");
       hudCoins.textContent = meta.coins;
 
@@ -1184,24 +1207,25 @@
 
     function updateBuffBar() {
       if (!hudBuffsBar) return;
+      const fmt = t => Math.max(0.1, t).toFixed(1);
       const items = [];
-      if (state.freezeTimer > 0) {
-        items.push(`<span class="px-2 py-0.5 rounded-full bg-sky-500/25 border border-sky-400/60 text-sky-200 text-[10px] font-black">❄️ ${state.freezeTimer.toFixed(1)}s</span>`);
+      if (state.freezeTimer > 0.05) {
+        items.push(`<span class="px-2 py-0.5 rounded-full bg-sky-500/25 border border-sky-400/60 text-sky-200 text-[10px] font-black">❄️ ${fmt(state.freezeTimer)}s</span>`);
       }
-      if (state.bulletTimeTimer > 0) {
-        items.push(`<span class="px-2 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/60 text-indigo-200 text-[10px] font-black">⏳ ${state.bulletTimeTimer.toFixed(1)}s</span>`);
+      if (state.bulletTimeTimer > 0.05) {
+        items.push(`<span class="px-2 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/60 text-indigo-200 text-[10px] font-black">⏳ ${fmt(state.bulletTimeTimer)}s</span>`);
       }
-      if (state.overdriveTimer > 0) {
-        items.push(`<span class="px-2 py-0.5 rounded-full bg-orange-500/30 border border-orange-300/70 text-orange-200 text-[10px] font-black">♾️ OVERDRIVE ${state.overdriveTimer.toFixed(1)}s</span>`);
+      if (state.overdriveTimer > 0.05) {
+        items.push(`<span class="px-2 py-0.5 rounded-full bg-orange-500/30 border border-orange-300/70 text-orange-200 text-[10px] font-black">♾️ OVERDRIVE ${fmt(state.overdriveTimer)}s</span>`);
       }
-      if (state.doubleMoneyTimer > 0) {
-        items.push(`<span class="px-2 py-0.5 rounded-full bg-amber-500/25 border border-amber-400/60 text-amber-200 text-[10px] font-black">🪙x2 ${state.doubleMoneyTimer.toFixed(1)}s</span>`);
+      if (state.doubleMoneyTimer > 0.05) {
+        items.push(`<span class="px-2 py-0.5 rounded-full bg-amber-500/25 border border-amber-400/60 text-amber-200 text-[10px] font-black">🪙x2 ${fmt(state.doubleMoneyTimer)}s</span>`);
       }
-      if (state.doubleScoreTimer > 0) {
-        items.push(`<span class="px-2 py-0.5 rounded-full bg-yellow-500/25 border border-yellow-300/60 text-yellow-200 text-[10px] font-black">⭐x2 ${state.doubleScoreTimer.toFixed(1)}s</span>`);
+      if (state.doubleScoreTimer > 0.05) {
+        items.push(`<span class="px-2 py-0.5 rounded-full bg-yellow-500/25 border border-yellow-300/60 text-yellow-200 text-[10px] font-black">⭐x2 ${fmt(state.doubleScoreTimer)}s</span>`);
       }
-      if (state.overchargeTimer > 0) {
-        items.push(`<span class="px-2 py-0.5 rounded-full bg-cyan-500/25 border border-cyan-300/60 text-cyan-200 text-[10px] font-black">🔱 ${state.overchargeTimer.toFixed(1)}s</span>`);
+      if (state.overchargeTimer > 0.05) {
+        items.push(`<span class="px-2 py-0.5 rounded-full bg-cyan-500/25 border border-cyan-300/60 text-cyan-200 text-[10px] font-black">🔱 ${fmt(state.overchargeTimer)}s</span>`);
       }
       hudBuffsBar.innerHTML = items.join("");
     }
@@ -1815,6 +1839,18 @@
         if (state.zaps[i].life <= 0) state.zaps.splice(i, 1);
       }
 
+      // เคลื่อนที่ Crosshair ด้วยจอยสติ๊กบนมือถือ (Reload mode)
+      if (state.mode === "reload" && (joyX !== 0 || joyY !== 0)) {
+        const joySpeed = 360;
+        if (!state.pointerActive) {
+          state.pointerX = canvasW / 2;
+          state.pointerY = Math.max(90, canvasH * 0.42);
+          state.pointerActive = true;
+        }
+        state.pointerX = Math.max(18, Math.min(canvasW - 18, state.pointerX + joyX * joySpeed * dt));
+        state.pointerY = Math.max(24, Math.min(canvasH - 70, state.pointerY + joyY * joySpeed * dt));
+      }
+
       // อัปเดตมุมป้อมปืนตามเป้าหมายหรือเมาส์
       const locked = getLockedEnemy();
       const turretX = canvasW / 2;
@@ -2311,24 +2347,26 @@
           ctx.stroke();
           ctx.restore();
         }
-        const isOd = state.overdriveTimer > 0;
-        const ammoText = isOd ? "♾️ OVERDRIVE!" : (state.ammo > 0 ? `🔫 ${state.ammo} / ${state.maxAmmo}` : "🔫 กระสุนหมด! ตอบด้านล่าง");
-        ctx.font = "900 14px 'Segoe UI', sans-serif";
-        ctx.textAlign = "left";
-        ctx.textBaseline = "middle";
-        const tw = ctx.measureText(ammoText).width;
-        ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-        drawRoundedRect(10, canvasH - 42, tw + 18, 28, 10);
-        ctx.fill();
-        ctx.strokeStyle = isOd ? "#fb923c" : (state.ammo > 0 ? "#fbbf24" : "#f43f5e");
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.fillStyle = isOd ? "#fed7aa" : (state.ammo > 0 ? "#fde68a" : "#fda4af");
-        ctx.fillText(ammoText, 19, canvasH - 28);
-        // แถบกระสุน
-        for (let k = 0; k < state.maxAmmo; k++) {
-          ctx.fillStyle = isOd ? "#fb923c" : (k < state.ammo ? "#fbbf24" : "rgba(71, 85, 105, 0.7)");
-          ctx.fillRect(12 + k * 9, canvasH - 50, 6, 5);
+        if (canvasW >= 640) {
+          const isOd = state.overdriveTimer > 0;
+          const ammoText = isOd ? "♾️ OVERDRIVE!" : (state.ammo > 0 ? `🔫 ${state.ammo} / ${state.maxAmmo}` : "🔫 กระสุนหมด! ตอบด้านล่าง");
+          ctx.font = "900 14px 'Segoe UI', sans-serif";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          const tw = ctx.measureText(ammoText).width;
+          ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+          drawRoundedRect(10, canvasH - 42, tw + 18, 28, 10);
+          ctx.fill();
+          ctx.strokeStyle = isOd ? "#fb923c" : (state.ammo > 0 ? "#fbbf24" : "#f43f5e");
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = isOd ? "#fed7aa" : (state.ammo > 0 ? "#fde68a" : "#fda4af");
+          ctx.fillText(ammoText, 19, canvasH - 28);
+          // แถบกระสุน
+          for (let k = 0; k < state.maxAmmo; k++) {
+            ctx.fillStyle = isOd ? "#fb923c" : (k < state.ammo ? "#fbbf24" : "rgba(71, 85, 105, 0.7)");
+            ctx.fillRect(12 + k * 9, canvasH - 50, 6, 5);
+          }
         }
       }
 
@@ -2507,6 +2545,7 @@
       if (!state.running || state.paused) return;
       state.paused = true;
       stopMobileRapidFire();
+      resetJoystick();
       pauseWave.textContent = state.isBossWave ? `${state.wave} BOSS` : `${state.wave}`;
       pauseScore.textContent = state.score.toLocaleString();
       pauseCombo.textContent = `x${state.combo}`;
@@ -2533,6 +2572,7 @@
       state.running = false;
       state.paused = false;
       stopMobileRapidFire();
+      resetJoystick();
       pauseModal.classList.add("hidden");
       if (animFrameId) cancelAnimationFrame(animFrameId);
       showScreen("home");
@@ -2542,6 +2582,7 @@
       state.running = false;
       state.paused = false;
       stopMobileRapidFire();
+      resetJoystick();
       pauseModal.classList.add("hidden");
       if (animFrameId) cancelAnimationFrame(animFrameId);
 
@@ -3575,7 +3616,52 @@
       return { rawX, rawY };
     }
 
-    // กด/ค้างปุ่มยิงบนมือถือ (Reload mode — รองรับ multi-touch ลากเล็งพร้อมกดยิง)
+    // จอยสติ๊กซ้ายล่างบนมือถือสำหรับบังคับ Crosshair (รองรับ multi-touch พร้อมปุ่ม 🔥 ยิง)
+    function updateJoystickFromEvent(e) {
+      const rect = mobileJoystick.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      const clamped = Math.min(JOY_MAX_RADIUS, dist);
+      const angle = Math.atan2(dy, dx);
+      const kx = dist > 0 ? Math.cos(angle) * clamped : 0;
+      const ky = dist > 0 ? Math.sin(angle) * clamped : 0;
+      // Deadzone เล็กน้อยเพื่อกันนิ้วสั่น
+      const norm = clamped / JOY_MAX_RADIUS;
+      if (norm < 0.08) {
+        joyX = 0;
+        joyY = 0;
+      } else {
+        const curved = Math.pow(norm, 1.25); // ละเอียดตอนดันเบา เร็วตอนดันสุด
+        joyX = Math.cos(angle) * curved;
+        joyY = Math.sin(angle) * curved;
+      }
+      mobileJoystickKnob.style.transform = `translate(${kx}px, ${ky}px)`;
+    }
+
+    mobileJoystick.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!state.running || state.modalOpen || state.paused || state.mode !== "reload") return;
+      joyPointerId = e.pointerId;
+      try { mobileJoystick.setPointerCapture(e.pointerId); } catch {}
+      updateJoystickFromEvent(e);
+    });
+    mobileJoystick.addEventListener("pointermove", e => {
+      if (e.pointerId !== joyPointerId) return;
+      e.preventDefault();
+      e.stopPropagation();
+      updateJoystickFromEvent(e);
+    });
+    ["pointerup", "pointercancel"].forEach(ev => {
+      mobileJoystick.addEventListener(ev, e => {
+        if (e.pointerId === joyPointerId) resetJoystick();
+      });
+    });
+
+    // กด/ค้างปุ่มยิงบนมือถือ (Reload mode — รองรับ multi-touch ลากจอยพร้อมกดยิง)
     let mobileFireTimer = null;
     let firePointerId = null;
     function stopMobileRapidFire() {
@@ -3612,7 +3698,6 @@
       });
     });
 
-    let aimPointerId = null;
     canvas.addEventListener("pointerdown", e => {
       if (!state.running || state.modalOpen || state.paused) return;
       const isTouch = e.pointerType !== "mouse";
@@ -3624,15 +3709,12 @@
       if (tryTapPowerUp(rawX, rawY)) return;
 
       if (state.mode === "reload") {
-        setCrosshairFromEvent(e, isTouch);
-        if (isTouch) {
-          // มือถือ: ลากเล็งเป้า Crosshair แบบ PC แล้วกดปุ่ม 🔥 ยิง
-          aimPointerId = e.pointerId;
-          try { canvas.setPointerCapture(e.pointerId); } catch {}
-        } else {
+        if (!isTouch) {
           // PC: คลิกเพื่อยิงตามตำแหน่งเมาส์เหมือนเดิม
+          setCrosshairFromEvent(e, false);
           fireFree(state.pointerX, state.pointerY);
         }
+        // มือถือ: ใช้จอยสติ๊กซ้ายล่างบังคับ Crosshair และปุ่ม 🔥 ยิงด้านขวา
       } else {
         handleCanvasSelect(e.clientX, e.clientY);
       }
@@ -3642,16 +3724,7 @@
       if (!state.running || state.modalOpen || state.paused) return;
       if (e.pointerType === "mouse") {
         setCrosshairFromEvent(e, false);
-      } else if (aimPointerId === e.pointerId && state.mode === "reload") {
-        e.preventDefault();
-        setCrosshairFromEvent(e, true);
       }
-    });
-
-    ["pointerup", "pointercancel"].forEach(ev => {
-      canvas.addEventListener(ev, e => {
-        if (e.pointerId === aimPointerId) aimPointerId = null;
-      });
     });
 
     canvas.addEventListener("pointerleave", e => {

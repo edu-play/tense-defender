@@ -127,8 +127,8 @@ function renderShop() {
   document.querySelectorAll(".shop-tab").forEach(btn => {
     const active = btn.dataset.shoptab === currentShopTab;
     btn.className = active
-      ? "shop-tab flex-1 py-2 rounded-xl text-xs font-black border cursor-pointer bg-amber-500/25 border-amber-400 text-amber-200"
-      : "shop-tab flex-1 py-2 rounded-xl text-xs font-black border cursor-pointer bg-slate-800 border-slate-700 text-slate-300";
+      ? "shop-tab arcade-option opt-amber flex-1 py-2 rounded-xl text-xs font-bold text-amber-200 cursor-pointer"
+      : "shop-tab arcade-option flex-1 py-2 rounded-xl text-xs font-bold text-slate-300 cursor-pointer";
   });
   const sub = document.getElementById("shopSubtitle");
   shopGrid.innerHTML = "";
@@ -148,7 +148,7 @@ function renderShop() {
             ? "bg-amber-400 text-slate-900 hover:bg-amber-300 cursor-pointer"
             : "bg-slate-700 text-slate-400 cursor-not-allowed";
       const card = document.createElement("div");
-      card.className = `rounded-2xl p-3 border bg-slate-800/80 ${equipped ? "border-emerald-400/70" : "border-slate-700"} flex items-center justify-between gap-2`;
+      card.className = `stat-tile rounded-2xl p-3 flex items-center justify-between gap-2 ${equipped ? "border-emerald-400/75" : ""}`;
       card.innerHTML = `
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-10 h-10 rounded-full shrink-0 border-2 flex items-center justify-center" style="background:${skin.base};border-color:${skin.trim}">

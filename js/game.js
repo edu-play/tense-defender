@@ -502,11 +502,11 @@ function updateHUD() {
   hudCombo.textContent = `x${state.combo}`;
 
   if (state.combo >= 5) {
-    hudComboBox.className = "px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-emerald-500/20 border border-emerald-400/60 transition-colors whitespace-nowrap";
+    hudComboBox.className = "hud-chip px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl border-emerald-400/70 bg-emerald-500/20 transition-colors whitespace-nowrap";
   } else if (state.combo >= 3) {
-    hudComboBox.className = "px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-cyan-500/20 border border-cyan-400/50 transition-colors whitespace-nowrap";
+    hudComboBox.className = "hud-chip px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl border-cyan-400/60 bg-cyan-500/20 transition-colors whitespace-nowrap";
   } else {
-    hudComboBox.className = "px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-slate-800/90 border border-slate-700 transition-colors whitespace-nowrap";
+    hudComboBox.className = "hud-chip px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl transition-colors whitespace-nowrap";
   }
 
   const heartsArr = [];
@@ -547,16 +547,16 @@ function updateHUD() {
   const isOverdrive = state.overdriveTimer > 0;
   hudAmmo.textContent = isOverdrive ? "∞" : `${state.ammo}/${state.maxAmmo}`;
   if (isOverdrive) {
-    hudAmmoBox.className = "px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-amber-500/30 border border-amber-300 flex items-center gap-1 whitespace-nowrap";
+    hudAmmoBox.className = "hud-chip px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-amber-500/25 border-amber-300/80 flex items-center gap-1 whitespace-nowrap";
     reloadBtn.classList.remove("ring-2", "ring-amber-300", "animate-pulse");
   } else if (state.ammo <= 0) {
-    hudAmmoBox.className = "px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-rose-500/25 border border-rose-400 flex items-center gap-1 animate-pulse whitespace-nowrap";
+    hudAmmoBox.className = "hud-chip px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-rose-500/25 border-rose-400/80 flex items-center gap-1 animate-pulse whitespace-nowrap";
     reloadBtn.classList.add("ring-2", "ring-amber-300", "animate-pulse");
   } else if (state.ammo <= 2) {
-    hudAmmoBox.className = "px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-amber-500/20 border border-amber-400/70 flex items-center gap-1 whitespace-nowrap";
+    hudAmmoBox.className = "hud-chip px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-amber-500/20 border-amber-400/70 flex items-center gap-1 whitespace-nowrap";
     reloadBtn.classList.remove("ring-2", "ring-amber-300", "animate-pulse");
   } else {
-    hudAmmoBox.className = "px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-slate-800/90 border border-amber-500/40 flex items-center gap-1 whitespace-nowrap";
+    hudAmmoBox.className = "hud-chip px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl border-amber-500/40 flex items-center gap-1 whitespace-nowrap";
     reloadBtn.classList.remove("ring-2", "ring-amber-300", "animate-pulse");
   }
 

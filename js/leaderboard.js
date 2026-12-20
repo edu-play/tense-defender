@@ -126,8 +126,8 @@ function renderLeaderboard(sourceList) {
   document.querySelectorAll(".lb-tab").forEach(btn => {
     const active = btn.dataset.lbfilter === currentLbFilter;
     btn.className = active
-      ? "lb-tab px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer bg-cyan-500/25 border-cyan-400 text-cyan-200"
-      : "lb-tab px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-500";
+      ? "lb-tab arcade-option opt-cyan px-3 py-1.5 rounded-xl text-xs font-bold text-cyan-200 cursor-pointer"
+      : "lb-tab arcade-option px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 cursor-pointer";
   });
 
   const lbClearBtn = document.getElementById("lbClearBtn");

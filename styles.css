@@ -1,8 +1,26 @@
+:root {
+  --bg-void: #040812;
+  --bg-deep: #071224;
+  --surface-glass: rgba(9, 19, 36, 0.86);
+  --surface-elevated: rgba(15, 29, 52, 0.88);
+  --surface-recessed: rgba(4, 10, 22, 0.78);
+  --border-subtle: rgba(148, 197, 255, 0.14);
+  --border-strong: rgba(56, 189, 248, 0.38);
+  --text-main: #f1f5f9;
+  --text-dim: #94a3b8;
+  --accent-cyan: #22d3ee;
+  --accent-sky: #38bdf8;
+  --accent-amber: #fbbf24;
+  --accent-emerald: #34d399;
+  --accent-rose: #fb7185;
+}
+
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
+
 html, body {
   margin: 0;
   padding: 0;
@@ -10,41 +28,400 @@ html, body {
   height: 100%;
   height: 100dvh;
   overflow: hidden;
-  background-color: #050814;
+  background-color: var(--bg-void);
+  color: var(--text-main);
+  font-family: 'Prompt', 'Segoe UI', Tahoma, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+input, select, textarea {
+  user-select: text;
+  font-family: 'Prompt', 'Segoe UI', sans-serif;
+}
+
+.font-display {
+  font-family: 'Chakra Petch', 'Prompt', sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== ATMOSPHERIC SPACE BACKDROP ==================== */
+.cockpit-bg {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(14, 165, 233, 0.19) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 45% at 88% 105%, rgba(245, 158, 11, 0.11) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 40% at 12% 95%, rgba(6, 182, 212, 0.12) 0%, transparent 60%),
+    linear-gradient(180deg, #040812 0%, #071224 52%, #050c1a 100%);
+}
+
+/* Subtle drifting ambient stars behind menus */
+.starfield-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.starfield-layer::before,
+.starfield-layer::after {
+  content: "";
+  position: absolute;
+  inset: -40px 0 0 0;
+  background-repeat: repeat;
+  opacity: 0.5;
+}
+
+.starfield-layer::before {
+  background-image:
+    radial-gradient(1.2px 1.2px at 14% 22%, rgba(226, 232, 240, 0.75), transparent),
+    radial-gradient(1px 1px at 38% 64%, rgba(125, 211, 252, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 72% 18%, rgba(254, 240, 138, 0.55), transparent),
+    radial-gradient(1px 1px at 84% 78%, rgba(226, 232, 240, 0.7), transparent),
+    radial-gradient(1.2px 1.2px at 26% 86%, rgba(186, 230, 253, 0.6), transparent),
+    radial-gradient(1px 1px at 56% 42%, rgba(241, 245, 249, 0.55), transparent);
+  background-size: 260px 260px;
+  animation: driftStars 38s linear infinite;
+}
+
+.starfield-layer::after {
+  background-image:
+    radial-gradient(1px 1px at 8% 48%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 62% 84%, rgba(103, 232, 249, 0.5), transparent),
+    radial-gradient(1px 1px at 92% 34%, rgba(253, 230, 138, 0.45), transparent),
+    radial-gradient(1.2px 1.2px at 44% 12%, rgba(248, 250, 252, 0.5), transparent);
+  background-size: 340px 340px;
+  opacity: 0.35;
+  animation: driftStars 62s linear infinite;
+}
+
+@keyframes driftStars {
+  from { transform: translateY(0); }
+  to { transform: translateY(260px); }
+}
+
+/* ==================== COCKPIT PANELS & DEPTH ==================== */
+.cockpit-panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(13, 26, 48, 0.9) 0%, rgba(7, 15, 30, 0.92) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 197, 255, 0.16);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.58),
+    0 2px 16px rgba(6, 182, 212, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+.cockpit-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), transparent);
+  pointer-events: none;
+}
+
+.cockpit-modal-backdrop {
+  background: rgba(3, 8, 18, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.cockpit-header {
+  background: linear-gradient(180deg, rgba(10, 21, 40, 0.96) 0%, rgba(6, 14, 28, 0.94) 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.cockpit-footer {
+  background: linear-gradient(180deg, rgba(9, 19, 36, 0.97) 0%, rgba(5, 11, 22, 0.99) 100%);
+  border-top: 1px solid rgba(56, 189, 248, 0.26);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(125, 211, 252, 0.12);
+}
+
+.scanner-bay {
+  background: linear-gradient(180deg, rgba(4, 10, 22, 0.9) 0%, rgba(8, 18, 34, 0.86) 100%);
+  border: 1px solid rgba(148, 197, 255, 0.13);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.hud-chip {
+  background: rgba(8, 17, 34, 0.86);
+  border: 1px solid rgba(148, 197, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.hud-icon-btn {
+  background: linear-gradient(180deg, rgba(22, 39, 68, 0.92) 0%, rgba(12, 24, 44, 0.92) 100%);
+  border: 1px solid rgba(148, 197, 255, 0.2);
+  box-shadow: 0 2px 0 rgba(2, 6, 16, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.hud-icon-btn:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+  background: linear-gradient(180deg, rgba(28, 49, 82, 0.95) 0%, rgba(16, 31, 56, 0.95) 100%);
+}
+
+.hud-icon-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(2, 6, 16, 0.8);
+}
+
+/* ==================== TITLE & TYPOGRAPHY GLOW ==================== */
+.hero-title {
+  font-family: 'Chakra Petch', 'Prompt', sans-serif;
+  letter-spacing: 0.04em;
   color: #f8fafc;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-shadow:
+    0 2px 0 rgba(6, 182, 212, 0.55),
+    0 0 28px rgba(34, 211, 238, 0.35);
 }
+
 .neon-text-cyan {
-  text-shadow: 0 0 10px rgba(34, 211, 238, 0.7), 0 0 24px rgba(34, 211, 238, 0.35);
+  text-shadow: 0 0 14px rgba(34, 211, 238, 0.65);
 }
+
 .neon-text-amber {
-  text-shadow: 0 0 10px rgba(251, 191, 36, 0.7), 0 0 20px rgba(251, 191, 36, 0.35);
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.65);
 }
+
 .neon-box-cyan {
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.25), inset 0 0 12px rgba(34, 211, 238, 0.1);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(34, 211, 238, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
+
+/* ==================== TACTILE 3D ARCADE BUTTONS ==================== */
+.arcade-cta {
+  position: relative;
+  overflow: hidden;
+  font-family: 'Chakra Petch', 'Prompt', sans-serif;
+  letter-spacing: 0.03em;
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  color: #03101f;
+  border: 1px solid rgba(186, 230, 253, 0.65);
+  box-shadow:
+    0 5px 0 #075985,
+    0 12px 26px rgba(14, 165, 233, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.09s ease, box-shadow 0.09s ease, filter 0.15s ease;
+}
+
+.arcade-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.32) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  animation: ctaSheen 4.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ctaSheen {
+  0%, 70% { left: -60%; }
+  100% { left: 135%; }
+}
+
+.arcade-cta:hover {
+  filter: brightness(1.07);
+}
+
+.arcade-cta:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 2px 0 #075985,
+    0 6px 14px rgba(14, 165, 233, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.arcade-cta-amber {
+  font-family: 'Chakra Petch', 'Prompt', sans-serif;
+  background: linear-gradient(180deg, #fcd34d 0%, #d97706 100%);
+  color: #1c1002;
+  border: 1px solid rgba(254, 243, 199, 0.65);
+  box-shadow: 0 4px 0 #92400e, 0 8px 18px rgba(245, 158, 11, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.09s ease, box-shadow 0.09s ease, filter 0.15s ease;
+}
+
+.arcade-cta-amber:hover { filter: brightness(1.07); }
+.arcade-cta-amber:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #92400e, inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.arcade-cta-emerald {
+  font-family: 'Chakra Petch', 'Prompt', sans-serif;
+  background: linear-gradient(180deg, #6ee7b7 0%, #059669 100%);
+  color: #021c12;
+  border: 1px solid rgba(209, 250, 229, 0.65);
+  box-shadow: 0 4px 0 #065f46, 0 8px 20px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.09s ease, box-shadow 0.09s ease, filter 0.15s ease;
+}
+
+.arcade-cta-emerald:hover { filter: brightness(1.06); }
+.arcade-cta-emerald:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #065f46;
+}
+
+/* Tactile option cards (Mode / Tense / Diff / Solo-Multi) */
+.arcade-option {
+  background: linear-gradient(180deg, rgba(16, 30, 52, 0.85) 0%, rgba(10, 20, 38, 0.88) 100%);
+  border: 1px solid rgba(148, 197, 255, 0.16);
+  box-shadow: 0 3px 0 rgba(2, 6, 16, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: transform 0.08s ease, box-shadow 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.arcade-option:hover {
+  border-color: rgba(56, 189, 248, 0.48);
+  background: linear-gradient(180deg, rgba(22, 41, 70, 0.9) 0%, rgba(13, 27, 49, 0.92) 100%);
+}
+
+.arcade-option:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(2, 6, 16, 0.72);
+}
+
+.arcade-option.opt-cyan {
+  background: linear-gradient(180deg, rgba(14, 116, 144, 0.42) 0%, rgba(8, 51, 68, 0.56) 100%);
+  border-color: rgba(34, 211, 238, 0.85);
+  box-shadow: 0 3px 0 rgba(8, 51, 68, 0.95), 0 0 16px rgba(34, 211, 238, 0.2), inset 0 1px 0 rgba(165, 243, 252, 0.35);
+}
+
+.arcade-option.opt-amber {
+  background: linear-gradient(180deg, rgba(180, 83, 9, 0.38) 0%, rgba(120, 53, 15, 0.48) 100%);
+  border-color: rgba(251, 191, 36, 0.85);
+  box-shadow: 0 3px 0 rgba(120, 53, 15, 0.95), 0 0 16px rgba(251, 191, 36, 0.2), inset 0 1px 0 rgba(254, 243, 199, 0.35);
+}
+
+.arcade-option.opt-emerald {
+  background: linear-gradient(180deg, rgba(5, 150, 105, 0.38) 0%, rgba(6, 78, 59, 0.5) 100%);
+  border-color: rgba(52, 211, 153, 0.85);
+  box-shadow: 0 3px 0 rgba(6, 78, 59, 0.95), 0 0 16px rgba(52, 211, 153, 0.2), inset 0 1px 0 rgba(209, 250, 229, 0.3);
+}
+
+.arcade-option.opt-rose {
+  background: linear-gradient(180deg, rgba(190, 18, 60, 0.36) 0%, rgba(136, 19, 55, 0.46) 100%);
+  border-color: rgba(251, 113, 133, 0.85);
+  box-shadow: 0 3px 0 rgba(136, 19, 55, 0.95), 0 0 16px rgba(251, 113, 133, 0.2), inset 0 1px 0 rgba(255, 228, 230, 0.28);
+}
+
+/* ==================== ANSWER KEYCAP BUTTONS ==================== */
 .answer-btn {
-  transition: transform 0.08s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  font-family: 'Chakra Petch', 'Prompt', sans-serif;
+  background: linear-gradient(180deg, #1b3152 0%, #0f1f38 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.38);
+  box-shadow:
+    0 4px 0 #081224,
+    0 6px 14px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(186, 230, 253, 0.22);
+  transition: transform 0.07s ease, box-shadow 0.07s ease, background 0.14s ease, border-color 0.14s ease;
 }
-.answer-btn:active {
-  transform: scale(0.95);
+
+.answer-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #21406b 0%, #132a4c 100%);
+  border-color: rgba(103, 232, 249, 0.82);
+  box-shadow:
+    0 4px 0 #081224,
+    0 0 18px rgba(34, 211, 238, 0.22),
+    inset 0 1px 0 rgba(224, 242, 254, 0.35);
 }
+
+.answer-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #081224,
+    inset 0 1px 0 rgba(186, 230, 253, 0.15);
+}
+
+.answer-btn:disabled {
+  cursor: not-allowed;
+  box-shadow: 0 2px 0 #060e1c;
+}
+
+.key-cap {
+  font-family: 'Chakra Petch', sans-serif;
+  background: rgba(4, 10, 22, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #7dd3fc;
+}
+
+/* ==================== TRANSITIONS & UTILITIES ==================== */
+@keyframes panelEnter {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.panel-enter {
+  animation: panelEnter 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 @keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 14px rgba(34, 211, 238, 0.35); }
-  50% { box-shadow: 0 0 26px rgba(34, 211, 238, 0.7); }
+  0%, 100% { box-shadow: 0 5px 0 #075985, 0 10px 24px rgba(14, 165, 233, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+  50% { box-shadow: 0 5px 0 #075985, 0 12px 34px rgba(34, 211, 238, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
 }
+
 .pulse-glow {
-  animation: pulseGlow 2.2s infinite ease-in-out;
+  animation: pulseGlow 2.4s infinite ease-in-out;
 }
-/* Custom scrollbar for summary mistake list */
+
+.cockpit-input {
+  background: rgba(4, 10, 22, 0.88);
+  border: 1px solid rgba(148, 197, 255, 0.2);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cockpit-input:focus {
+  border-color: rgba(34, 211, 238, 0.78);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14), inset 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.stat-tile {
+  background: linear-gradient(180deg, rgba(14, 27, 49, 0.88) 0%, rgba(8, 16, 32, 0.9) 100%);
+  border: 1px solid rgba(148, 197, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.fire-trigger {
+  background: radial-gradient(circle at 32% 28%, #fde047 0%, #f59e0b 48%, #c2410c 100%);
+  border: 2px solid rgba(254, 243, 199, 0.9);
+  box-shadow:
+    0 5px 0 #7c2d12,
+    0 10px 24px rgba(245, 158, 11, 0.42),
+    inset 0 2px 4px rgba(255, 255, 255, 0.45);
+  transition: transform 0.07s ease, box-shadow 0.07s ease;
+}
+
+.fire-trigger:active {
+  transform: translateY(3px) scale(0.96);
+  box-shadow:
+    0 2px 0 #7c2d12,
+    0 4px 12px rgba(245, 158, 11, 0.35);
+}
+
+/* Custom scrollbar */
 .custom-scroll::-webkit-scrollbar {
   width: 6px;
 }
 .custom-scroll::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(6, 14, 28, 0.7);
   border-radius: 999px;
 }
 .custom-scroll::-webkit-scrollbar-thumb {
-  background: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.4);
   border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.65);
 }

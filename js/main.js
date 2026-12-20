@@ -6,9 +6,9 @@ document.querySelectorAll(".tense-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     selectedTense = btn.dataset.tense;
     document.querySelectorAll(".tense-btn").forEach(b => {
-      b.className = "tense-btn rounded-xl px-3 py-2 border text-xs sm:text-sm font-bold cursor-pointer transition-all bg-slate-800/70 border-slate-700 text-slate-300 hover:border-cyan-400/60";
+      b.className = "tense-btn arcade-option rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-200 cursor-pointer";
     });
-    btn.className = "tense-btn rounded-xl px-3 py-2 border text-xs sm:text-sm font-bold cursor-pointer transition-all bg-amber-500/20 border-amber-400 text-amber-200 ring-2 ring-amber-400/40";
+    btn.className = "tense-btn arcade-option opt-amber rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-amber-200 cursor-pointer";
   });
 });
 
@@ -17,11 +17,11 @@ document.querySelectorAll(".mode-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     selectedMode = btn.dataset.mode;
     document.querySelectorAll(".mode-btn").forEach(b => {
-      b.className = "mode-btn rounded-2xl p-3 border text-left cursor-pointer transition-all bg-slate-800/70 border-slate-700";
+      b.className = "mode-btn arcade-option rounded-2xl p-3 text-left cursor-pointer";
     });
     btn.className = selectedMode === "reload"
-      ? "mode-btn rounded-2xl p-3 border text-left cursor-pointer transition-all bg-amber-500/20 border-amber-400 ring-2 ring-amber-400/40"
-      : "mode-btn rounded-2xl p-3 border text-left cursor-pointer transition-all bg-cyan-500/20 border-cyan-400 ring-2 ring-cyan-400/40";
+      ? "mode-btn arcade-option opt-amber rounded-2xl p-3 text-left cursor-pointer"
+      : "mode-btn arcade-option opt-cyan rounded-2xl p-3 text-left cursor-pointer";
   });
 });
 
@@ -30,14 +30,14 @@ document.querySelectorAll(".diff-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     selectedDifficulty = btn.dataset.diff;
     document.querySelectorAll(".diff-btn").forEach(b => {
-      b.className = "diff-btn rounded-2xl p-3 border text-center cursor-pointer transition-all bg-slate-800/70 border-slate-700 hover:border-slate-500";
+      b.className = "diff-btn arcade-option rounded-2xl p-2.5 sm:p-3 text-center cursor-pointer";
     });
-    const ringMap = {
-      easy: "bg-emerald-500/20 border-emerald-400 ring-2 ring-emerald-400/40",
-      medium: "bg-cyan-500/20 border-cyan-400 ring-2 ring-cyan-400/40",
-      hard: "bg-rose-500/20 border-rose-400 ring-2 ring-rose-400/40"
+    const optMap = {
+      easy: "opt-emerald",
+      medium: "opt-cyan",
+      hard: "opt-rose"
     };
-    btn.className = `diff-btn rounded-2xl p-3 border text-center cursor-pointer transition-all ${ringMap[selectedDifficulty]}`;
+    btn.className = `diff-btn arcade-option ${optMap[selectedDifficulty]} rounded-2xl p-2.5 sm:p-3 text-center cursor-pointer`;
   });
 });
 
@@ -103,11 +103,11 @@ document.querySelectorAll(".mptype-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     selectedMpType = btn.dataset.mptype;
     document.querySelectorAll(".mptype-btn").forEach(b => {
-      b.className = "mptype-btn rounded-2xl p-3 border text-left cursor-pointer transition-all bg-slate-800/70 border-slate-700";
+      b.className = "mptype-btn arcade-option rounded-2xl p-3 text-left cursor-pointer";
     });
     btn.className = selectedMpType === "coop"
-      ? "mptype-btn rounded-2xl p-3 border text-left cursor-pointer transition-all bg-emerald-500/20 border-emerald-400 ring-2 ring-emerald-400/40"
-      : "mptype-btn rounded-2xl p-3 border text-left cursor-pointer transition-all bg-rose-500/20 border-rose-400 ring-2 ring-rose-400/40";
+      ? "mptype-btn arcade-option opt-emerald rounded-2xl p-3 text-left cursor-pointer"
+      : "mptype-btn arcade-option opt-rose rounded-2xl p-3 text-left cursor-pointer";
   });
 });
 

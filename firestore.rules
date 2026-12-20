@@ -90,6 +90,89 @@ service cloud.firestore {
              data.createdAt is timestamp && data.createdAt == request.time;
     }
 
+    // Validate a room document created by a host
+    function isValidRoom(data, roomCode) {
+      let allowedFields = [
+        'code',
+        'hostId',
+        'mpType',
+        'mode',
+        'tense',
+        'difficulty',
+        'seed',
+        'status',
+        'startedAtMs',
+        'coopHp',
+        'coopMaxHp',
+        'coopWave',
+        'coopScore',
+        'coopKills',
+        'coopShield',
+        'createdAt',
+        'updatedAt'
+      ];
+
+      return hasRequiredFields(data, allowedFields) &&
+             hasOnlyAllowedFields(data, allowedFields) &&
+             roomCode.matches('^[A-Z0-9]{4,8}$') &&
+             data.code == roomCode &&
+             isValidString(data.hostId, 6, 64) &&
+             data.mpType is string && data.mpType in ['versus', 'coop'] &&
+             data.mode is string && data.mode in ['normal', 'reload'] &&
+             isValidString(data.tense, 1, 30) &&
+             data.difficulty is string && data.difficulty in ['easy', 'medium', 'hard'] &&
+             isValidIntRange(data.seed, 1, 2147483647) &&
+             data.status is string && data.status in ['waiting', 'playing', 'finished'] &&
+             isValidIntRange(data.startedAtMs, 0, 9999999999999) &&
+             isValidIntRange(data.coopHp, 0, 40) &&
+             isValidIntRange(data.coopMaxHp, 1, 40) &&
+             isValidIntRange(data.coopWave, 1, 999) &&
+             isValidIntRange(data.coopScore, 0, 10000000) &&
+             isValidIntRange(data.coopKills, 0, 100000) &&
+             data.coopShield is bool &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp;
+    }
+
+    // Validate a player state document inside a room
+    function isValidRoomPlayer(data, playerId) {
+      let allowedFields = [
+        'id',
+        'name',
+        'isHost',
+        'alive',
+        'hp',
+        'maxHp',
+        'wave',
+        'score',
+        'combo',
+        'accuracy',
+        'defeated',
+        'survivalSec',
+        'sentAttack',
+        'updatedAt'
+      ];
+
+      return hasRequiredFields(data, allowedFields) &&
+             hasOnlyAllowedFields(data, allowedFields) &&
+             playerId.matches('^[A-Za-z0-9_-]{6,64}$') &&
+             data.id == playerId &&
+             isValidString(data.name, 1, 20) &&
+             data.isHost is bool &&
+             data.alive is bool &&
+             isValidIntRange(data.hp, 0, 40) &&
+             isValidIntRange(data.maxHp, 1, 40) &&
+             isValidIntRange(data.wave, 1, 999) &&
+             isValidIntRange(data.score, 0, 10000000) &&
+             isValidIntRange(data.combo, 0, 9999) &&
+             isValidIntRange(data.accuracy, 0, 100) &&
+             isValidIntRange(data.defeated, 0, 100000) &&
+             (data.survivalSec is int || data.survivalSec is float) &&
+             data.survivalSec >= 0 && data.survivalSec <= 86400 &&
+             isValidIntRange(data.sentAttack, 0, 1000) &&
+             data.updatedAt is timestamp;
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -100,6 +183,29 @@ service cloud.firestore {
       allow read: if true;
       allow create: if isValidLeaderboardEntry(request.resource.data);
       allow update, delete: if false;
+    }
+
+    // Multiplayer rooms (Versus / Co-op): no sign-in required for classroom play.
+    match /rooms/{roomCode} {
+      allow read: if roomCode.matches('^[A-Z0-9]{4,8}$');
+      allow create: if isValidRoom(request.resource.data, roomCode) &&
+                       request.resource.data.status == 'waiting' &&
+                       request.resource.data.createdAt == request.time &&
+                       request.resource.data.updatedAt == request.time;
+      allow update: if isValidRoom(request.resource.data, roomCode) &&
+                       request.resource.data.code == resource.data.code &&
+                       request.resource.data.hostId == resource.data.hostId &&
+                       request.resource.data.createdAt == resource.data.createdAt &&
+                       request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+
+      match /players/{playerId} {
+        allow read: if roomCode.matches('^[A-Z0-9]{4,8}$');
+        allow create, update: if isValidRoomPlayer(request.resource.data, playerId) &&
+                                 request.resource.data.updatedAt == request.time;
+        allow delete: if roomCode.matches('^[A-Z0-9]{4,8}$') &&
+                         playerId.matches('^[A-Za-z0-9_-]{6,64}$');
+      }
     }
 
     // Default deny all other collections and documents

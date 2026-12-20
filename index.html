@@ -82,112 +82,260 @@
         </button>
       </div>
 
-      <!-- Title -->
-      <div class="text-center mb-4">
-        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-200 to-indigo-300 neon-text-cyan">
-          TENSE DEFENDER
-        </h1>
-        <p class="text-base sm:text-lg font-bold text-amber-300 mt-1">
-          ป้อมปราการต้านกาลเวลา (Multi-Tense Edition)
-        </p>
-      </div>
-
-      <!-- How to play cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4 text-xs sm:text-sm">
-        <div class="bg-slate-800/75 border border-slate-700/80 rounded-2xl p-3">
-          <div class="font-bold text-cyan-300 mb-1">🎯 เล็ง & ยิงคำตอบ</div>
-          <p class="text-slate-300 leading-relaxed">
-            สังเกตคำบอกเวลา (<span class="text-amber-300">yesterday, now, always, tomorrow</span>) แล้วยิงคำตอบที่ถูกต้อง
+      <!-- ========== STEP 1: MAIN MENU ========== -->
+      <div id="homeStepMain">
+        <div class="text-center mb-5 pt-2">
+          <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-200 to-indigo-300 neon-text-cyan">
+            TENSE DEFENDER
+          </h1>
+          <p class="text-base sm:text-lg font-bold text-amber-300 mt-1.5">
+            ป้อมปราการต้านกาลเวลา (Multi-Tense Edition)
           </p>
         </div>
-        <div class="bg-slate-800/75 border border-slate-700/80 rounded-2xl p-3">
-          <div class="font-bold text-emerald-300 mb-1">⚡ Combo & สกิลพิเศษ</div>
-          <p class="text-slate-300 leading-relaxed">
-            ยิงแม่นต่อเนื่องเพื่ออัปเกรดป้อมปืน ชาร์จ<span class="text-cyan-300">โล่ป้องกัน</span> และปลดล็อกสกิล ❄️/💥
-          </p>
+
+        <!-- How to play cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6 text-xs sm:text-sm">
+          <div class="bg-slate-800/75 border border-slate-700/80 rounded-2xl p-3">
+            <div class="font-bold text-cyan-300 mb-1">🎯 เล็ง & ยิงคำตอบ</div>
+            <p class="text-slate-300 leading-relaxed">
+              สังเกตคำบอกเวลา (<span class="text-amber-300">yesterday, now, always, tomorrow</span>) แล้วยิงคำตอบที่ถูกต้อง
+            </p>
+          </div>
+          <div class="bg-slate-800/75 border border-slate-700/80 rounded-2xl p-3">
+            <div class="font-bold text-emerald-300 mb-1">⚡ Combo & Power-Up</div>
+            <p class="text-slate-300 leading-relaxed">
+              เก็บแคปซูล <span class="text-orange-300">Overdrive, Bullet Time, x2 Money</span> พลิกเกมได้ทันที!
+            </p>
+          </div>
+          <div class="bg-slate-800/75 border border-slate-700/80 rounded-2xl p-3">
+            <div class="font-bold text-rose-300 mb-1">👥 Solo & ออนไลน์</div>
+            <p class="text-slate-300 leading-relaxed">
+              ลุยเดี่ยวปราบบอสทุก 5 เวฟ หรือชวนเพื่อนเล่น <span class="text-cyan-300">Co-op / Versus</span> ได้เลย!
+            </p>
+          </div>
         </div>
-        <div class="bg-slate-800/75 border border-slate-700/80 rounded-2xl p-3">
-          <div class="font-bold text-rose-300 mb-1">👾 Boss ทุก 5 เวฟ</div>
-          <p class="text-slate-300 leading-relaxed">
-            รับมือยานแม่ด้วยโครงสร้างประโยคคำถามและประโยคยาวเพื่อทำดาเมจหนัก!
-          </p>
+
+        <!-- Primary Play CTA -->
+        <button id="menuPlayBtn" type="button" class="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-xl tracking-wide shadow-lg pulse-glow cursor-pointer transition-transform active:scale-95 mb-4">
+          ▶ เล่น (PLAY)
+        </button>
+
+        <!-- Stats & Utility Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-800 text-sm text-slate-300">
+          <div class="flex items-center gap-3">
+            <span>🏆 <span id="homeHighScore" class="font-extrabold text-amber-300 text-base">0</span></span>
+            <span>🪙 <span id="homeCoins" class="font-extrabold text-amber-300 text-base">0</span></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="homeShopBtn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-200 text-xs sm:text-sm font-black cursor-pointer">🛒 ร้านค้าอัปเกรด</button>
+            <button id="homeLbBtn" type="button" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/60 text-cyan-200 text-xs sm:text-sm font-black cursor-pointer">🏆 อันดับ</button>
+          </div>
         </div>
       </div>
 
-      <!-- Mode Selection -->
-      <div class="mb-4">
-        <div class="text-xs sm:text-sm font-bold text-slate-300 uppercase tracking-wider mb-2 text-center">เลือกโหมดการเล่น</div>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" data-mode="normal" class="mode-btn rounded-2xl p-3 border text-left cursor-pointer transition-all bg-cyan-500/20 border-cyan-400 ring-2 ring-cyan-400/40">
-            <div class="font-extrabold text-cyan-200">🎯 โหมดปกติ</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">ยิงคำตอบใส่ประโยคบนเอเลี่ยน (ไม่มีระบบกระสุน)</div>
+      <!-- ========== STEP 2: SOLO vs MULTIPLAYER ========== -->
+      <div id="homeStepPlayers" class="hidden">
+        <div class="flex items-center justify-between mb-4">
+          <button id="backToMainBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/70 text-xs sm:text-sm font-bold text-slate-200 cursor-pointer">
+            ◀ กลับเมนูหลัก
           </button>
-          <button type="button" data-mode="reload" class="mode-btn rounded-2xl p-3 border text-left cursor-pointer transition-all bg-slate-800/70 border-slate-700">
-            <div class="font-extrabold text-amber-200">🔫 โหมด Reload</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">เล็งยิงเองด้วยเมาส์/นิ้ว • ตอบคำถามเพื่อเติมกระสุน</div>
+          <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">ขั้นตอนที่ 1 / 2</span>
+        </div>
+
+        <div class="text-center mb-5">
+          <h2 class="text-2xl sm:text-3xl font-black text-white">เลือกรูปแบบผู้เล่น</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">ลุยเดี่ยวฝึกฝน หรือเปิดห้องเล่นกับเพื่อนออนไลน์</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <button id="pickSoloBtn" type="button" class="rounded-3xl p-5 border-2 border-cyan-400/60 bg-cyan-500/15 hover:bg-cyan-500/25 text-left cursor-pointer transition-all active:scale-95">
+            <div class="text-3xl mb-2">👤</div>
+            <div class="text-xl font-black text-cyan-200">เล่นคนเดียว (Solo)</div>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              ไต่เวฟ สะสม Perks ปราบบอสทุก 5 เวฟ และทำสถิติขึ้นตารางอันดับโลก
+            </p>
+          </button>
+          <button id="pickMultiBtn" type="button" class="rounded-3xl p-5 border-2 border-indigo-400/60 bg-indigo-500/15 hover:bg-indigo-500/25 text-left cursor-pointer transition-all active:scale-95">
+            <div class="text-3xl mb-2">👥</div>
+            <div class="text-xl font-black text-indigo-200">เล่นหลายคน (Online)</div>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              สร้างห้องส่งรหัสให้เพื่อน เลือกได้ทั้ง <span class="text-emerald-300 font-bold">Co-op</span> และ <span class="text-rose-300 font-bold">Versus</span>
+            </p>
           </button>
         </div>
+
+        <button id="quickJoinBtn" type="button" class="w-full py-2.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/80 text-xs sm:text-sm font-bold text-amber-200 cursor-pointer">
+          🔑 มีรหัสห้องจากเพื่อนแล้ว? กดเพื่อกรอกรหัสเข้าห้องเลย
+        </button>
       </div>
 
-      <!-- Tense Selection -->
-      <div class="mb-4">
-        <div class="text-xs sm:text-sm font-bold text-slate-300 uppercase tracking-wider mb-2 text-center">
-          เลือกโหมด Tense ที่ต้องการฝึก
+      <!-- ========== STEP 3: MODE (NORMAL / RELOAD) + TENSE + DIFFICULTY ========== -->
+      <div id="homeStepSetup" class="hidden">
+        <div class="flex items-center justify-between mb-3">
+          <button id="backToPlayersBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/70 text-xs sm:text-sm font-bold text-slate-200 cursor-pointer">
+            ◀ กลับ
+          </button>
+          <span id="setupPlayerBadge" class="px-2.5 py-1 rounded-full text-xs font-black bg-cyan-500/20 border border-cyan-400/40 text-cyan-200">
+            👤 เล่นคนเดียว
+          </span>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="tenseGroup">
-          <button type="button" data-tense="mixed" class="tense-btn rounded-xl px-3 py-2 border text-xs sm:text-sm font-bold cursor-pointer transition-all bg-amber-500/20 border-amber-400 text-amber-200 ring-2 ring-amber-400/40">
-            🌌 รวมทุก Tense
-          </button>
-          <button type="button" data-tense="past_simple" class="tense-btn rounded-xl px-3 py-2 border text-xs sm:text-sm font-bold cursor-pointer transition-all bg-slate-800/70 border-slate-700 text-slate-300 hover:border-cyan-400/60">
-            ⏪ Past Simple
-          </button>
-          <button type="button" data-tense="present_simple" class="tense-btn rounded-xl px-3 py-2 border text-xs sm:text-sm font-bold cursor-pointer transition-all bg-slate-800/70 border-slate-700 text-slate-300 hover:border-cyan-400/60">
-            🔁 Present Simple
-          </button>
-          <button type="button" data-tense="present_continuous" class="tense-btn rounded-xl px-3 py-2 border text-xs sm:text-sm font-bold cursor-pointer transition-all bg-slate-800/70 border-slate-700 text-slate-300 hover:border-cyan-400/60">
-            ▶️ Present Cont.
-          </button>
-          <button type="button" data-tense="future_simple" class="tense-btn rounded-xl px-3 py-2 border text-xs sm:text-sm font-bold cursor-pointer transition-all bg-slate-800/70 border-slate-700 text-slate-300 hover:border-cyan-400/60">
-            ⏩ Future Simple
-          </button>
-          <button type="button" data-tense="present_perfect" class="tense-btn rounded-xl px-3 py-2 border text-xs sm:text-sm font-bold cursor-pointer transition-all bg-slate-800/70 border-slate-700 text-slate-300 hover:border-cyan-400/60">
-            ✅ Present Perfect
-          </button>
-        </div>
-      </div>
 
-      <!-- Difficulty / Speed Selection -->
-      <div class="mb-5">
-        <div class="text-xs sm:text-sm font-bold text-slate-300 uppercase tracking-wider mb-2 text-center">
-          เลือกระดับความเร็ว / ความยาก
+        <!-- Mode Selection -->
+        <div class="mb-4">
+          <div class="text-xs sm:text-sm font-bold text-slate-300 uppercase tracking-wider mb-2 text-center">เลือกโหมดการเล่น</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-mode="normal" class="mode-btn rounded-2xl p-3 border text-left cursor-pointer transition-all bg-cyan-500/20 border-cyan-400 ring-2 ring-cyan-400/40">
+              <div class="font-extrabold text-cyan-200">🎯 โหมดปกติ</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">ยิงคำตอบใส่ประโยคบนเอเลี่ยน (ไม่มีระบบกระสุน)</div>
+            </button>
+            <button type="button" data-mode="reload" class="mode-btn rounded-2xl p-3 border text-left cursor-pointer transition-all bg-slate-800/70 border-slate-700">
+              <div class="font-extrabold text-amber-200">🔫 โหมด Reload</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">เล็งยิงเองด้วยเมาส์/ทัชแพด • ตอบคำถามเพื่อเติมกระสุน</div>
+            </button>
+          </div>
         </div>
-        <div class="grid grid-cols-3 gap-2.5" id="difficultyGroup">
-          <button type="button" data-diff="easy" class="diff-btn rounded-2xl p-3 border text-center cursor-pointer transition-all bg-slate-800/70 border-slate-700 hover:border-emerald-400/60">
-            <div class="text-base sm:text-lg font-extrabold text-emerald-300">ง่าย</div>
-            <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">ช้า • 5 หัวใจ</div>
-          </button>
-          <button type="button" data-diff="medium" class="diff-btn rounded-2xl p-3 border text-center cursor-pointer transition-all bg-cyan-500/20 border-cyan-400 ring-2 ring-cyan-400/40">
-            <div class="text-base sm:text-lg font-extrabold text-cyan-300">ปานกลาง</div>
-            <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5">สมดุล • 4 หัวใจ</div>
-          </button>
-          <button type="button" data-diff="hard" class="diff-btn rounded-2xl p-3 border text-center cursor-pointer transition-all bg-slate-800/70 border-slate-700 hover:border-rose-400/60">
-            <div class="text-base sm:text-lg font-extrabold text-rose-300">ท้าทาย</div>
-            <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">เร็ว • 3 หัวใจ</div>
-          </button>
-        </div>
-      </div>
 
-      <!-- High Score & Start Button -->
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-800">
-        <div class="text-sm text-slate-300">
-          🏆 คะแนนสูงสุด: <span id="homeHighScore" class="font-extrabold text-amber-300 text-base">0</span>
-          <span class="ml-3">🪙 <span id="homeCoins" class="font-extrabold text-amber-300 text-base">0</span></span>
-          <button id="homeShopBtn" type="button" class="ml-2 px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-200 text-xs font-black cursor-pointer">🛒 ร้านค้าอัปเกรด</button>
-          <button id="homeLbBtn" type="button" class="ml-1 px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/60 text-cyan-200 text-xs font-black cursor-pointer">🏆 อันดับ</button>
+        <!-- Tense Selection -->
+        <div class="mb-4">
+          <div class="text-xs sm:text-sm font-bold text-slate-300 uppercase tracking-wider mb-2 text-center">
+            เลือกโหมด Tense ที่ต้องการฝึก
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="tenseGroup">
+            <button type="button" data-tense="mixed" class="tense-btn rounded-xl px-3 py-2 border text-xs sm:text-sm font-bold cursor-pointer transition-all bg-amber-500/20 border-amber-400 text-amber-200 ring-2 ring-amber-400/40">
+              🌌 รวมทุก Tense
+            </button>
+            <button type="button" data-tense="past_simple" class="tense-btn rounded-xl px-3 py-2 border text-xs sm:text-sm font-bold cursor-pointer transition-all bg-slate-800/70 border-slate-700 text-slate-300 hover:border-cyan-400/60">
+              ⏪ Past Simple
+            </button>
+            <button type="button" data-tense="present_simple" class="tense-btn rounded-xl px-3 py-2 border text-xs sm:text-sm font-bold cursor-pointer transition-all bg-slate-800/70 border-slate-700 text-slate-300 hover:border-cyan-400/60">
+              🔁 Present Simple
+            </button>
+            <button type="button" data-tense="present_continuous" class="tense-btn rounded-xl px-3 py-2 border text-xs sm:text-sm font-bold cursor-pointer transition-all bg-slate-800/70 border-slate-700 text-slate-300 hover:border-cyan-400/60">
+              ▶️ Present Cont.
+            </button>
+            <button type="button" data-tense="future_simple" class="tense-btn rounded-xl px-3 py-2 border text-xs sm:text-sm font-bold cursor-pointer transition-all bg-slate-800/70 border-slate-700 text-slate-300 hover:border-cyan-400/60">
+              ⏩ Future Simple
+            </button>
+            <button type="button" data-tense="present_perfect" class="tense-btn rounded-xl px-3 py-2 border text-xs sm:text-sm font-bold cursor-pointer transition-all bg-slate-800/70 border-slate-700 text-slate-300 hover:border-cyan-400/60">
+              ✅ Present Perfect
+            </button>
+          </div>
         </div>
-        <button id="startGameBtn" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-lg tracking-wide shadow-lg pulse-glow cursor-pointer transition-transform active:scale-95">
+
+        <!-- Difficulty / Speed Selection -->
+        <div class="mb-5">
+          <div class="text-xs sm:text-sm font-bold text-slate-300 uppercase tracking-wider mb-2 text-center">
+            เลือกระดับความเร็ว / ความยาก
+          </div>
+          <div class="grid grid-cols-3 gap-2.5" id="difficultyGroup">
+            <button type="button" data-diff="easy" class="diff-btn rounded-2xl p-3 border text-center cursor-pointer transition-all bg-slate-800/70 border-slate-700 hover:border-emerald-400/60">
+              <div class="text-base sm:text-lg font-extrabold text-emerald-300">ง่าย</div>
+              <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">ช้า • 5 หัวใจ</div>
+            </button>
+            <button type="button" data-diff="medium" class="diff-btn rounded-2xl p-3 border text-center cursor-pointer transition-all bg-cyan-500/20 border-cyan-400 ring-2 ring-cyan-400/40">
+              <div class="text-base sm:text-lg font-extrabold text-cyan-300">ปานกลาง</div>
+              <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5">สมดุล • 4 หัวใจ</div>
+            </button>
+            <button type="button" data-diff="hard" class="diff-btn rounded-2xl p-3 border text-center cursor-pointer transition-all bg-slate-800/70 border-slate-700 hover:border-rose-400/60">
+              <div class="text-base sm:text-lg font-extrabold text-rose-300">ท้าทาย</div>
+              <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">เร็ว • 3 หัวใจ</div>
+            </button>
+          </div>
+        </div>
+
+        <button id="startGameBtn" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-lg tracking-wide shadow-lg pulse-glow cursor-pointer transition-transform active:scale-95">
           🚀 เริ่มภารกิจ (START)
         </button>
+      </div>
+
+      <!-- ========== STEP 4: MULTIPLAYER LOBBY (CREATE / JOIN / WAITING ROOM) ========== -->
+      <div id="homeStepLobby" class="hidden">
+        <div class="flex items-center justify-between mb-3">
+          <button id="backFromLobbyBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/70 text-xs sm:text-sm font-bold text-slate-200 cursor-pointer">
+            ◀ กลับ
+          </button>
+          <span class="px-2.5 py-1 rounded-full text-xs font-black bg-indigo-500/20 border border-indigo-400/50 text-indigo-200">
+            👥 ห้องออนไลน์ (Firebase)
+          </span>
+        </div>
+
+        <!-- Error / Rules Helper -->
+        <div id="mpErrorBox" class="hidden mb-3 p-3 rounded-2xl bg-rose-500/15 border border-rose-400/50 text-rose-200 text-xs leading-relaxed"></div>
+
+        <!-- Sub-view A: Create or Join Form -->
+        <div id="mpLobbyForm">
+          <div class="mb-3">
+            <label for="mpNameInput" class="block text-xs font-bold text-slate-300 mb-1">ชื่อเล่นของคุณ</label>
+            <input id="mpNameInput" type="text" maxlength="16" placeholder="ใส่ชื่อเล่น..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 outline-none text-sm text-white placeholder-slate-500" />
+          </div>
+
+          <div class="mb-3">
+            <div class="text-xs font-bold text-slate-300 mb-1.5">เลือกรูปแบบการเล่นหลายคน (สำหรับผู้สร้างห้อง)</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-mptype="versus" class="mptype-btn rounded-2xl p-3 border text-left cursor-pointer transition-all bg-rose-500/20 border-rose-400 ring-2 ring-rose-400/40">
+                <div class="font-extrabold text-rose-200 text-sm">⚔️ แข่งเอาชีวิตรอด</div>
+                <div class="text-[11px] text-slate-300 mt-0.5">ใครรอดนานกว่าชนะ • Combo x5 ส่งเอเลี่ยนป่วน!</div>
+              </button>
+              <button type="button" data-mptype="coop" class="mptype-btn rounded-2xl p-3 border text-left cursor-pointer transition-all bg-slate-800/70 border-slate-700">
+                <div class="font-extrabold text-emerald-200 text-sm">🤝 Co-op</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">แชร์เลือดฐาน + ช่วยกันปราบเวฟและบอส</div>
+              </button>
+            </div>
+          </div>
+
+          <div id="mpSetupSummary" class="mb-3 px-3 py-2 rounded-xl bg-slate-950/70 border border-slate-800 text-xs text-slate-300 text-center">
+            🎯 โหมดปกติ • รวมทุก Tense • ระดับปานกลาง
+          </div>
+
+          <button id="mpCreateRoomBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-slate-950 font-black text-base cursor-pointer transition-transform active:scale-95 mb-3">
+            ➕ สร้างห้องใหม่
+          </button>
+
+          <div class="flex items-center gap-2 my-3 text-xs text-slate-500">
+            <div class="flex-1 h-px bg-slate-800"></div>
+            <span>หรือเข้าห้องเพื่อน</span>
+            <div class="flex-1 h-px bg-slate-800"></div>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="mpJoinCodeInput" type="text" maxlength="8" placeholder="รหัสห้อง เช่น K7M4P" class="flex-1 uppercase tracking-widest text-center font-black px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 outline-none text-base text-amber-300 placeholder-slate-600" />
+            <button id="mpJoinRoomBtn" type="button" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm cursor-pointer transition-transform active:scale-95">
+              🚪 เข้าห้อง
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-view B: Waiting Room -->
+        <div id="mpLobbyWaiting" class="hidden">
+          <div class="text-center p-4 rounded-2xl bg-slate-950/80 border border-cyan-500/40 mb-3">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">รหัสห้อง (ส่งให้เพื่อน)</div>
+            <div class="flex items-center justify-center gap-2 mt-1">
+              <span id="mpRoomCodeText" class="text-3xl sm:text-4xl font-black tracking-widest text-amber-300">-----</span>
+              <button id="mpCopyCodeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-cyan-200 cursor-pointer">
+                📋 คัดลอก
+              </button>
+            </div>
+            <div id="mpRoomMetaText" class="text-xs text-slate-300 mt-2">---</div>
+          </div>
+
+          <div class="mb-3">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-1.5">
+              <span>ผู้เล่นในห้อง</span>
+              <span id="mpPlayerCountText">0/4</span>
+            </div>
+            <div id="mpPlayersList" class="space-y-1.5"></div>
+          </div>
+
+          <button id="mpStartMatchBtn" type="button" class="hidden w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-500 hover:from-emerald-300 hover:to-cyan-400 text-slate-950 font-black text-lg cursor-pointer transition-transform active:scale-95 mb-2">
+            🚀 เริ่มการแข่งขัน!
+          </button>
+          <div id="mpWaitGuestMsg" class="hidden w-full py-3 rounded-2xl bg-slate-800/80 border border-slate-700 text-center text-sm font-bold text-cyan-200 animate-pulse mb-2">
+            ⏳ รอหัวหน้าห้องเริ่มเกม...
+          </div>
+          <button id="mpLeaveRoomBtn" type="button" class="w-full py-2.5 rounded-2xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 font-bold text-sm cursor-pointer">
+            ออกจากห้อง
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -259,6 +407,9 @@
 
       <!-- Active Power-Up Buffs Bar -->
       <div id="hudBuffsBar" class="pointer-events-none absolute top-9 md:top-2 left-2 flex flex-wrap gap-1 max-w-[70%] z-10"></div>
+
+      <!-- Live Multiplayer Rival / Co-op Status Bar -->
+      <div id="mpLiveHud" class="hidden pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 z-10 flex flex-wrap items-center justify-center gap-1 max-w-[92%] px-2 py-0.5 rounded-full bg-slate-950/75 border border-indigo-400/40 text-[10px] font-bold text-slate-100"></div>
 
       <!-- Mobile Reload Mode Trackpad Hint (drag anywhere on canvas to move crosshair) -->
       <div id="mobileAimHint" class="hidden sm:hidden pointer-events-none select-none absolute bottom-4 left-3 z-10 px-2.5 py-1 rounded-full bg-slate-900/65 border border-cyan-400/35 text-[10px] font-bold text-cyan-200/85">
@@ -419,6 +570,15 @@
         </div>
         <h2 class="text-2xl sm:text-4xl font-black text-white">สรุปผลการป้องกันฐาน</h2>
         <p id="summarySubtitle" class="text-sm text-slate-400 mt-1">ภารกิจสิ้นสุดลงแล้ว</p>
+      </div>
+
+      <!-- Multiplayer Match Ranking (Versus / Co-op) -->
+      <div id="mpSummaryPanel" class="hidden mb-4 p-3.5 rounded-2xl bg-indigo-950/55 border border-indigo-400/50">
+        <div class="flex items-center justify-between mb-2">
+          <span id="mpSummaryTitle" class="text-xs sm:text-sm font-black text-indigo-200 uppercase tracking-wider">⚔️ ผลการแข่งขันออนไลน์</span>
+          <span id="mpSummaryStatus" class="text-[11px] font-bold text-amber-300">---</span>
+        </div>
+        <div id="mpSummaryList" class="space-y-1.5 text-xs sm:text-sm"></div>
       </div>
 
       <!-- Stats Grid -->
@@ -1007,6 +1167,51 @@
       mistakes: []      // เก็บข้อที่ตอบผิดหรือหลุดเพื่อทบทวน
     };
 
+    // สถานะเมนูหลายขั้นตอน & ระบบเล่นหลายคน (Firebase Firestore Rooms)
+    let isMultiFlow = false;
+    let selectedMpType = "versus";
+    let mpActive = false;
+    let mpRng = null;
+    let mpRoomCode = null;
+    let mpRoomData = null;
+    let mpPlayers = [];
+    let mpSentAttack = 0;
+    let mpSyncAccum = 0;
+    let mpSeenAttacks = {};
+    let mpFinishedMatch = false;
+    let mpRoomUnsub = null;
+    let mpPlayersUnsub = null;
+    let mpSyncInFlight = false;
+    const mpLiveHud = document.getElementById("mpLiveHud");
+
+    let myPlayerId = "";
+    try {
+      myPlayerId = sessionStorage.getItem("tense_defender_pid") || "";
+      if (!myPlayerId) {
+        myPlayerId = "p_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        sessionStorage.setItem("tense_defender_pid", myPlayerId);
+      }
+    } catch {
+      myPlayerId = "p_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    }
+
+    function createSeededRng(seed) {
+      let a = (seed >>> 0) || 123456;
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function formatSurvivalTime(sec) {
+      const s = Math.max(0, Number(sec) || 0);
+      const mins = Math.floor(s / 60);
+      const rem = (s % 60).toFixed(1).padStart(4, "0");
+      return `${String(mins).padStart(2, "0")}:${rem}`;
+    }
+
     // สถานะทัชแพดลากเล็งเป้า (Trackpad) + Soft Aim Assist บนมือถือ
     let trackPointerId = null;
     let trackLastX = 0;
@@ -1074,13 +1279,14 @@
     }
 
     function pickQuestion(isBoss = false) {
+      const rand = () => (mpActive && mpRng ? mpRng() : Math.random());
       const tenseKeys = Object.keys(TENSE_BANK);
       const chosenKey = selectedTense === "mixed"
-        ? tenseKeys[Math.floor(Math.random() * tenseKeys.length)]
+        ? tenseKeys[Math.floor(rand() * tenseKeys.length)]
         : selectedTense;
       const bank = TENSE_BANK[chosenKey] || TENSE_BANK.past_simple;
       const pool = isBoss ? bank.boss : bank.regular;
-      const q = pool[Math.floor(Math.random() * pool.length)];
+      const q = pool[Math.floor(rand() * pool.length)];
       return {
         tenseShort: bank.short,
         sentence: q.sentence,
@@ -1101,12 +1307,46 @@
       });
     }
 
-    function showScreen(screenName) {
+    function showHomeStep(stepName) {
+      ["homeStepMain", "homeStepPlayers", "homeStepSetup", "homeStepLobby"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      });
+      const map = {
+        main: "homeStepMain",
+        players: "homeStepPlayers",
+        setup: "homeStepSetup",
+        lobby: "homeStepLobby"
+      };
+      const target = document.getElementById(map[stepName] || "homeStepMain");
+      if (target) target.classList.remove("hidden");
+
+      if (stepName === "setup") {
+        const badge = document.getElementById("setupPlayerBadge");
+        const startBtn = document.getElementById("startGameBtn");
+        if (isMultiFlow) {
+          badge.textContent = "👥 เล่นหลายคน (Online)";
+          badge.className = "px-2.5 py-1 rounded-full text-xs font-black bg-indigo-500/20 border border-indigo-400/50 text-indigo-200";
+          startBtn.textContent = "➡️ ไปที่ห้องเล่นหลายคน (LOBBY)";
+        } else {
+          badge.textContent = "👤 เล่นคนเดียว (Solo)";
+          badge.className = "px-2.5 py-1 rounded-full text-xs font-black bg-cyan-500/20 border border-cyan-400/40 text-cyan-200";
+          startBtn.textContent = "🚀 เริ่มภารกิจ (START)";
+        }
+      } else if (stepName === "lobby") {
+        updateMpSetupSummary();
+        const nameEl = document.getElementById("mpNameInput");
+        if (nameEl && !nameEl.value) nameEl.value = getSavedPlayerName();
+      }
+    }
+
+    function showScreen(screenName, homeStep = "main") {
       homeScreen.classList.add("hidden");
       gameScreen.classList.add("hidden");
       summaryScreen.classList.add("hidden");
       if (screenName === "home") {
         homeScreen.classList.remove("hidden");
+        showHomeStep(homeStep);
         document.getElementById("homeHighScore").textContent = getHighScore().toLocaleString();
         document.getElementById("homeCoins").textContent = meta.coins;
       } else if (screenName === "game") {
@@ -1600,6 +1840,9 @@
             state.score += 150;
             addFloatingText(canvasW / 2, canvasH - 96, "🛡️ SHIELD BONUS +150", "#22d3ee", 15);
           }
+          if (mpActive && mpRoomData && mpRoomData.mpType === "versus") {
+            mpSendVersusAttack();
+          }
         }
 
         const scoreBuff = state.doubleScoreTimer > 0 ? 2 : 1;
@@ -1666,29 +1909,40 @@
         triggerShake(7, 0.22);
         addParticles(canvasW / 2, canvasH - 58, "#22d3ee", 30, 1.4);
         addFloatingText(canvasW / 2, canvasH - 85, "🛡️ โล่รับความเสียหาย!", "#22d3ee", 18);
+        if (mpActive && mpRoomData && mpRoomData.mpType === "coop") {
+          mpSetCoopShield(false);
+        }
       } else {
-        state.lives--;
+        state.lives = Math.max(0, state.lives - 1);
         sfx.damage();
         triggerShake(13, 0.35);
         addParticles(canvasW / 2, canvasH - 40, "#f43f5e", 28, 1.3);
         addFloatingText(canvasW / 2, canvasH - 85, reasonText || "💔 ฐานถูกโจมตี -1 ❤️", "#f43f5e", 18);
+        if (mpActive && mpRoomData && mpRoomData.mpType === "coop") {
+          mpAdjustCoopHp(-1);
+        }
       }
 
       updateHUD();
+      if (mpActive) mpSyncMyPlayer(true);
       if (state.lives <= 0) {
         // Legendary: Phoenix Protocol ฟื้นคืนชีพ
         if (state.phoenix > 0) {
           state.phoenix--;
-          state.lives = Math.min(2, state.maxLives);
+          const reviveHp = Math.min(2, state.maxLives);
+          state.lives = reviveHp;
           sfx.bossDefeat();
           triggerShake(14, 0.4);
           addParticles(canvasW / 2, canvasH - 60, "#f97316", 60, 2);
           showBanner("🔥 PHOENIX PROTOCOL", "ฐานฟื้นคืนชีพพร้อม 2 หัวใจ!", "#f97316", 2.2);
           state.enemyShots = [];
+          if (mpActive && mpRoomData && mpRoomData.mpType === "coop") {
+            mpAdjustCoopHp(reviveHp);
+          }
           updateHUD();
           return;
         }
-        endGame();
+        endGame(false);
       }
     }
 
@@ -1696,6 +1950,16 @@
     // GAME LOOP (UPDATE & RENDER)
     // =========================================================================
     function updateGame(dt) {
+      // นับเวลาเอาชีวิตรอด (Survival Timer)
+      if (mpActive && state.running) {
+        state.survivalSec = (state.survivalSec || 0) + dt;
+        mpSyncAccum += dt;
+        if (mpSyncAccum >= 1.2) {
+          mpSyncAccum = 0;
+          mpSyncMyPlayer(false);
+        }
+        mpRenderLiveHud();
+      }
       // หยุดเวลาเกมชั่วคราวระหว่างเปิดหน้าต่าง Reload, เลือก Roguelike Perk หรือพักเกม
       if (state.modalOpen || state.paused) return;
 
@@ -2468,14 +2732,32 @@
     // =========================================================================
     // ควบคุมการเริ่มเกม & จบเกม
     // =========================================================================
-    function startGame() {
+    function startGame(mpConfig = null) {
       sfx.init();
+      const fromMp = mpConfig && typeof mpConfig === "object" && mpConfig.isMp;
+      if (!fromMp) {
+        mpActive = false;
+        mpRng = null;
+        if (mpLiveHud) mpLiveHud.classList.add("hidden");
+      } else {
+        selectedMode = mpConfig.mode || selectedMode;
+        selectedTense = mpConfig.tense || selectedTense;
+        selectedDifficulty = mpConfig.difficulty || selectedDifficulty;
+        mpActive = true;
+        mpRng = createSeededRng(mpConfig.seed || 12345);
+        mpSentAttack = 0;
+        mpSyncAccum = 0;
+        mpSeenAttacks = {};
+        mpFinishedMatch = false;
+        if (mpLiveHud) mpLiveHud.classList.remove("hidden");
+      }
       const cfg = DIFFICULTY_CONFIG[selectedDifficulty];
 
       state = {
         running: true,
         modalOpen: false,
         paused: false,
+        survivalSec: 0,
         wave: 1,
         score: 0,
         lives: cfg.lives,
@@ -2542,17 +2824,28 @@
         mistakes: []
       };
 
-      // ใช้อัปเกรดถาวรจากร้านค้า (Meta Progression)
-      state.lives += upLv("hp");
-      state.maxLives = state.lives;
-      state.maxAmmo += upLv("ammo") * 2;
-      state.ammo = state.maxAmmo;
-      if (upLv("shield") > 0) state.shieldActive = true;
-      state.freezeCharges += upLv("skills");
-      state.empCharges += upLv("skills");
-      state.coinMult = 1 + 0.25 * upLv("coin");
-      state.rerolls = upLv("reroll");
-      state.legendLuck = 0.05 * upLv("luck");
+      // ใช้อัปเกรดถาวรจากร้านค้า (Meta Progression — โหมดแข่ง Versus ใช้ค่าเท่ากันเพื่อความยุติธรรม!)
+      const useMeta = !(mpActive && mpRoomData && mpRoomData.mpType === "versus");
+      if (useMeta) {
+        state.lives += upLv("hp");
+        state.maxLives = state.lives;
+        state.maxAmmo += upLv("ammo") * 2;
+        state.ammo = state.maxAmmo;
+        if (upLv("shield") > 0) state.shieldActive = true;
+        state.freezeCharges += upLv("skills");
+        state.empCharges += upLv("skills");
+        state.coinMult = 1 + 0.25 * upLv("coin");
+        state.rerolls = upLv("reroll");
+        state.legendLuck = 0.05 * upLv("luck");
+      } else {
+        state.ammo = state.maxAmmo;
+      }
+
+      if (mpActive && mpRoomData && mpRoomData.mpType === "coop") {
+        state.lives = mpRoomData.coopHp;
+        state.maxLives = mpRoomData.coopMaxHp;
+        state.shieldActive = !!mpRoomData.coopShield;
+      }
 
       reloadModal.classList.add("hidden");
       perkModal.classList.add("hidden");
@@ -2567,6 +2860,10 @@
         if (mobileAimHint) mobileAimHint.classList.remove("opacity-0");
       }
       startWave(1);
+      if (mpActive) {
+        mpSyncMyPlayer(true);
+        mpRenderLiveHud();
+      }
       lastTimestamp = 0;
       if (animFrameId) cancelAnimationFrame(animFrameId);
       animFrameId = requestAnimationFrame(gameLoop);
@@ -2606,16 +2903,27 @@
       resetTrackpad();
       pauseModal.classList.add("hidden");
       if (animFrameId) cancelAnimationFrame(animFrameId);
-      showScreen("home");
+      if (mpActive || mpRoomCode) {
+        mpLeaveRoom(true);
+      }
+      if (mpLiveHud) mpLiveHud.classList.add("hidden");
+      showScreen("home", "main");
     }
 
-    function endGame() {
+    function endGame(isMpVictory = false) {
+      if (!state.running && mpFinishedMatch) return;
       state.running = false;
       state.paused = false;
       stopMobileRapidFire();
       resetTrackpad();
       pauseModal.classList.add("hidden");
       if (animFrameId) cancelAnimationFrame(animFrameId);
+      if (mpLiveHud) mpLiveHud.classList.add("hidden");
+
+      if (mpActive) {
+        mpFinishedMatch = true;
+        mpSyncMyPlayer(true, isMpVictory);
+      }
 
       const prevBest = getHighScore();
       const isNewRecord = state.score > prevBest;
@@ -2668,6 +2976,16 @@
       lbSaveBtn.classList.remove("opacity-50", "cursor-not-allowed");
       lbSaveBtn.textContent = "💾 บันทึกอันดับ";
       lbSaveMsg.classList.add("hidden");
+
+      const mpPanel = document.getElementById("mpSummaryPanel");
+      if (mpPanel) {
+        if (mpActive && mpRoomCode) {
+          mpPanel.classList.remove("hidden");
+          mpRenderSummaryPanel();
+        } else {
+          mpPanel.classList.add("hidden");
+        }
+      }
 
       showScreen("summary");
     }
@@ -2966,6 +3284,9 @@
       if (enemy.type !== "mini") {
         maybeDropPowerUp(enemy);
       }
+      if (mpActive && mpRoomData && mpRoomData.mpType === "coop") {
+        mpReportCoopKill(pts);
+      }
 
       // Legendary: Nova Core ระเบิดเป็นวง
       if (state.nova > 0 && depth < 3) {
@@ -3084,7 +3405,8 @@
         case "shield":
           if (!state.shieldActive) {
             state.shieldActive = true;
-            addFloatingText(x, y - 14, "🛡️ SHIELD ON!", def.color, 16);
+            if (mpActive && mpRoomData && mpRoomData.mpType === "coop") mpSetCoopShield(true);
+            addFloatingText(x, y - 14, mpActive && mpRoomData?.mpType === "coop" ? "🛡️ TEAM SHIELD!" : "🛡️ SHIELD ON!", def.color, 16);
           } else {
             state.score += 150;
             if (state.mode === "reload") state.ammo = state.maxAmmo;
@@ -3094,7 +3416,8 @@
         case "repair":
           if (state.lives < state.maxLives) {
             state.lives++;
-            addFloatingText(x, y - 14, "❤️ +1 HP!", def.color, 17);
+            if (mpActive && mpRoomData && mpRoomData.mpType === "coop") mpAdjustCoopHp(1);
+            addFloatingText(x, y - 14, mpActive && mpRoomData?.mpType === "coop" ? "❤️ TEAM +1 HP!" : "❤️ +1 HP!", def.color, 17);
           } else {
             state.score += 150;
             addFloatingText(x, y - 14, "❤️ HP MAX +150", def.color, 15);
@@ -3446,6 +3769,472 @@
     }
 
     // =========================================================================
+    // ระบบเล่นหลายคนออนไลน์ (MULTIPLAYER: VERSUS & CO-OP — FIREBASE FIRESTORE)
+    // =========================================================================
+    const mpErrorBox = document.getElementById("mpErrorBox");
+    const mpLobbyForm = document.getElementById("mpLobbyForm");
+    const mpLobbyWaiting = document.getElementById("mpLobbyWaiting");
+    const mpNameInput = document.getElementById("mpNameInput");
+    const mpJoinCodeInput = document.getElementById("mpJoinCodeInput");
+    const mpRoomCodeText = document.getElementById("mpRoomCodeText");
+    const mpRoomMetaText = document.getElementById("mpRoomMetaText");
+    const mpPlayerCountText = document.getElementById("mpPlayerCountText");
+    const mpPlayersList = document.getElementById("mpPlayersList");
+    const mpStartMatchBtn = document.getElementById("mpStartMatchBtn");
+    const mpWaitGuestMsg = document.getElementById("mpWaitGuestMsg");
+
+    function showMpError(msg) {
+      if (!mpErrorBox) return;
+      if (!msg) {
+        mpErrorBox.classList.add("hidden");
+        mpErrorBox.textContent = "";
+        return;
+      }
+      mpErrorBox.innerHTML = msg;
+      mpErrorBox.classList.remove("hidden");
+    }
+
+    function handleMpFirestoreError(err) {
+      console.error("MP Firestore error:", err);
+      const code = err?.code || "";
+      if (code === "permission-denied") {
+        showMpError(
+          "⚠️ <strong>ยังไม่ได้อัปเดตสิทธิ์ Firestore Rules สำหรับห้องเล่นหลายคน</strong><br>" +
+          "กรุณานำไฟล์ <code>firestore.rules</code> ล่าสุดจาก GitHub ไปวางและกด <strong>Publish</strong> ใน Firebase Console → Firestore Database → Rules แล้วลองใหม่อีกครั้งครับ"
+        );
+      } else {
+        showMpError(`⚠️ เชื่อมต่อห้องไม่สำเร็จ: ${escapeHtml(err?.message || "กรุณาลองใหม่")}`);
+      }
+    }
+
+    function getMpNickname() {
+      const val = (mpNameInput?.value || "").trim().slice(0, 16);
+      if (val) {
+        savePlayerName(val);
+        return val;
+      }
+      const saved = (getSavedPlayerName() || "").trim().slice(0, 16);
+      if (saved) return saved;
+      return "Player-" + Math.floor(100 + Math.random() * 900);
+    }
+
+    function generateRoomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "";
+      for (let i = 0; i < 5; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    function updateMpSetupSummary() {
+      const el = document.getElementById("mpSetupSummary");
+      if (!el) return;
+      const modeLbl = selectedMode === "reload" ? "🔫 โหมด Reload" : "🎯 โหมดปกติ";
+      const tenseLbl = selectedTense === "mixed" ? "รวมทุก Tense" : (TENSE_BANK[selectedTense]?.label || selectedTense);
+      const diffLbl = DIFFICULTY_CONFIG[selectedDifficulty]?.label || selectedDifficulty;
+      el.textContent = `${modeLbl} • ${tenseLbl} • ระดับ${diffLbl}`;
+    }
+
+    function mpBuildMyPlayerDoc(isHost, overrides = {}) {
+      const acc = state.totalShots > 0 ? Math.round((state.correctShots / state.totalShots) * 100) : 0;
+      const alive = overrides.alive !== undefined ? overrides.alive : (state.running ? state.lives > 0 : true);
+      return {
+        id: myPlayerId,
+        name: getMpNickname(),
+        isHost: !!isHost,
+        alive,
+        hp: Math.max(0, Math.min(40, Math.round(overrides.hp !== undefined ? overrides.hp : (state.running ? state.lives : DIFFICULTY_CONFIG[selectedDifficulty].lives)))),
+        maxHp: Math.max(1, Math.min(40, Math.round(state.running ? state.maxLives : DIFFICULTY_CONFIG[selectedDifficulty].lives))),
+        wave: Math.max(1, Math.min(999, Math.round(state.running ? state.wave : 1))),
+        score: Math.max(0, Math.min(10000000, Math.round(state.running ? state.score : 0))),
+        combo: Math.max(0, Math.min(9999, Math.round(state.running ? state.combo : 0))),
+        accuracy: Math.max(0, Math.min(100, acc)),
+        defeated: Math.max(0, Math.min(100000, Math.round(state.running ? state.defeatedCount : 0))),
+        survivalSec: Math.max(0, Math.min(86400, Math.round((state.running || mpFinishedMatch ? (state.survivalSec || 0) : 0) * 10) / 10)),
+        sentAttack: Math.max(0, Math.min(1000, Math.round(mpSentAttack))),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+    }
+
+    async function mpCreateRoom() {
+      showMpError("");
+      if (!fbDb) {
+        showMpError("⚠️ ไม่สามารถเชื่อมต่อ Firebase ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้า");
+        return;
+      }
+      const code = generateRoomCode();
+      const baseHp = DIFFICULTY_CONFIG[selectedDifficulty].lives;
+      const seed = Math.floor(1 + Math.random() * 2000000000);
+      const roomDoc = {
+        code,
+        hostId: myPlayerId,
+        mpType: selectedMpType,
+        mode: selectedMode,
+        tense: selectedTense,
+        difficulty: selectedDifficulty,
+        seed,
+        status: "waiting",
+        startedAtMs: 0,
+        coopHp: baseHp + 2,
+        coopMaxHp: baseHp + 2,
+        coopWave: 1,
+        coopScore: 0,
+        coopKills: 0,
+        coopShield: false,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      try {
+        await fbDb.collection("rooms").doc(code).set(roomDoc);
+        await fbDb.collection("rooms").doc(code).collection("players").doc(myPlayerId).set(mpBuildMyPlayerDoc(true, { alive: true, hp: baseHp, score: 0 }));
+        mpRoomCode = code;
+        mpRoomData = roomDoc;
+        mpAttachRoomListeners(code);
+        mpShowWaitingRoom();
+      } catch (err) {
+        handleMpFirestoreError(err);
+      }
+    }
+
+    async function mpJoinRoom() {
+      showMpError("");
+      if (!fbDb) {
+        showMpError("⚠️ ไม่สามารถเชื่อมต่อ Firebase ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้า");
+        return;
+      }
+      const code = (mpJoinCodeInput?.value || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (code.length < 4) {
+        showMpError("⚠️ กรุณากรอกรหัสห้องให้ถูกต้อง (เช่น K7M4P)");
+        return;
+      }
+      try {
+        const snap = await fbDb.collection("rooms").doc(code).get();
+        if (!snap.exists) {
+          showMpError(`⚠️ ไม่พบห้องรหัส <strong>${escapeHtml(code)}</strong> — ตรวจสอบรหัสกับเพื่อนอีกครั้ง`);
+          return;
+        }
+        const data = snap.data();
+        if (data.status !== "waiting") {
+          showMpError("⚠️ ห้องนี้เริ่มเกมไปแล้ว กรุณาสร้างห้องใหม่หรือรอจบรอบ");
+          return;
+        }
+        const playersSnap = await fbDb.collection("rooms").doc(code).collection("players").get();
+        if (playersSnap.size >= 4 && !playersSnap.docs.some(d => d.id === myPlayerId)) {
+          showMpError("⚠️ ห้องนี้เต็มแล้ว (สูงสุด 4 คน)");
+          return;
+        }
+        const hpBase = DIFFICULTY_CONFIG[data.difficulty || "medium"].lives;
+        await fbDb.collection("rooms").doc(code).collection("players").doc(myPlayerId).set(
+          mpBuildMyPlayerDoc(data.hostId === myPlayerId, { alive: true, hp: hpBase })
+        );
+        mpRoomCode = code;
+        mpRoomData = data;
+        selectedMode = data.mode;
+        selectedTense = data.tense;
+        selectedDifficulty = data.difficulty;
+        selectedMpType = data.mpType;
+        mpAttachRoomListeners(code);
+        mpShowWaitingRoom();
+      } catch (err) {
+        handleMpFirestoreError(err);
+      }
+    }
+
+    function mpShowWaitingRoom() {
+      if (mpLobbyForm) mpLobbyForm.classList.add("hidden");
+      if (mpLobbyWaiting) mpLobbyWaiting.classList.remove("hidden");
+      if (mpRoomCodeText) mpRoomCodeText.textContent = mpRoomCode || "-----";
+      mpRenderWaitingRoom();
+    }
+
+    function mpShowLobbyForm() {
+      if (mpLobbyWaiting) mpLobbyWaiting.classList.add("hidden");
+      if (mpLobbyForm) mpLobbyForm.classList.remove("hidden");
+      updateMpSetupSummary();
+    }
+
+    function mpDetachRoomListeners() {
+      if (mpRoomUnsub) { mpRoomUnsub(); mpRoomUnsub = null; }
+      if (mpPlayersUnsub) { mpPlayersUnsub(); mpPlayersUnsub = null; }
+    }
+
+    async function mpLeaveRoom(silent = false) {
+      const code = mpRoomCode;
+      mpDetachRoomListeners();
+      mpActive = false;
+      mpRng = null;
+      mpRoomCode = null;
+      mpRoomData = null;
+      mpPlayers = [];
+      mpFinishedMatch = false;
+      if (mpLiveHud) mpLiveHud.classList.add("hidden");
+      if (!silent) mpShowLobbyForm();
+      if (fbDb && code) {
+        try {
+          await fbDb.collection("rooms").doc(code).collection("players").doc(myPlayerId).delete();
+        } catch {}
+      }
+    }
+
+    function mpAttachRoomListeners(code) {
+      mpDetachRoomListeners();
+      mpRoomUnsub = fbDb.collection("rooms").doc(code).onSnapshot(snap => {
+        if (!snap.exists) return;
+        const data = snap.data();
+        const prevStatus = mpRoomData?.status;
+        mpRoomData = data;
+
+        // อัปเดต HP/Shield กลางสำหรับโหมด Co-op
+        if (mpActive && data.mpType === "coop" && state.running) {
+          if (data.coopHp !== state.lives || data.coopMaxHp !== state.maxLives || !!data.coopShield !== state.shieldActive) {
+            state.lives = Math.max(0, data.coopHp);
+            state.maxLives = Math.max(1, data.coopMaxHp);
+            state.shieldActive = !!data.coopShield;
+            updateHUD();
+            if (state.lives <= 0 && !mpFinishedMatch) {
+              addFloatingText(canvasW / 2, canvasH * 0.45, "💔 ฐานทีมแตกแล้ว!", "#fb7185", 20);
+              endGame(false);
+            }
+          }
+        }
+
+        // เริ่มเกมพร้อมกันเมื่อหัวหน้าห้องกด Start
+        if (data.status === "playing" && prevStatus !== "playing" && !state.running) {
+          mpFinishedMatch = false;
+          startGame({
+            isMp: true,
+            mode: data.mode,
+            tense: data.tense,
+            difficulty: data.difficulty,
+            seed: data.seed
+          });
+        } else if (data.status === "waiting") {
+          mpRenderWaitingRoom();
+        }
+      }, handleMpFirestoreError);
+
+      mpPlayersUnsub = fbDb.collection("rooms").doc(code).collection("players").onSnapshot(snap => {
+        mpPlayers = snap.docs.map(d => d.data());
+        mpPlayers.sort((a, b) => (b.isHost ? 1 : 0) - (a.isHost ? 1 : 0));
+
+        if (!mpActive && (!mpRoomData || mpRoomData.status === "waiting")) {
+          mpRenderWaitingRoom();
+        }
+
+        // เช็กเอเลี่ยนป่วนจากคู่แข่ง (Versus)
+        if (mpActive && mpRoomData?.mpType === "versus" && state.running) {
+          for (const p of mpPlayers) {
+            if (p.id === myPlayerId) continue;
+            const prevAtk = mpSeenAttacks[p.id];
+            const curAtk = p.sentAttack || 0;
+            if (prevAtk !== undefined && curAtk > prevAtk) {
+              mpSpawnRivalAlien(p.name);
+            }
+            mpSeenAttacks[p.id] = curAtk;
+          }
+
+          // เช็กเป็นผู้รอดชีวิตคนสุดท้าย (Last Survivor Victory!)
+          if (mpPlayers.length >= 2) {
+            const aliveOthers = mpPlayers.filter(p => p.id !== myPlayerId && p.alive);
+            if (aliveOthers.length === 0 && state.lives > 0 && !mpFinishedMatch) {
+              sfx.bossDefeat();
+              showBanner("🏆 VICTORY!", "คุณเป็นผู้รอดชีวิตคนสุดท้าย!", "#fde047", 2.0);
+              endGame(true);
+            }
+          }
+        }
+
+        if (mpActive) mpRenderLiveHud();
+        if (mpFinishedMatch) mpRenderSummaryPanel();
+      }, handleMpFirestoreError);
+    }
+
+    function mpRenderWaitingRoom() {
+      if (!mpRoomData) return;
+      const typeLbl = mpRoomData.mpType === "coop" ? "🤝 Co-op" : "⚔️ Versus (เอาชีวิตรอด)";
+      const modeLbl = mpRoomData.mode === "reload" ? "🔫 Reload" : "🎯 ปกติ";
+      const tenseLbl = mpRoomData.tense === "mixed" ? "รวมทุก Tense" : (TENSE_BANK[mpRoomData.tense]?.label || mpRoomData.tense);
+      const diffLbl = DIFFICULTY_CONFIG[mpRoomData.difficulty]?.label || mpRoomData.difficulty;
+      if (mpRoomMetaText) mpRoomMetaText.textContent = `${typeLbl} • ${modeLbl} • ${tenseLbl} • ระดับ${diffLbl}`;
+      if (mpPlayerCountText) mpPlayerCountText.textContent = `${mpPlayers.length}/4`;
+
+      if (mpPlayersList) {
+        mpPlayersList.innerHTML = mpPlayers.map(p => `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 border ${p.id === myPlayerId ? "border-cyan-400/60" : "border-slate-800"}">
+            <span class="font-bold text-sm text-white">${p.isHost ? "👑 " : "👤 "}${escapeHtml(p.name)} ${p.id === myPlayerId ? '<span class="text-[10px] text-cyan-300">(คุณ)</span>' : ""}</span>
+            <span class="text-xs font-bold text-emerald-300">● พร้อม</span>
+          </div>
+        `).join("");
+      }
+
+      const amHost = mpRoomData.hostId === myPlayerId;
+      if (mpStartMatchBtn) {
+        mpStartMatchBtn.classList.toggle("hidden", !amHost);
+        const ready = mpPlayers.length >= 2;
+        mpStartMatchBtn.textContent = ready
+          ? `🚀 เริ่มเกมเลย! (${mpPlayers.length} คน)`
+          : "⏳ รอเพื่อนเข้าห้อง (เริ่มเดี่ยวทดลองได้)";
+      }
+      if (mpWaitGuestMsg) mpWaitGuestMsg.classList.toggle("hidden", amHost);
+    }
+
+    async function mpStartMatch() {
+      if (!fbDb || !mpRoomCode || !mpRoomData || mpRoomData.hostId !== myPlayerId) return;
+      const baseHp = DIFFICULTY_CONFIG[mpRoomData.difficulty || "medium"].lives;
+      const teamHp = Math.min(20, baseHp + Math.max(1, mpPlayers.length));
+      try {
+        await fbDb.collection("rooms").doc(mpRoomCode).update({
+          status: "playing",
+          startedAtMs: Date.now(),
+          coopHp: teamHp,
+          coopMaxHp: teamHp,
+          coopWave: 1,
+          coopScore: 0,
+          coopKills: 0,
+          coopShield: false,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (err) {
+        handleMpFirestoreError(err);
+      }
+    }
+
+    async function mpSyncMyPlayer(force = false, isVictory = false) {
+      if (!fbDb || !mpRoomCode || !mpActive) return;
+      if (mpSyncInFlight && !force) return;
+      mpSyncInFlight = true;
+      try {
+        const amHost = mpRoomData?.hostId === myPlayerId;
+        const alive = isVictory ? true : (state.running && state.lives > 0);
+        await fbDb.collection("rooms").doc(mpRoomCode).collection("players").doc(myPlayerId).set(
+          mpBuildMyPlayerDoc(amHost, { alive })
+        );
+      } catch (err) {
+        console.warn("MP sync skipped:", err);
+      } finally {
+        mpSyncInFlight = false;
+      }
+    }
+
+    function mpAdjustCoopHp(delta) {
+      if (!fbDb || !mpRoomCode || !mpRoomData || mpRoomData.mpType !== "coop") return;
+      const ref = fbDb.collection("rooms").doc(mpRoomCode);
+      fbDb.runTransaction(async tx => {
+        const snap = await tx.get(ref);
+        if (!snap.exists) return;
+        const d = snap.data();
+        const nextHp = Math.max(0, Math.min(d.coopMaxHp || 10, (d.coopHp || 0) + delta));
+        tx.update(ref, {
+          coopHp: nextHp,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }).catch(err => console.warn("Coop HP tx failed:", err));
+    }
+
+    function mpSetCoopShield(on) {
+      if (!fbDb || !mpRoomCode || !mpRoomData || mpRoomData.mpType !== "coop") return;
+      fbDb.collection("rooms").doc(mpRoomCode).update({
+        coopShield: !!on,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }).catch(() => {});
+    }
+
+    function mpReportCoopKill(pts) {
+      if (!fbDb || !mpRoomCode || !mpRoomData || mpRoomData.mpType !== "coop") return;
+      const ref = fbDb.collection("rooms").doc(mpRoomCode);
+      fbDb.runTransaction(async tx => {
+        const snap = await tx.get(ref);
+        if (!snap.exists) return;
+        const d = snap.data();
+        const kills = Math.min(100000, (d.coopKills || 0) + 1);
+        const score = Math.min(10000000, (d.coopScore || 0) + Math.round(pts || 0));
+        tx.update(ref, {
+          coopKills: kills,
+          coopScore: score,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }).catch(() => {});
+    }
+
+    function mpSendVersusAttack() {
+      mpSentAttack++;
+      addFloatingText(canvasW / 2, canvasH - 118, "⚔️ ส่งเอเลี่ยนป่วน!", "#fb7185", 16);
+      mpSyncMyPlayer(true);
+    }
+
+    function mpSpawnRivalAlien(fromName) {
+      const padX = Math.min(120, canvasW * 0.18);
+      const x = padX + Math.random() * Math.max(40, canvasW - padX * 2);
+      const e = spawnEnemy("zigzag", x, -42);
+      e.color = "#f43f5e";
+      e.speed *= 1.15;
+      addFloatingText(canvasW / 2, 72, `⚠️ ${fromName} ส่งเอเลี่ยนป่วนมา!`, "#fda4af", 15);
+      sfx.bossWarning();
+    }
+
+    function mpRenderLiveHud() {
+      if (!mpLiveHud || !mpActive) return;
+      const tStr = formatSurvivalTime(state.survivalSec);
+      const isCoop = mpRoomData?.mpType === "coop";
+      const parts = [`<span class="text-amber-300">⏱️ ${tStr}</span>`];
+      if (isCoop && mpRoomData) {
+        parts.push(`<span class="text-emerald-300">🤝 ทีมฆ่า ${mpRoomData.coopKills || 0}</span>`);
+      }
+      const others = mpPlayers.filter(p => p.id !== myPlayerId);
+      others.forEach(p => {
+        const icon = p.alive ? "🟢" : "💀";
+        const shortName = escapeHtml((p.name || "?").slice(0, 8));
+        parts.push(`<span class="${p.alive ? "text-slate-100" : "text-slate-500 line-through"}">${icon} ${shortName} W${p.wave} ${isCoop ? p.score : `❤️${p.hp}`}</span>`);
+      });
+      mpLiveHud.innerHTML = parts.join(`<span class="text-slate-600 mx-1">|</span>`);
+    }
+
+    function mpRenderSummaryPanel() {
+      const titleEl = document.getElementById("mpSummaryTitle");
+      const statusEl = document.getElementById("mpSummaryStatus");
+      const listEl = document.getElementById("mpSummaryList");
+      if (!listEl || !mpRoomData) return;
+
+      const isCoop = mpRoomData.mpType === "coop";
+      const ranked = [...mpPlayers].sort((a, b) => {
+        if (!isCoop && a.alive !== b.alive) return a.alive ? -1 : 1;
+        if (!isCoop && (b.survivalSec || 0) !== (a.survivalSec || 0)) return (b.survivalSec || 0) - (a.survivalSec || 0);
+        return (b.score || 0) - (a.score || 0);
+      });
+
+      const stillAliveCount = ranked.filter(p => p.alive).length;
+      if (isCoop) {
+        titleEl.textContent = "🤝 สรุปผลงานทีม Co-op";
+        statusEl.textContent = `กำจัดรวม ${mpRoomData.coopKills || 0} ตัว • คะแนนทีม ${(mpRoomData.coopScore || 0).toLocaleString()}`;
+      } else {
+        titleEl.textContent = "⚔️ ผลการแข่งขันเอาชีวิตรอด (Versus)";
+        if (stillAliveCount > 0 && ranked.length >= 2) {
+          statusEl.textContent = `⏳ กำลังรอ ${stillAliveCount} คนที่ยังรอด...`;
+        } else if (ranked.length > 0) {
+          statusEl.textContent = ranked[0].id === myPlayerId ? "🏆 คุณชนะ!" : `🏆 ผู้ชนะ: ${ranked[0].name}`;
+        }
+      }
+
+      const medals = ["🥇", "🥈", "🥉", "4️⃣"];
+      listEl.innerHTML = ranked.map((p, idx) => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-900/90 border ${p.id === myPlayerId ? "border-cyan-400/70" : "border-slate-800"}">
+          <div class="min-w-0 truncate">
+            <span class="font-black mr-1">${medals[idx] || "•"}</span>
+            <span class="font-bold text-white">${escapeHtml(p.name)}</span>
+            ${p.id === myPlayerId ? '<span class="text-[10px] text-cyan-300 ml-1">(คุณ)</span>' : ""}
+            <span class="ml-1.5 text-[10px] ${p.alive ? "text-emerald-300" : "text-rose-300"}">${p.alive ? "● ยังรอด" : "💀 ตกรอบ"}</span>
+          </div>
+          <div class="shrink-0 text-right font-bold">
+            <span class="text-amber-300">⏱️ ${formatSurvivalTime(p.survivalSec)}</span>
+            <span class="text-slate-500 mx-1">•</span>
+            <span class="text-cyan-300">W${p.wave}</span>
+            <span class="text-slate-500 mx-1">•</span>
+            <span class="text-emerald-300">${(p.score || 0).toLocaleString()}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
     // EVENT LISTENERS (เมาส์, ทัชสกรีน, คีย์บอร์ด, ปุ่ม UI)
     // =========================================================================
     // เลือกโหมด Tense ในหน้าแรก
@@ -3505,19 +4294,105 @@
     // ปุ่มพักเกม (Pause) & หยุดอัตโนมัติเมื่อสลับแอป/แท็บ
     pauseBtn.addEventListener("click", togglePause);
     document.getElementById("resumeGameBtn").addEventListener("click", resumeGame);
-    document.getElementById("pauseRestartBtn").addEventListener("click", startGame);
+    document.getElementById("pauseRestartBtn").addEventListener("click", () => {
+      if (mpActive || mpRoomCode) {
+        stopGameToMenu();
+      } else {
+        startGame();
+      }
+    });
     document.getElementById("pauseMenuBtn").addEventListener("click", stopGameToMenu);
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden && state.running && !state.paused && !state.modalOpen) {
+      if (document.hidden && state.running && !state.paused && !state.modalOpen && !mpActive) {
         pauseGame();
       }
     });
 
-    // ปุ่มนำทาง 3 หน้า
-    document.getElementById("startGameBtn").addEventListener("click", startGame);
+    // นำทางเมนูหลายขั้นตอน: Main -> Solo/Multi -> Normal/Reload -> Lobby
+    document.getElementById("menuPlayBtn").addEventListener("click", () => showHomeStep("players"));
+    document.getElementById("backToMainBtn").addEventListener("click", () => showHomeStep("main"));
+    document.getElementById("pickSoloBtn").addEventListener("click", () => {
+      isMultiFlow = false;
+      showHomeStep("setup");
+    });
+    document.getElementById("pickMultiBtn").addEventListener("click", () => {
+      isMultiFlow = true;
+      showHomeStep("setup");
+    });
+    document.getElementById("quickJoinBtn").addEventListener("click", () => {
+      isMultiFlow = true;
+      showMpError("");
+      mpShowLobbyForm();
+      showHomeStep("lobby");
+      setTimeout(() => mpJoinCodeInput && mpJoinCodeInput.focus(), 60);
+    });
+    document.getElementById("backToPlayersBtn").addEventListener("click", () => showHomeStep("players"));
+    document.getElementById("backFromLobbyBtn").addEventListener("click", async () => {
+      if (mpRoomCode) await mpLeaveRoom(true);
+      showMpError("");
+      mpShowLobbyForm();
+      showHomeStep(isMultiFlow ? "setup" : "players");
+    });
+
+    // เลือก Versus / Co-op
+    document.querySelectorAll(".mptype-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedMpType = btn.dataset.mptype;
+        document.querySelectorAll(".mptype-btn").forEach(b => {
+          b.className = "mptype-btn rounded-2xl p-3 border text-left cursor-pointer transition-all bg-slate-800/70 border-slate-700";
+        });
+        btn.className = selectedMpType === "coop"
+          ? "mptype-btn rounded-2xl p-3 border text-left cursor-pointer transition-all bg-emerald-500/20 border-emerald-400 ring-2 ring-emerald-400/40"
+          : "mptype-btn rounded-2xl p-3 border text-left cursor-pointer transition-all bg-rose-500/20 border-rose-400 ring-2 ring-rose-400/40";
+      });
+    });
+
+    // ปุ่มห้องเล่นหลายคน
+    document.getElementById("mpCreateRoomBtn").addEventListener("click", mpCreateRoom);
+    document.getElementById("mpJoinRoomBtn").addEventListener("click", mpJoinRoom);
+    mpJoinCodeInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); mpJoinRoom(); }
+    });
+    document.getElementById("mpCopyCodeBtn").addEventListener("click", async () => {
+      if (!mpRoomCode) return;
+      try {
+        await navigator.clipboard.writeText(mpRoomCode);
+        const btn = document.getElementById("mpCopyCodeBtn");
+        btn.textContent = "✅ คัดลอกแล้ว";
+        setTimeout(() => { btn.textContent = "📋 คัดลอก"; }, 1400);
+      } catch {
+        prompt("คัดลอกรหัสห้อง:", mpRoomCode);
+      }
+    });
+    mpStartMatchBtn.addEventListener("click", mpStartMatch);
+    document.getElementById("mpLeaveRoomBtn").addEventListener("click", () => mpLeaveRoom(false));
+
+    // ปุ่มนำทางหลัก
+    document.getElementById("startGameBtn").addEventListener("click", () => {
+      if (isMultiFlow) {
+        showMpError("");
+        mpShowLobbyForm();
+        showHomeStep("lobby");
+      } else {
+        startGame();
+      }
+    });
     document.getElementById("backToMenuBtn").addEventListener("click", stopGameToMenu);
-    document.getElementById("playAgainBtn").addEventListener("click", startGame);
-    document.getElementById("summaryMenuBtn").addEventListener("click", () => showScreen("home"));
+    document.getElementById("playAgainBtn").addEventListener("click", async () => {
+      if (mpActive || mpRoomCode) {
+        await mpLeaveRoom(true);
+        isMultiFlow = true;
+        showMpError("");
+        mpShowLobbyForm();
+        showScreen("home", "lobby");
+      } else {
+        startGame();
+      }
+    });
+    document.getElementById("summaryMenuBtn").addEventListener("click", async () => {
+      if (mpActive || mpRoomCode) await mpLeaveRoom(true);
+      showScreen("home", "main");
+    });
 
     // ร้านค้า & สุ่ม Perk ใหม่
     document.getElementById("homeShopBtn").addEventListener("click", openShop);

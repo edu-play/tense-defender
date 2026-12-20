@@ -195,47 +195,50 @@
   <!-- ==================== 2. หน้าเล่นเกม (GAMEPLAY SCREEN) ==================== -->
   <section id="gameScreen" class="hidden flex-1 flex flex-col h-full w-full overflow-hidden">
     <!-- Top HUD -->
-    <header class="shrink-0 bg-slate-900/90 border-b border-cyan-500/25 px-3 py-2 flex flex-wrap items-center justify-between gap-2 z-20">
-      <!-- Left: Menu & Sound -->
-      <div class="flex items-center gap-2">
-        <button id="backToMenuBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/70 text-xs sm:text-sm font-bold text-slate-200 cursor-pointer">
-          ◀ เมนูหลัก
+    <header class="shrink-0 bg-slate-900/90 border-b border-cyan-500/25 px-2.5 py-1.5 sm:px-3 sm:py-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 z-20">
+      <!-- Left: Menu, Pause & Sound -->
+      <div class="order-1 flex items-center gap-1.5 sm:gap-2">
+        <button id="backToMenuBtn" type="button" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/70 text-xs sm:text-sm font-bold text-slate-200 cursor-pointer" title="กลับเมนูหลัก">
+          ◀<span class="hidden sm:inline"> เมนูหลัก</span>
         </button>
-        <button id="gameMuteBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/70 text-xs sm:text-sm cursor-pointer" title="เปิด/ปิดเสียง">
+        <button id="pauseBtn" type="button" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-500/40 text-xs sm:text-sm font-bold text-cyan-200 cursor-pointer" title="พักเกมชั่วคราว (คีย์ P / Esc)">
+          ⏸️<span class="hidden sm:inline ml-1">พักเกม</span>
+        </button>
+        <button id="gameMuteBtn" type="button" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/70 text-xs sm:text-sm cursor-pointer" title="เปิด/ปิดเสียง">
           <span class="sound-icon">🔊</span>
         </button>
       </div>
 
       <!-- Center: Wave, Score, Combo, Turret/Shield -->
-      <div class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-bold">
-        <div class="px-2.5 py-1 rounded-xl bg-slate-800/90 border border-slate-700">
-          <span class="text-slate-400">WAVE</span>
-          <span id="hudWave" class="text-cyan-300 ml-1">1</span>
+      <div class="order-3 sm:order-2 w-full sm:w-auto flex items-center justify-between sm:justify-center gap-1 sm:gap-3 text-[11px] sm:text-sm font-bold">
+        <div class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-slate-800/90 border border-slate-700 whitespace-nowrap">
+          <span class="text-slate-400">W</span><span class="hidden sm:inline text-slate-400">AVE</span>
+          <span id="hudWave" class="text-cyan-300 ml-0.5 sm:ml-1">1</span>
         </div>
-        <div class="px-2.5 py-1 rounded-xl bg-slate-800/90 border border-slate-700">
-          <span class="text-slate-400">SCORE</span>
-          <span id="hudScore" class="text-amber-300 ml-1">0</span>
+        <div class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-slate-800/90 border border-slate-700 whitespace-nowrap">
+          <span class="hidden sm:inline text-slate-400">SCORE</span>
+          <span id="hudScore" class="text-amber-300 sm:ml-1">0</span>
         </div>
-        <div id="hudComboBox" class="px-2.5 py-1 rounded-xl bg-slate-800/90 border border-slate-700 transition-colors">
-          <span class="text-slate-400">COMBO</span>
-          <span id="hudCombo" class="text-emerald-300 ml-1">x0</span>
+        <div id="hudComboBox" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-slate-800/90 border border-slate-700 transition-colors whitespace-nowrap">
+          <span class="text-slate-400">C</span><span class="hidden sm:inline text-slate-400">OMBO</span>
+          <span id="hudCombo" class="text-emerald-300 ml-0.5 sm:ml-1">x0</span>
         </div>
-        <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-800/90 border border-slate-700">
+        <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-800/90 border border-slate-700 whitespace-nowrap">
           <span id="hudTurret" class="text-sky-300">ป้อม Lv.1</span>
           <span class="text-slate-600">|</span>
           <span id="hudShield" class="text-slate-400">🛡️ ปิด</span>
         </div>
-        <div class="px-2.5 py-1 rounded-xl bg-slate-800/90 border border-amber-500/40">
+        <div class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-slate-800/90 border border-amber-500/40 whitespace-nowrap">
           🪙 <span id="hudCoins" class="text-amber-300">0</span>
         </div>
-        <div id="hudAmmoBox" class="px-2.5 py-1 rounded-xl bg-slate-800/90 border border-amber-500/40 flex items-center gap-1">
+        <div id="hudAmmoBox" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-slate-800/90 border border-amber-500/40 flex items-center gap-1 whitespace-nowrap">
           <span>🔫</span>
           <span id="hudAmmo" class="text-amber-300">6/6</span>
         </div>
       </div>
 
       <!-- Right: Hearts -->
-      <div id="hudHearts" class="flex items-center gap-1 text-base sm:text-lg" aria-label="Lives">
+      <div id="hudHearts" class="order-2 sm:order-3 flex items-center gap-0.5 sm:gap-1 text-sm sm:text-lg" aria-label="Lives">
         ❤️❤️❤️❤️
       </div>
     </header>
@@ -306,39 +309,26 @@
     <footer class="shrink-0 bg-slate-900/95 border-t border-cyan-500/30 px-3 pt-2 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:px-5 sm:py-3 z-20">
       <div class="max-w-3xl mx-auto">
         <!-- Target Scanner Bar + Special Skills -->
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2 mb-2 px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800">
-          <div class="flex items-center justify-between gap-2 sm:flex-1 sm:min-w-0">
-            <div class="flex items-center gap-1.5 min-w-0">
-              <span id="targetBadge" class="shrink-0 px-2 py-0.5 rounded-md text-[11px] font-black uppercase bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
-                TARGET
-              </span>
-              <span id="targetTenseTag" class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
-                PAST
-              </span>
-              <p id="targetSentence" class="hidden sm:block text-sm sm:text-base font-semibold text-slate-100 truncate">
-                กำลังสแกนหาเอเลี่ยน...
-              </p>
-            </div>
-            <div class="flex sm:hidden items-center gap-1.5 shrink-0">
-              <button type="button" onclick="document.getElementById('skillFreezeBtn').click()" class="px-2 py-0.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/50 text-sky-200 text-xs font-bold cursor-pointer transition-transform active:scale-95" title="หยุดเวลาเอเลี่ยน 4 วินาที">
-                ❄️ <span class="freeze-count-mirror">1</span>
-              </button>
-              <button type="button" onclick="document.getElementById('skillEmpBtn').click()" class="px-2 py-0.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/50 text-rose-200 text-xs font-bold cursor-pointer transition-transform active:scale-95" title="ยิงคลื่น EMP ทำลายเป้าทันที">
-                💥 <span class="emp-count-mirror">1</span>
-              </button>
-            </div>
+        <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-1.5 sm:gap-2 mb-2 px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800">
+          <div class="order-1 flex items-center gap-1.5 shrink-0">
+            <span id="targetBadge" class="shrink-0 px-2 py-0.5 rounded-md text-[11px] font-black uppercase bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
+              TARGET
+            </span>
+            <span id="targetTenseTag" class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+              PAST
+            </span>
           </div>
-          <p id="targetSentenceMobile" class="sm:hidden text-sm font-semibold text-slate-100 leading-snug text-center w-full break-words">
+          <p id="targetSentence" class="order-3 sm:order-2 w-full sm:w-auto sm:flex-1 sm:min-w-0 text-sm sm:text-base font-semibold text-slate-100 leading-snug text-center sm:text-left break-words sm:truncate">
             กำลังสแกนหาเอเลี่ยน...
           </p>
-          <div class="hidden sm:flex items-center gap-1.5 shrink-0">
+          <div class="order-2 sm:order-3 flex items-center gap-1.5 shrink-0">
             <button id="reloadBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/60 text-amber-200 text-xs font-black cursor-pointer transition-transform active:scale-95" title="ตอบคำถามเพื่อเติมกระสุน (คีย์ R)">
-              🔄 RELOAD
+              🔄 <span class="hidden sm:inline">RELOAD</span>
             </button>
-            <button id="skillFreezeBtn" type="button" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/50 text-sky-200 text-xs font-bold cursor-pointer transition-transform active:scale-95" title="หยุดเวลาเอเลี่ยน 4 วินาที (คีย์ F)">
+            <button id="skillFreezeBtn" type="button" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/50 text-sky-200 text-xs font-bold cursor-pointer transition-transform active:scale-95 disabled:cursor-not-allowed" title="หยุดเวลาเอเลี่ยน 4 วินาที (คีย์ F)">
               ❄️ <span id="freezeCount">1</span>
             </button>
-            <button id="skillEmpBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/50 text-rose-200 text-xs font-bold cursor-pointer transition-transform active:scale-95" title="ยิงคลื่น EMP ทำลายเป้าทันที (คีย์ E)">
+            <button id="skillEmpBtn" type="button" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/50 text-rose-200 text-xs font-bold cursor-pointer transition-transform active:scale-95 disabled:cursor-not-allowed" title="ยิงคลื่น EMP ทำลายเป้าทันที (คีย์ E)">
               💥 <span id="empCount">1</span>
             </button>
           </div>
@@ -365,6 +355,45 @@
         </div>
       </div>
     </footer>
+
+    <!-- ==================== MODAL 3: PAUSE (พักเกมชั่วคราว) ==================== -->
+    <div id="pauseModal" class="hidden fixed inset-0 z-40 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-slate-900/95 border-2 border-cyan-400/60 rounded-3xl p-5 sm:p-6 shadow-2xl neon-box-cyan text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-black tracking-wider uppercase mb-2">
+          ⏸️ PAUSED
+        </div>
+        <h3 class="text-2xl font-black text-white mb-3">พักเกมชั่วคราว</h3>
+        <div class="grid grid-cols-3 gap-2 mb-4 text-xs font-bold">
+          <div class="p-2 rounded-xl bg-slate-950/80 border border-slate-800">
+            <div class="text-slate-400">WAVE</div>
+            <div id="pauseWave" class="text-cyan-300 text-base font-black">1</div>
+          </div>
+          <div class="p-2 rounded-xl bg-slate-950/80 border border-slate-800">
+            <div class="text-slate-400">SCORE</div>
+            <div id="pauseScore" class="text-amber-300 text-base font-black">0</div>
+          </div>
+          <div class="p-2 rounded-xl bg-slate-950/80 border border-slate-800">
+            <div class="text-slate-400">COMBO</div>
+            <div id="pauseCombo" class="text-emerald-300 text-base font-black">x0</div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <button id="resumeGameBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-base cursor-pointer transition-transform active:scale-95">
+            ▶️ เล่นต่อ (RESUME)
+          </button>
+          <button id="pauseRestartBtn" type="button" class="w-full py-2.5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 font-bold text-sm cursor-pointer transition-transform active:scale-95">
+            🔄 เริ่มเกมใหม่
+          </button>
+          <button id="pauseMuteBtn" type="button" class="w-full py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm cursor-pointer flex items-center justify-center gap-1.5">
+            <span class="sound-icon">🔊</span>
+            <span class="sound-label">เสียง: เปิด</span>
+          </button>
+          <button id="pauseMenuBtn" type="button" class="w-full py-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold text-sm cursor-pointer">
+            ◀ กลับเมนูหลัก
+          </button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ==================== 3. หน้าสรุปคะแนน (SUMMARY SCREEN) ==================== -->
@@ -726,11 +755,15 @@
     const targetBadge = document.getElementById("targetBadge");
     const targetTenseTag = document.getElementById("targetTenseTag");
     const targetSentence = document.getElementById("targetSentence");
-    const targetSentenceMobile = document.getElementById("targetSentenceMobile");
     const skillFreezeBtn = document.getElementById("skillFreezeBtn");
     const skillEmpBtn = document.getElementById("skillEmpBtn");
     const freezeCountEl = document.getElementById("freezeCount");
     const empCountEl = document.getElementById("empCount");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const pauseModal = document.getElementById("pauseModal");
+    const pauseWave = document.getElementById("pauseWave");
+    const pauseScore = document.getElementById("pauseScore");
+    const pauseCombo = document.getElementById("pauseCombo");
     const hudAmmo = document.getElementById("hudAmmo");
     const hudAmmoBox = document.getElementById("hudAmmoBox");
     const hudPerksBar = document.getElementById("hudPerksBar");
@@ -891,6 +924,7 @@
     let state = {
       running: false,
       modalOpen: false,
+      paused: false,
       mode: "normal",
       reloadQ: null,
       reloadGain: 3,
@@ -1064,11 +1098,11 @@
       hudCombo.textContent = `x${state.combo}`;
 
       if (state.combo >= 5) {
-        hudComboBox.className = "px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/60 transition-colors";
+        hudComboBox.className = "px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-emerald-500/20 border border-emerald-400/60 transition-colors whitespace-nowrap";
       } else if (state.combo >= 3) {
-        hudComboBox.className = "px-2.5 py-1 rounded-xl bg-cyan-500/20 border border-cyan-400/50 transition-colors";
+        hudComboBox.className = "px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-cyan-500/20 border border-cyan-400/50 transition-colors whitespace-nowrap";
       } else {
-        hudComboBox.className = "px-2.5 py-1 rounded-xl bg-slate-800/90 border border-slate-700 transition-colors";
+        hudComboBox.className = "px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-slate-800/90 border border-slate-700 transition-colors whitespace-nowrap";
       }
 
       const heartsArr = [];
@@ -1091,22 +1125,21 @@
 
       freezeCountEl.textContent = state.freezeCharges;
       empCountEl.textContent = state.empCharges;
-      document.querySelectorAll(".freeze-count-mirror").forEach(el => el.textContent = state.freezeCharges);
-      document.querySelectorAll(".emp-count-mirror").forEach(el => el.textContent = state.empCharges);
-      skillFreezeBtn.disabled = state.freezeCharges <= 0 || state.freezeTimer > 0 || state.modalOpen;
-      skillEmpBtn.disabled = state.empCharges <= 0 || state.enemies.length === 0 || state.modalOpen;
+      const blocked = state.modalOpen || state.paused;
+      skillFreezeBtn.disabled = state.freezeCharges <= 0 || state.freezeTimer > 0 || blocked;
+      skillEmpBtn.disabled = state.empCharges <= 0 || state.enemies.length === 0 || blocked;
       skillFreezeBtn.classList.toggle("opacity-40", skillFreezeBtn.disabled);
       skillEmpBtn.classList.toggle("opacity-40", skillEmpBtn.disabled);
 
       hudAmmo.textContent = `${state.ammo}/${state.maxAmmo}`;
       if (state.ammo <= 0) {
-        hudAmmoBox.className = "px-2.5 py-1 rounded-xl bg-rose-500/25 border border-rose-400 flex items-center gap-1 animate-pulse";
+        hudAmmoBox.className = "px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-rose-500/25 border border-rose-400 flex items-center gap-1 animate-pulse whitespace-nowrap";
         reloadBtn.classList.add("ring-2", "ring-amber-300", "animate-pulse");
       } else if (state.ammo <= 2) {
-        hudAmmoBox.className = "px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-400/70 flex items-center gap-1";
+        hudAmmoBox.className = "px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-amber-500/20 border border-amber-400/70 flex items-center gap-1 whitespace-nowrap";
         reloadBtn.classList.remove("ring-2", "ring-amber-300", "animate-pulse");
       } else {
-        hudAmmoBox.className = "px-2.5 py-1 rounded-xl bg-slate-800/90 border border-amber-500/40 flex items-center gap-1";
+        hudAmmoBox.className = "px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl bg-slate-800/90 border border-amber-500/40 flex items-center gap-1 whitespace-nowrap";
         reloadBtn.classList.remove("ring-2", "ring-amber-300", "animate-pulse");
       }
 
@@ -1147,7 +1180,6 @@
           ? `เตรียมพร้อมเข้าสู่ Wave ${state.wave + 1}...`
           : "กำลังสแกนหาเอเลี่ยน...";
         targetSentence.textContent = scanMsg;
-        if (targetSentenceMobile) targetSentenceMobile.textContent = scanMsg;
         answerButtons.forEach(btn => {
           btn.disabled = true;
           btn.classList.add("opacity-50");
@@ -1175,7 +1207,6 @@
         html = html.replace(q.clue, `<span class="text-cyan-300 font-bold">${q.clue}</span>`);
       }
       targetSentence.innerHTML = html;
-      if (targetSentenceMobile) targetSentenceMobile.innerHTML = html;
 
       answerButtons.forEach((btn, idx) => {
         btn.disabled = false;
@@ -1374,7 +1405,7 @@
     // การยิงกระสุนคำตอบ (SHOOTING & COLLISION)
     // =========================================================================
     function fireAnswer(choiceIndex) {
-      if (!state.running || state.modalOpen) return;
+      if (!state.running || state.modalOpen || state.paused) return;
       const target = getLockedEnemy();
       if (!target) return;
 
@@ -1552,8 +1583,8 @@
     // GAME LOOP (UPDATE & RENDER)
     // =========================================================================
     function updateGame(dt) {
-      // หยุดเวลาเกมชั่วคราวระหว่างเปิดหน้าต่าง Reload หรือเลือก Roguelike Perk
-      if (state.modalOpen) return;
+      // หยุดเวลาเกมชั่วคราวระหว่างเปิดหน้าต่าง Reload, เลือก Roguelike Perk หรือพักเกม
+      if (state.modalOpen || state.paused) return;
 
       // ดาวฉากหลัง
       for (const s of state.stars) {
@@ -2211,6 +2242,7 @@
       state = {
         running: true,
         modalOpen: false,
+        paused: false,
         wave: 1,
         score: 0,
         lives: cfg.lives,
@@ -2287,6 +2319,7 @@
       perkModal.classList.add("hidden");
       shopModal.classList.add("hidden");
       showScreen("game");
+      pauseModal.classList.add("hidden");
       resizeCanvas();
       startWave(1);
       lastTimestamp = 0;
@@ -2294,14 +2327,43 @@
       animFrameId = requestAnimationFrame(gameLoop);
     }
 
+    function pauseGame() {
+      if (!state.running || state.paused) return;
+      state.paused = true;
+      pauseWave.textContent = state.isBossWave ? `${state.wave} BOSS` : `${state.wave}`;
+      pauseScore.textContent = state.score.toLocaleString();
+      pauseCombo.textContent = `x${state.combo}`;
+      pauseModal.classList.remove("hidden");
+      syncSoundButtons();
+      updateHUD();
+    }
+
+    function resumeGame() {
+      if (!state.paused) return;
+      state.paused = false;
+      pauseModal.classList.add("hidden");
+      lastTimestamp = 0;
+      updateHUD();
+    }
+
+    function togglePause() {
+      if (!state.running) return;
+      if (state.paused) resumeGame();
+      else pauseGame();
+    }
+
     function stopGameToMenu() {
       state.running = false;
+      state.paused = false;
+      pauseModal.classList.add("hidden");
       if (animFrameId) cancelAnimationFrame(animFrameId);
       showScreen("home");
     }
 
     function endGame() {
       state.running = false;
+      state.paused = false;
+      pauseModal.classList.add("hidden");
       if (animFrameId) cancelAnimationFrame(animFrameId);
 
       const prevBest = getHighScore();
@@ -2478,7 +2540,6 @@
         html = html.replace(q.clue, `<span class="text-cyan-300 font-bold">${q.clue}</span>`);
       }
       targetSentence.innerHTML = html;
-      if (targetSentenceMobile) targetSentenceMobile.innerHTML = html;
       answerButtons.forEach((btn, idx) => {
         btn.disabled = false;
         btn.classList.remove("opacity-50");
@@ -2487,7 +2548,7 @@
     }
 
     function answerReload(idx) {
-      if (!state.running || state.modalOpen || !state.reloadQ) return;
+      if (!state.running || state.modalOpen || state.paused || !state.reloadQ) return;
       const q = state.reloadQ;
       state.totalShots++;
       if (q.choices[idx] === q.answer) {
@@ -2523,7 +2584,7 @@
     }
 
     function fireFree(px, py) {
-      if (!state.running || state.modalOpen || state.mode !== "reload") return;
+      if (!state.running || state.modalOpen || state.paused || state.mode !== "reload") return;
       const tx = canvasW / 2;
       const ty = canvasH - 36;
       const angle = Math.atan2(py - ty, px - tx);
@@ -2963,7 +3024,7 @@
     // สกิลพิเศษ (TIME FREEZE & EMP BLAST)
     // =========================================================================
     function useFreezeSkill() {
-      if (!state.running || state.freezeCharges <= 0 || state.freezeTimer > 0) return;
+      if (!state.running || state.modalOpen || state.paused || state.freezeCharges <= 0 || state.freezeTimer > 0) return;
       state.freezeCharges--;
       state.freezeTimer = 4.0;
       sfx.shieldBlock();
@@ -2972,7 +3033,7 @@
     }
 
     function useEmpSkill() {
-      if (!state.running || state.modalOpen || state.empCharges <= 0) return;
+      if (!state.running || state.modalOpen || state.paused || state.empCharges <= 0) return;
       const target = getLockedEnemy();
       if (!target) return;
       state.empCharges--;
@@ -3048,6 +3109,21 @@
       sfx.toggleMute();
       syncSoundButtons();
     });
+    document.getElementById("pauseMuteBtn").addEventListener("click", () => {
+      sfx.toggleMute();
+      syncSoundButtons();
+    });
+
+    // ปุ่มพักเกม (Pause) & หยุดอัตโนมัติเมื่อสลับแอป/แท็บ
+    pauseBtn.addEventListener("click", togglePause);
+    document.getElementById("resumeGameBtn").addEventListener("click", resumeGame);
+    document.getElementById("pauseRestartBtn").addEventListener("click", startGame);
+    document.getElementById("pauseMenuBtn").addEventListener("click", stopGameToMenu);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && state.running && !state.paused && !state.modalOpen) {
+        pauseGame();
+      }
+    });
 
     // ปุ่มนำทาง 3 หน้า
     document.getElementById("startGameBtn").addEventListener("click", startGame);
@@ -3092,6 +3168,7 @@
     answerButtons.forEach((btn, idx) => {
       btn.addEventListener("pointerdown", e => {
         e.preventDefault();
+        if (state.paused || state.modalOpen) return;
         if (state.mode === "reload") answerReload(idx);
         else fireAnswer(idx);
       });
@@ -3105,9 +3182,17 @@
     skillFreezeBtn.addEventListener("click", useFreezeSkill);
     skillEmpBtn.addEventListener("click", useEmpSkill);
 
-    // คีย์ลัด 1-4 สำหรับยิงบนคีย์บอร์ด + R/F/E สำหรับ Reload และสกิล
+    // คีย์ลัด 1-4 สำหรับยิงบนคีย์บอร์ด + R/F/E สำหรับ Reload และสกิล + P/Esc สำหรับพักเกม
     window.addEventListener("keydown", e => {
       if (!state.running) return;
+      if (e.key === "Escape" || e.key.toLowerCase() === "p") {
+        if (shopModal.classList.contains("hidden") && leaderboardModal.classList.contains("hidden")) {
+          e.preventDefault();
+          togglePause();
+        }
+        return;
+      }
+      if (state.paused) return;
       if (state.modalOpen && !reloadModal.classList.contains("hidden")) {
         if (["1", "2", "3", "4"].includes(e.key)) {
           e.preventDefault();
@@ -3133,7 +3218,7 @@
 
     // คลิก/แตะบน Canvas เพื่อล็อกเป้าหมายเอเลี่ยนที่ต้องการ + เล็งป้อมตามเมาส์
     function handleCanvasSelect(clientX, clientY) {
-      if (!state.running) return;
+      if (!state.running || state.modalOpen || state.paused) return;
       const rect = canvas.getBoundingClientRect();
       const x = clientX - rect.left;
       const y = clientY - rect.top;

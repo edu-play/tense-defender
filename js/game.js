@@ -48,7 +48,7 @@ const reloadQuestionText = document.getElementById("reloadQuestionText");
 const reloadAnsButtons = Array.from(document.querySelectorAll(".reload-ans-btn"));
 const perkModal = document.getElementById("perkModal");
 const perkCardsGrid = document.getElementById("perkCardsGrid");
-const answerButtons = Array.from(document.querySelectorAll(".answer-btn"));
+const answerButtons = Array.from(document.querySelectorAll("#answerGrid .answer-btn"));
 
 const HIGH_SCORE_KEY = "tense_defender_high_score_v1";
 

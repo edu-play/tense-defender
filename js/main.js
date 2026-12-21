@@ -355,6 +355,24 @@ function setCrosshairFromEvent(e, isTouch) {
 // กด/ค้างปุ่มยิงบนมือถือ (Reload mode — รองรับ multi-touch ลากทัชแพดพร้อมกดยิง)
 let mobileFireTimer = null;
 let firePointerId = null;
+let lastTouchTimestamp = 0;
+const TOUCH_TO_MOUSE_GRACE_MS = 700;
+
+function isSyntheticMouseEvent(e) {
+  if (e.pointerType !== "mouse") return false;
+  if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return true;
+  if (trackPointerId !== null || firePointerId !== null) return true;
+  return lastInputWasTouch && (performance.now() - lastTouchTimestamp < TOUCH_TO_MOUSE_GRACE_MS);
+}
+
+function setInputWasTouch(isTouch) {
+  if (isTouch) lastTouchTimestamp = performance.now();
+  if (lastInputWasTouch !== isTouch) {
+    lastInputWasTouch = isTouch;
+    syncTouchReloadControls();
+  }
+}
+
 function stopMobileRapidFire() {
   firePointerId = null;
   if (mobileFireTimer) {
@@ -366,7 +384,8 @@ mobileFireBtn.addEventListener("pointerdown", e => {
   e.preventDefault();
   e.stopPropagation();
   if (!state.running || state.modalOpen || state.paused || state.mode !== "reload") return;
-  lastInputWasTouch = e.pointerType !== "mouse";
+  if (isSyntheticMouseEvent(e)) return;
+  setInputWasTouch(e.pointerType !== "mouse");
   firePointerId = e.pointerId;
   try { mobileFireBtn.setPointerCapture(e.pointerId); } catch {}
   if (!state.pointerActive) {
@@ -384,7 +403,7 @@ mobileFireBtn.addEventListener("pointerdown", e => {
     fireFree(state.pointerX, state.pointerY);
   }, 160);
 });
-["pointerup", "pointercancel", "pointerleave"].forEach(ev => {
+["pointerup", "pointercancel", "pointerleave", "lostpointercapture"].forEach(ev => {
   mobileFireBtn.addEventListener(ev, e => {
     if (firePointerId === null || e.pointerId === firePointerId) stopMobileRapidFire();
   });
@@ -392,8 +411,9 @@ mobileFireBtn.addEventListener("pointerdown", e => {
 
 canvas.addEventListener("pointerdown", e => {
   if (!state.running || state.modalOpen || state.paused) return;
+  if (isSyntheticMouseEvent(e)) return;
   const isTouch = e.pointerType !== "mouse";
-  lastInputWasTouch = isTouch;
+  setInputWasTouch(isTouch);
   const rect = canvas.getBoundingClientRect();
   const rawX = e.clientX - rect.left;
   const rawY = e.clientY - rect.top;
@@ -430,10 +450,12 @@ canvas.addEventListener("pointerdown", e => {
 canvas.addEventListener("pointermove", e => {
   if (!state.running || state.modalOpen || state.paused) return;
   if (e.pointerType === "mouse") {
-    lastInputWasTouch = false;
+    if (isSyntheticMouseEvent(e)) return;
+    setInputWasTouch(false);
     setCrosshairFromEvent(e, false);
   } else if (e.pointerId === trackPointerId && state.mode === "reload") {
     e.preventDefault();
+    lastTouchTimestamp = performance.now();
     const rect = canvas.getBoundingClientRect();
     const rawX = e.clientX - rect.left;
     const rawY = e.clientY - rect.top;
@@ -460,6 +482,15 @@ canvas.addEventListener("pointermove", e => {
     }
     resetTrackpad();
   });
+});
+
+canvas.addEventListener("lostpointercapture", e => {
+  if (e.pointerId === trackPointerId) resetTrackpad();
+});
+
+window.addEventListener("blur", () => {
+  stopMobileRapidFire();
+  resetTrackpad();
 });
 
 canvas.addEventListener("pointerleave", e => {

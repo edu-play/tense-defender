@@ -464,6 +464,24 @@ function resetTrackpad() {
   trackMoved = false;
 }
 
+function isTouchDevice() {
+  return (
+    lastInputWasTouch ||
+    Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ||
+    (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0)
+  );
+}
+
+function shouldShowTouchReloadControls() {
+  return state.mode === "reload" && (isTouchDevice() || canvasW < 640);
+}
+
+function syncTouchReloadControls() {
+  const showTouch = shouldShowTouchReloadControls();
+  if (mobileAimHint) mobileAimHint.classList.toggle("hidden", !showTouch);
+  if (mobileFireBtn) mobileFireBtn.classList.toggle("hidden", !showTouch);
+}
+
 // คำนวณเป้าหมายที่ Aim Assist ดูดเกาะเบาๆ (เฉพาะเมื่อใช้ทัชหรือจอมือถือ)
 function getAimAssistTarget(x, y) {
   if (state.mode !== "reload" || (!lastInputWasTouch && canvasW >= 640)) return null;
@@ -610,6 +628,14 @@ function resizeCanvas() {
   canvas.height = Math.floor(canvasH * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+  if (state.pointerActive) {
+    const maxX = Math.max(18, canvasW - 18);
+    const maxY = Math.max(24, canvasH - 70);
+    state.pointerX = Math.max(18, Math.min(maxX, state.pointerX));
+    state.pointerY = Math.max(24, Math.min(maxY, state.pointerY));
+  }
+  syncTouchReloadControls();
+
   if (state.stars.length === 0) {
     initStars();
   }
@@ -702,8 +728,7 @@ function updateHUD() {
   }
 
   hudAmmoBox.classList.toggle("hidden", state.mode !== "reload");
-  mobileAimHint.classList.toggle("hidden", state.mode !== "reload");
-  mobileFireBtn.classList.toggle("hidden", state.mode !== "reload");
+  syncTouchReloadControls();
   hudCoins.textContent = meta.coins;
 
   hudPerksBar.innerHTML = state.perks.map(p =>
@@ -1936,7 +1961,7 @@ function renderGame() {
     ctx.restore();
   }
 
-  // โหมด Reload: เส้นเล็ง + เป้าเล็ง (พร้อม Soft Aim Assist บนมือถือ) + จำนวนกระสุนบนจอ
+  // โหมด Reload: เส้นเล็ง + เป้าเล็ง Deadlock (ใช้ได้ทั้ง PC และมือถือ/แท็บเล็ต พร้อม Soft Aim Assist) + จำนวนกระสุนบนจอ
   if (state.mode === "reload") {
     if (state.pointerActive) {
       const aimX = canvasW / 2;
@@ -1944,200 +1969,184 @@ function renderGame() {
       const assist = getAimAssistTarget(state.pointerX, state.pointerY);
       const cx = assist ? assist.x : state.pointerX;
       const cy = assist ? assist.y : state.pointerY;
+      const isOd = state.overdriveTimer > 0;
+      const maxAmmo = Math.max(1, state.maxAmmo || 1);
+      const curAmmo = Math.max(0, state.ammo || 0);
+      const isEmpty = !isOd && curAmmo <= 0;
+      const ammoRatio = isOd ? 1 : Math.min(1, curAmmo / maxAmmo);
       const lockColor = assist
         ? (assist.kind === "powerup" ? "rgba(103, 232, 249, 0.95)" : "rgba(52, 211, 153, 0.95)")
-        : (state.overdriveTimer > 0 ? "rgba(251, 146, 60, 0.95)" : "rgba(251, 191, 36, 0.9)");
+        : (isOd ? "rgba(251, 146, 60, 0.95)" : "rgba(34, 229, 255, 0.9)");
       const lineColor = assist
         ? (assist.kind === "powerup" ? "rgba(103, 232, 249, 0.5)" : "rgba(52, 211, 153, 0.5)")
-        : (state.overdriveTimer > 0 ? "rgba(251, 146, 60, 0.5)" : "rgba(251, 191, 36, 0.35)");
-      if (lastInputWasTouch) {
-        ctx.save();
-        ctx.setLineDash([5, 6]);
-        ctx.strokeStyle = lineColor;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(aimX, aimY);
-        ctx.lineTo(cx, cy);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        // ถ้า Aim Assist ล็อกอยู่ แสดงวงล็อกเป้าหมายรอบเอเลี่ยน/Power-Up
-        if (assist) {
-          ctx.strokeStyle = lockColor;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(cx, cy, assist.r, 0, Math.PI * 2);
-          ctx.stroke();
-        }
+        : (isOd ? "rgba(251, 146, 60, 0.34)" : "rgba(34, 229, 255, 0.24)");
+      const crossColor = assist
+        ? lockColor
+        : (isOd ? "#fb923c" : (isEmpty ? "#fb7185" : "#22e5ff"));
+      const outlineColor = "rgba(5, 8, 20, 0.88)";
+
+      ctx.save();
+      // Aiming guideline from turret (slightly bolder on touch / while locked)
+      ctx.setLineDash(lastInputWasTouch ? [5, 6] : [4, 6]);
+      ctx.strokeStyle = lineColor;
+      ctx.lineWidth = assist || lastInputWasTouch ? 1.5 : 1.25;
+      ctx.beginPath();
+      ctx.moveTo(aimX, aimY);
+      ctx.lineTo(cx, cy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Aim Assist lock ring around locked target/power-up
+      if (assist) {
         ctx.strokeStyle = lockColor;
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(cx, cy, 13, 0, Math.PI * 2);
-        ctx.moveTo(cx - 21, cy); ctx.lineTo(cx - 6, cy);
-        ctx.moveTo(cx + 6, cy); ctx.lineTo(cx + 21, cy);
-        ctx.moveTo(cx, cy - 21); ctx.lineTo(cx, cy - 6);
-        ctx.moveTo(cx, cy + 6); ctx.lineTo(cx, cy + 21);
+        ctx.arc(cx, cy, assist.r, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.restore();
-      } else {
-        // Deadlock-inspired PC crosshair (cyan + center dot + bottom-right ammo tick arc & 3-seg arc)
-        const isOd = state.overdriveTimer > 0;
-        const maxAmmo = Math.max(1, state.maxAmmo || 1);
-        const curAmmo = Math.max(0, state.ammo || 0);
-        const isEmpty = !isOd && curAmmo <= 0;
-        const ammoRatio = isOd ? 1 : Math.min(1, curAmmo / maxAmmo);
-        const crossColor = assist
-          ? lockColor
-          : (isOd ? "#fb923c" : (isEmpty ? "#fb7185" : "#22e5ff"));
-        const outlineColor = "rgba(5, 8, 20, 0.88)";
+      }
 
-        ctx.save();
-        // Subtle aiming guideline from turret
-        ctx.setLineDash([4, 6]);
-        ctx.strokeStyle = assist ? lineColor : (isOd ? "rgba(251, 146, 60, 0.28)" : "rgba(34, 229, 255, 0.2)");
-        ctx.lineWidth = 1.25;
+      // Center 4-line + crosshair with dark outline
+      const gap = 4.5;
+      const armEnd = 10.5;
+      ctx.lineCap = "butt";
+      ctx.beginPath();
+      ctx.moveTo(cx - armEnd, cy); ctx.lineTo(cx - gap, cy);
+      ctx.moveTo(cx + gap, cy); ctx.lineTo(cx + armEnd, cy);
+      ctx.moveTo(cx, cy - armEnd); ctx.lineTo(cx, cy - gap);
+      ctx.moveTo(cx, cy + gap); ctx.lineTo(cx, cy + armEnd);
+      ctx.strokeStyle = outlineColor;
+      ctx.lineWidth = 3.2;
+      ctx.stroke();
+      ctx.strokeStyle = crossColor;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Tiny crisp center dot with dark halo
+      ctx.fillStyle = outlineColor;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 2.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = crossColor;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Flip ammo arc away from right/bottom canvas edges on narrow mobile screens
+      const flipX = cx + 48 > canvasW;
+      const flipY = cy + 56 > canvasH;
+      const sx = flipX ? -1 : 1;
+      const sy = flipY ? -1 : 1;
+
+      // Curved ammo arcs (mirrored cleanly when flipped)
+      const startAng = 0.02 * Math.PI;
+      const endAng = 0.48 * Math.PI;
+      const totalSpan = endAng - startAng;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(sx, sy);
+
+      // Inner arc: magazine ammo ticks
+      const tickCount = Math.min(maxAmmo, 20);
+      const filledTicks = isOd
+        ? tickCount
+        : (curAmmo > 0 ? Math.max(1, Math.round((curAmmo / maxAmmo) * tickCount)) : 0);
+      const tickRIn = 23;
+      const tickROut = 28;
+      ctx.lineCap = "butt";
+      for (let i = 0; i < tickCount; i++) {
+        const frac = tickCount === 1 ? 0.5 : i / (tickCount - 1);
+        const ang = endAng - frac * totalSpan;
+        const x1 = Math.cos(ang) * tickRIn;
+        const y1 = Math.sin(ang) * tickRIn;
+        const x2 = Math.cos(ang) * tickROut;
+        const y2 = Math.sin(ang) * tickROut;
         ctx.beginPath();
-        ctx.moveTo(aimX, aimY);
-        ctx.lineTo(cx, cy);
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.strokeStyle = "rgba(5, 8, 20, 0.72)";
+        ctx.lineWidth = 3.0;
         ctx.stroke();
-        ctx.setLineDash([]);
-
-        if (assist) {
-          ctx.strokeStyle = lockColor;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(cx, cy, assist.r, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-
-        // Center 4-line + crosshair with dark outline
-        const gap = 4.5;
-        const armEnd = 10.5;
-        ctx.lineCap = "butt";
-        ctx.beginPath();
-        ctx.moveTo(cx - armEnd, cy); ctx.lineTo(cx - gap, cy);
-        ctx.moveTo(cx + gap, cy); ctx.lineTo(cx + armEnd, cy);
-        ctx.moveTo(cx, cy - armEnd); ctx.lineTo(cx, cy - gap);
-        ctx.moveTo(cx, cy + gap); ctx.lineTo(cx, cy + armEnd);
-        ctx.strokeStyle = outlineColor;
-        ctx.lineWidth = 3.2;
-        ctx.stroke();
-        ctx.strokeStyle = crossColor;
+        ctx.strokeStyle = i < filledTicks
+          ? (isOd ? "rgba(251, 146, 60, 0.95)" : "rgba(241, 245, 249, 0.92)")
+          : (isEmpty ? "rgba(244, 63, 94, 0.36)" : "rgba(148, 163, 184, 0.28)");
         ctx.lineWidth = 1.6;
         ctx.stroke();
-
-        // Tiny crisp center dot with dark halo
-        ctx.fillStyle = outlineColor;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 2.3, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = crossColor;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 1.3, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Bottom-right curved ammo arcs
-        const startAng = 0.02 * Math.PI;
-        const endAng = 0.48 * Math.PI;
-        const totalSpan = endAng - startAng;
-
-        // Inner arc: magazine ammo ticks
-        const tickCount = Math.min(maxAmmo, 20);
-        const filledTicks = isOd
-          ? tickCount
-          : (curAmmo > 0 ? Math.max(1, Math.round((curAmmo / maxAmmo) * tickCount)) : 0);
-        const tickRIn = 23;
-        const tickROut = 28;
-        ctx.lineCap = "butt";
-        for (let i = 0; i < tickCount; i++) {
-          const frac = tickCount === 1 ? 0.5 : i / (tickCount - 1);
-          const ang = endAng - frac * totalSpan;
-          const x1 = cx + Math.cos(ang) * tickRIn;
-          const y1 = cy + Math.sin(ang) * tickRIn;
-          const x2 = cx + Math.cos(ang) * tickROut;
-          const y2 = cy + Math.sin(ang) * tickROut;
-          ctx.beginPath();
-          ctx.moveTo(x1, y1);
-          ctx.lineTo(x2, y2);
-          ctx.strokeStyle = "rgba(5, 8, 20, 0.72)";
-          ctx.lineWidth = 3.0;
-          ctx.stroke();
-          ctx.strokeStyle = i < filledTicks
-            ? (isOd ? "rgba(251, 146, 60, 0.95)" : "rgba(241, 245, 249, 0.92)")
-            : (isEmpty ? "rgba(244, 63, 94, 0.36)" : "rgba(148, 163, 184, 0.28)");
-          ctx.lineWidth = 1.6;
-          ctx.stroke();
-        }
-
-        // Outer arc: 3 sleek curved segments proportional to ammo ratio
-        const segR = 34;
-        const segCount = 3;
-        const segGap = 0.032;
-        const segSpan = (totalSpan - segGap * (segCount - 1)) / segCount;
-        const fillSpan = totalSpan * ammoRatio;
-        ctx.lineCap = "butt";
-        for (let s = 0; s < segCount; s++) {
-          const segStart = endAng - s * (segSpan + segGap) - segSpan;
-          const segEnd = segStart + segSpan;
-          // Track background
-          ctx.beginPath();
-          ctx.arc(cx, cy, segR, segStart, segEnd);
-          ctx.strokeStyle = "rgba(5, 8, 20, 0.6)";
-          ctx.lineWidth = 5.0;
-          ctx.stroke();
-          ctx.strokeStyle = isEmpty ? "rgba(244, 63, 94, 0.26)" : "rgba(148, 163, 184, 0.22)";
-          ctx.lineWidth = 3.0;
-          ctx.stroke();
-          // Smooth active fill (bottom -> right matching tick fill direction)
-          const progressStart = endAng - fillSpan;
-          const activeStart = Math.max(segStart, progressStart);
-          if (activeStart < segEnd) {
-            ctx.beginPath();
-            ctx.arc(cx, cy, segR, activeStart, segEnd);
-            ctx.strokeStyle = isOd
-              ? "rgba(251, 146, 60, 0.95)"
-              : (isEmpty ? "rgba(244, 63, 94, 0.9)" : "rgba(226, 232, 240, 0.88)");
-            ctx.lineWidth = 3.0;
-            ctx.stroke();
-          }
-        }
-
-        // Numeric ammo readout right under the bottom-right arc
-        const readoutX = cx + 22;
-        const readoutY = cy + 47;
-        ctx.textBaseline = "middle";
-        ctx.lineJoin = "round";
-        if (isOd) {
-          ctx.font = "800 12px 'Chakra Petch', 'Segoe UI', sans-serif";
-          ctx.textAlign = "center";
-          ctx.strokeStyle = outlineColor;
-          ctx.lineWidth = 3;
-          ctx.strokeText("∞", readoutX, readoutY);
-          ctx.fillStyle = "#fdba74";
-          ctx.fillText("∞", readoutX, readoutY);
-        } else {
-          const numStr = `${curAmmo}`;
-          const maxStr = ` / ${maxAmmo}`;
-          ctx.font = "700 12px 'Chakra Petch', 'Segoe UI', sans-serif";
-          const nw = ctx.measureText(numStr).width;
-          ctx.font = "600 10px 'Chakra Petch', 'Segoe UI', sans-serif";
-          const mw = ctx.measureText(maxStr).width;
-          const startX = readoutX - (nw + mw) / 2;
-          ctx.textAlign = "left";
-          ctx.strokeStyle = outlineColor;
-          ctx.lineWidth = 3;
-          ctx.font = "700 12px 'Chakra Petch', 'Segoe UI', sans-serif";
-          ctx.strokeText(numStr, startX, readoutY);
-          ctx.fillStyle = isEmpty ? "#fb7185" : "#f8fafc";
-          ctx.fillText(numStr, startX, readoutY);
-          ctx.font = "600 10px 'Chakra Petch', 'Segoe UI', sans-serif";
-          ctx.strokeText(maxStr, startX + nw, readoutY + 0.5);
-          ctx.fillStyle = isEmpty ? "rgba(251, 113, 133, 0.72)" : "#94a3b8";
-          ctx.fillText(maxStr, startX + nw, readoutY + 0.5);
-        }
-        ctx.restore();
       }
+
+      // Outer arc: 3 sleek curved segments proportional to ammo ratio
+      const segR = 34;
+      const segCount = 3;
+      const segGap = 0.032;
+      const segSpan = (totalSpan - segGap * (segCount - 1)) / segCount;
+      const fillSpan = totalSpan * ammoRatio;
+      ctx.lineCap = "butt";
+      for (let s = 0; s < segCount; s++) {
+        const segStart = endAng - s * (segSpan + segGap) - segSpan;
+        const segEnd = segStart + segSpan;
+        // Track background
+        ctx.beginPath();
+        ctx.arc(0, 0, segR, segStart, segEnd);
+        ctx.strokeStyle = "rgba(5, 8, 20, 0.6)";
+        ctx.lineWidth = 5.0;
+        ctx.stroke();
+        ctx.strokeStyle = isEmpty ? "rgba(244, 63, 94, 0.26)" : "rgba(148, 163, 184, 0.22)";
+        ctx.lineWidth = 3.0;
+        ctx.stroke();
+        // Smooth active fill (vertical -> horizontal matching tick fill direction)
+        const progressStart = endAng - fillSpan;
+        const activeStart = Math.max(segStart, progressStart);
+        if (activeStart < segEnd) {
+          ctx.beginPath();
+          ctx.arc(0, 0, segR, activeStart, segEnd);
+          ctx.strokeStyle = isOd
+            ? "rgba(251, 146, 60, 0.95)"
+            : (isEmpty ? "rgba(244, 63, 94, 0.9)" : "rgba(226, 232, 240, 0.88)");
+          ctx.lineWidth = 3.0;
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+
+      // Numeric ammo readout next to the arc, clamped strictly inside canvas bounds
+      const rawReadoutX = cx + sx * 22;
+      const readoutY = Math.max(12, Math.min(canvasH - 10, cy + sy * (flipY ? 45 : 47)));
+      ctx.textBaseline = "middle";
+      ctx.lineJoin = "round";
+      if (isOd) {
+        ctx.font = "800 12px 'Chakra Petch', 'Segoe UI', sans-serif";
+        const ow = ctx.measureText("∞").width;
+        const clampedX = Math.max(6 + ow / 2, Math.min(canvasW - 6 - ow / 2, rawReadoutX));
+        ctx.textAlign = "center";
+        ctx.strokeStyle = outlineColor;
+        ctx.lineWidth = 3;
+        ctx.strokeText("∞", clampedX, readoutY);
+        ctx.fillStyle = "#fdba74";
+        ctx.fillText("∞", clampedX, readoutY);
+      } else {
+        const numStr = `${curAmmo}`;
+        const maxStr = ` / ${maxAmmo}`;
+        ctx.font = "700 12px 'Chakra Petch', 'Segoe UI', sans-serif";
+        const nw = ctx.measureText(numStr).width;
+        ctx.font = "600 10px 'Chakra Petch', 'Segoe UI', sans-serif";
+        const mw = ctx.measureText(maxStr).width;
+        const totalW = nw + mw;
+        const startX = Math.max(6, Math.min(canvasW - 6 - totalW, rawReadoutX - totalW / 2));
+        ctx.textAlign = "left";
+        ctx.strokeStyle = outlineColor;
+        ctx.lineWidth = 3;
+        ctx.font = "700 12px 'Chakra Petch', 'Segoe UI', sans-serif";
+        ctx.strokeText(numStr, startX, readoutY);
+        ctx.fillStyle = isEmpty ? "#fb7185" : "#f8fafc";
+        ctx.fillText(numStr, startX, readoutY);
+        ctx.font = "600 10px 'Chakra Petch', 'Segoe UI', sans-serif";
+        ctx.strokeText(maxStr, startX + nw, readoutY + 0.5);
+        ctx.fillStyle = isEmpty ? "rgba(251, 113, 133, 0.72)" : "#94a3b8";
+        ctx.fillText(maxStr, startX + nw, readoutY + 0.5);
+      }
+      ctx.restore();
     }
-    if (canvasW >= 640) {
+    if (canvasW >= 640 && !shouldShowTouchReloadControls()) {
       const isOd = state.overdriveTimer > 0;
       const ammoText = isOd ? "♾️ OVERDRIVE!" : (state.ammo > 0 ? `🔫 ${state.ammo} / ${state.maxAmmo}` : t("game.ammoEmpty"));
       ctx.font = "900 14px 'Segoe UI', sans-serif";
@@ -2243,6 +2252,8 @@ function gameLoop(timestamp) {
 // =========================================================================
 function startGame(mpConfig = null) {
   sfx.init();
+  stopMobileRapidFire();
+  resetTrackpad();
   const fromMp = mpConfig && typeof mpConfig === "object" && mpConfig.isMp;
   if (!fromMp) {
     mpActive = false;
@@ -2540,6 +2551,8 @@ function endGame(isMpVictory = false) {
 function openReloadModal() {
   if (!state.running || state.modalOpen) return;
   state.modalOpen = true;
+  stopMobileRapidFire();
+  resetTrackpad();
   currentReloadQuestion = pickQuestion(false);
   reloadTenseTag.textContent = currentReloadQuestion.tenseShort || "TENSE";
 
@@ -2594,6 +2607,8 @@ function openPerkModal() {
   }
   state.pendingPerkModal = false;
   state.modalOpen = true;
+  stopMobileRapidFire();
+  resetTrackpad();
   addCoins(2);
   renderPerkChoices();
   perkModal.classList.remove("hidden");
